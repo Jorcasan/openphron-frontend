@@ -1,0 +1,172 @@
+.accordion-container {
+  width: 90%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  border-radius: 10px;
+
+  .accordion-item {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      background-color: #ffffff;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      color: #666;
+      border-bottom: 2px solid #f1f1f1;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+
+      &:hover {
+        background-color: #fafafa;
+        transform: translateX(5px);
+      }
+
+      .accordion-icon {
+        transition: transform 0.3s ease, color 0.3s ease;
+        font-size: 24px;
+        color: #4caf50;
+      }
+    }
+  }
+}
+
+.accordion-icon.open {
+  transform: rotate(45deg);
+  color: #ff5722;
+}
+
+.accordion-content {
+  padding: 1rem;
+  background-color: #fff;
+  border-top: 2px solid #f1f1f1;
+  font-size: 16px;
+  color: #666;
+  line-height: 1;
+  opacity: 0;
+  transition: max-height 0.5s ease-out, opacity 0.5s ease-out;
+  overflow: hidden;
+
+  .answer {
+    width: 98%;
+    word-break: break-all;
+    font-size: 18px;
+    padding: 10px;
+  }
+
+  .div {
+    cursor: pointer;
+  }
+}
+
+.accordion-content.open {
+  max-height: 500px;
+  opacity: 1;
+}
+
+.question-button {
+  width: 160px;
+  height: 36px;
+  margin: 10px;
+  display: inline-block;
+  align-items: center;
+  justify-content: center;
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  color: #FFFFFF;
+  background-color: rgba(99, 6, 136, 0.836);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  /* smooth transition */
+}
+
+.question-button:hover {
+  // background: #4850E4FF;
+  box-shadow:2px 2px 4px 2px #666;
+}
+
+@media (max-width: 600px) {
+  .accordion-header {
+    font-size: 18px;
+    padding: 15px;
+  }
+
+  .accordion-content {
+    font-size: 14px;
+    padding: 15px;
+  }
+
+  .accordion-icon {
+    font-size: 22px;
+  }
+}
+
+/* Actions section inside the last accordion */
+.accordion-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Styling for the action buttons */
+.cancel-btn,
+.agree-btn {
+  padding: 12px 24px;
+  margin-left: 12px;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cancel-btn {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.cancel-btn:hover {
+  background-color: #d0d0d0;
+  transform: translateY(-3px);
+}
+
+.agree-btn {
+  background-color: #4caf50;
+  color: white;
+}
+
+.agree-btn:hover {
+  background-color: #45a049;
+  transform: translateY(-3px);
+}
+
+/* Animation for content */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.accordion-content {
+  animation: fadeIn 0.5s ease forwards;
+}

@@ -1,0 +1,29 @@
+.main {
+    /* background: url("../../assets/background/1.jpg") no-repeat;
+    background-size: stretch;
+    opacity: 0.4; */
+    margin: 0;
+    height: 90vh;
+
+
+    /* background: linear-gradient(to right, #453aa5d3, #fdcaff63); */
+    .item-list {
+
+        scrollbar-width: thin;
+        scrollbar-color: grey rgba(255, 0, 0, 0);
+
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin: 20px;
+        overflow-y: scroll;
+        scrollbar-color: grey rgba(255, 0, 0, 0);
+        height: 75vh;
+
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: blue;
+            /* Color of the thumb on hover */
+        }
+    }
+}
