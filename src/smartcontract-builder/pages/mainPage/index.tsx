@@ -12,12 +12,9 @@ const MainPage = () => {
   const { isFinalStep } = useContract();
   const { state } = useContext(GlobalContext) as ContractContextValue;
 
-
   return (
     <div className="main-container">
-      {
-        state.isLoading ? <Loader type={"normal"} /> : <></>
-      }
+      {state.isLoading ? <Loader type={"normal"} /> : <></>}
       <SideBar />
       <div className="chat-container">
         <Steps />
