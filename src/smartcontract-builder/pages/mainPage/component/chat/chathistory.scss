@@ -22,7 +22,8 @@
         align-self: flex-end;
         // background-color: #eaeaea;
         color: #fff;
-        @apply bg-primary rounded-[6px];
+        border-radius: 6px;
+        background-color: #7140bf;
     }
 
     &.other-message {
