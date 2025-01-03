@@ -1,61 +1,60 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
-import useOracles from '../../../../hooks/useOracles';
+import useOracles from "../../../../hooks/useOracles";
 import TextField from "../../../../components/textField";
-import Button from '../../../../components/button';
+import { Button } from "../../../../../components/ui/button";
+import { Textarea } from "../../../../../components/ui/textarea";
+import { Input } from "../../../../../components/ui/input";
 
-import "./index.scss"
+import "./index.scss";
 
 const CreatePanel = () => {
-    const { createOracle } = useOracles();
+  const { createOracle } = useOracles();
 
-    const [name, setName] = useState('');
-    const [price, setPrice] = useState('');
-    const [description, setDescription] = useState('');
+  const [name, setName] = useState("");
+  const [price, setPrice] = useState("");
+  const [description, setDescription] = useState("");
 
-    const handleCreate = async () => {
-        console.log("000")
-        if (!name || !description) {
-            alert("something is empty.");
-            return;
-        }
-        try {
-            console.log({ name })
-            await createOracle({ name, description, price });
+  const handleCreate = async () => {
+    console.log("000");
+    if (!name || !description) {
+      alert("something is empty.");
+      return;
+    }
+    try {
+      console.log({ name });
+      await createOracle({ name, description, price });
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
-        } catch (err) {
-            console.log(err);
-        }
-
-    };
-
-    return (
-        <div className='create-oracle'>
-            <h1 className="title">New Oracle</h1>
-            <TextField
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                label={"Name:"}
-                type={"text"}
-                tagType={"input"}
-            />
-            <TextField
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                label={"Description:"}
-                type={"text"}
-                tagType={"textarea"}
-            />
-            <TextField
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-                label={"Price:"}
-                type={"number"}
-                tagType={"input"}
-            />
-            <Button onClick={handleCreate} value={"Create"} />
-        </div>
-    );
+  return (
+    <div className="glassy-background w-full p-6 rounded-lg space-y-4 max-w-md mx-auto">
+      <h1 className="">New Oracle</h1>
+      <Input
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        placeholder={"Name:"}
+        className="placeholder:text-black/20"
+      />
+      <Textarea
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+        placeholder={"Description:"}
+        className="placeholder:text-black/20"
+      />
+      <Input
+        value={price}
+        onChange={(e) => setPrice(e.target.value)}
+        placeholder={"Price:"}
+        className="placeholder:text-black/20"
+      />
+      <Button onClick={handleCreate} className="w-full">
+        Create
+      </Button>
+    </div>
+  );
 };
 
 export default CreatePanel;

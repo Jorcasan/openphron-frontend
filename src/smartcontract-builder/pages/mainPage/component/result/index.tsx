@@ -3,52 +3,64 @@ import ContentViewer from "../../../../components/contentViewer";
 import useContract from "../../../../hooks/contract";
 import useWorkflow from "../../../../hooks/workflow";
 import Modal from "../../../../components/modal";
-import './index.scss'
+import "./index.scss";
 
 const ResultPage = () => {
-    const { currentContract } = useContract();
-    const { workflow } = useWorkflow();
-    const [showModal, setShowModal] = useState(-1);
+  const { currentContract } = useContract();
+  const { workflow } = useWorkflow();
+  const [showModal, setShowModal] = useState(-1);
 
-    const handleCardClick = (index: number) => {
-        setShowModal(index);
-    };
+  const handleCardClick = (index: number) => {
+    setShowModal(index);
+  };
 
-    const closeModal = () => {
-        setShowModal(-1);
-    };
+  const closeModal = () => {
+    setShowModal(-1);
+  };
 
-    const results: any[] = useMemo(() => {
-        if (!currentContract) return [];
-        if (!workflow) return [];
-        return currentContract.steps.map((step: Step, index: number) => ({
-            name: workflow.assistors[index].name,
-            content: step.result
-        }));
-    }, [currentContract, workflow]);
+  const results: any[] = useMemo(() => {
+    if (!currentContract) return [];
+    if (!workflow) return [];
+    return currentContract.steps.map((step: Step, index: number) => ({
+      name: workflow.assistors[index].name,
+      content: step.result,
+    }));
+  }, [currentContract, workflow]);
 
-    return (
-        <div className="cards-container">
-            {
-                results.map((result, index) => <ResultCard result={result} key={index} onClick={() => handleCardClick(index)} />)
-            }
-            {showModal != -1 && <Modal onClose={closeModal}>
-                <h2 className="card-name">{results[showModal].name}</h2>
-                <ContentViewer content={results[showModal].content} />
-            </Modal>}
-        </div>
-    )
-}
+  return (
+    <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 p-6">
+      {results.map((result, index) => (
+        <ResultCard
+          result={result}
+          key={index}
+          onClick={() => handleCardClick(index)}
+        />
+      ))}
+      {showModal != -1 && (
+        <Modal onClose={closeModal}>
+          <h2 className="card-name">{results[showModal].name}</h2>
+          <ContentViewer content={results[showModal].content} />
+        </Modal>
+      )}
+    </div>
+  );
+};
 
 const ResultCard = ({ result, onClick }) => {
-    return (
-        <div className="result-card" onClick={onClick}>
-            <div className="card-content-wrapper">
-                <h2 className="card-name">{result.name}</h2>
-                <ContentViewer content={result.content} />
-            </div>
-        </div>
-    )
-}
+  return (
+    <div
+      className="w-full overflow-hidden glassy-background px-4 py-4 rounded-[8px]"
+      onClick={onClick}
+    >
+      <div className="w-full">
+        <h2 className="text-base font-bold uppercase border-b pb-1 mb-2">
+          {result.name}
+        </h2>
 
-export default ResultPage
+        <ContentViewer content={result.content} />
+      </div>
+    </div>
+  );
+};
+
+export default ResultPage;

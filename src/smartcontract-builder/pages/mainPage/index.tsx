@@ -1,4 +1,5 @@
 import React, { useContext } from "react";
+// import Header from "../../components/header";
 import useContract from "../../hooks/contract";
 import { GlobalContext } from "../../context";
 import Loader from "../../components/loader";
@@ -6,6 +7,8 @@ import ResultPage from "./component/result";
 import SideBar from "./component/sidebar";
 import Steps from "./component/steps";
 import Chat from "./component/chat";
+import Header from "../../../smartcontract-builder/components/header";
+import { SidebarProvider } from "../../../components/ui/sidebar";
 import "./index.scss";
 
 const MainPage = () => {
@@ -13,14 +16,18 @@ const MainPage = () => {
   const { state } = useContext(GlobalContext) as ContractContextValue;
 
   return (
-    <div className="main-container">
-      {state.isLoading ? <Loader type={"normal"} /> : <></>}
+    <>
       <SideBar />
-      <div className="chat-container">
-        <Steps />
+      <div className="w-full flex flex-col justify-between pt-0 h-[calc(100vh-56px)]s overflow-auto">
+        <Header />
+        {state.isLoading ? <Loader type={"normal"} /> : <></>}
+        {/* <div className="chat-container"> */}
+        <div className="w-full">
+          <Steps />
+        </div>
         {isFinalStep ? <ResultPage /> : <Chat />}
       </div>
-    </div>
+    </>
   );
 };
 
