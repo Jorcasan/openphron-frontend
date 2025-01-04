@@ -1,10 +1,9 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useContract from "../../../../hooks/contract";
 import LoadingButton from "../../../../components/buttons";
 import { useAddress } from "@thirdweb-dev/react";
 import "./index.scss";
-import { Button } from "../../../../../components/ui/button";
 import { Textarea } from "../../../../../components/ui/textarea";
 
 const WorkflowSteps: React.FC = () => {
@@ -47,11 +46,9 @@ const WorkflowSteps: React.FC = () => {
         />
       </div>
       <div className="text-center mt-4">
-        {/* <LoadingButton onClick={createIdea} className="create-button">
-        </LoadingButton> */}
-        <Button size="lg" className="text-lg" onClick={createIdea}>
+        <LoadingButton onClick={createIdea} className="create-button">
           Create
-        </Button>
+        </LoadingButton>
       </div>
     </div>
   );
