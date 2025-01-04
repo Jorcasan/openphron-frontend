@@ -22,7 +22,7 @@ const ChatHistory: React.FC = () => {
   }, [state.contracts]);
 
   return (
-    <div className="chat-history" ref={contentRef}>
+    <div className="chat-history mb-5" ref={contentRef}>
       {currentMessages.history.map((msg: Message, index: number) => (
         <ChatMessage key={index} message={msg} />
       ))}
