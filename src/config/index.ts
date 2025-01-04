@@ -1,5 +1,5 @@
 const config = {
-    server:"http://localhost:9000/api"
-}
+  server: process.env.API_URL || "http://localhost:9000/api",
+};
 
 export default config;
