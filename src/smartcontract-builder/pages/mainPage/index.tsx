@@ -17,17 +17,20 @@ const MainPage = () => {
 
   return (
     <>
-      <SideBar />
-      <div className="w-full flex flex-col justify-between pt-0 gap-6 h-[calc(100vh-56px)]s overflow-auto">
-        <div>
-          <Header />
-          {state.isLoading ? <Loader type={"normal"} /> : <></>}
-          {/* <div className="chat-container"> */}
-          <div className="w-full">
+      {state.isLoading ? <Loader type={"normal"} /> : <></>}
+
+      <div className="max-w-[1390px] w-full mx-auto">
+        <Header />
+
+        <div className="max-w-[1390px] mx-auto px-4 xl:px-0 pt-5 flex">
+          <SideBar />
+
+          <div className="md:pl-4 w-full overflow-auto">
             <Steps />
+
+            {isFinalStep ? <ResultPage /> : <Chat />}
           </div>
         </div>
-        {isFinalStep ? <ResultPage /> : <Chat />}
       </div>
     </>
   );

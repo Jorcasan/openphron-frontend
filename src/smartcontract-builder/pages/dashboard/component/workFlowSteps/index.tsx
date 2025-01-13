@@ -35,7 +35,7 @@ const WorkflowSteps: React.FC = () => {
   // };
 
   return (
-    <div className="container mt-10 w-full glassy-background p-6 rounded-md">
+    <div className="container mt-10 w-full bg-white p-6 rounded-md">
       <div className="bg-white rounded-lg">
         <Textarea
           value={idea}
@@ -46,7 +46,7 @@ const WorkflowSteps: React.FC = () => {
         />
       </div>
       <div className="text-center mt-4">
-        <LoadingButton onClick={createIdea} className="create-button">
+        <LoadingButton onClick={createIdea} className="w-full create-button">
           Create
         </LoadingButton>
       </div>

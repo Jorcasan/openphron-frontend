@@ -5,10 +5,10 @@ import "./index.scss";
 
 const Chat = () => {
   return (
-    <div className="px-4 xl:px-6">
+    <>
       <ChatHistory />
       <ChatInput />
-    </div>
+    </>
   );
 };
 

@@ -49,18 +49,29 @@ const Subscriptions = () => {
       <Header />
       <div className="container mt-10 glassy-background !border-none rounded-lg pb-4">
         <Table>
-          <TableCaption>A list of your subscription.</TableCaption>
+          <TableCaption
+            className={`${subscriptions.length === 0 ? "py-10" : ""}`}
+          >
+            A list of your subscription.
+          </TableCaption>
           <TableHeader className="bg-primary/80">
-            <TableRow className="hover:bg-primary">
-              <TableHead className="text-white rounded-tl-lg pl-4">
+            <TableRow className="theme-gradient">
+              <TableHead className="font-light tracking-wider py-4 uppercase text-white rounded-tl-lg pl-6">
                 Number
               </TableHead>
-              <TableHead className="text-white">Oracle Id</TableHead>
-              <TableHead className="text-white">Oracle Name</TableHead>
-              <TableHead className="text-white">User Address</TableHead>
-              <TableHead className="text-white">User Address</TableHead>
-              <TableHead className="text-white">User Contract Id</TableHead>
-              <TableHead className="text-white rounded-tr-lg pr-4">
+              <TableHead className="font-light tracking-wider py-4 uppercase text-white">
+                Oracle Id
+              </TableHead>
+              <TableHead className="font-light tracking-wider py-4 uppercase text-white">
+                Oracle Name
+              </TableHead>
+              <TableHead className="font-light tracking-wider py-4 uppercase text-white">
+                User Address
+              </TableHead>
+              <TableHead className="font-light tracking-wider py-4 uppercase text-white">
+                User Contract Id
+              </TableHead>
+              <TableHead className="font-light tracking-wider py-4 uppercase text-white rounded-tr-lg pr-6">
                 Expire
               </TableHead>
             </TableRow>

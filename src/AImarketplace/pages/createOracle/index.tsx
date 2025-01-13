@@ -16,11 +16,18 @@ const CreateOracle = () => {
 
   return (
     <>
-      <Sidebar setOracleId={setOracleId} />
       <div className="w-full">
         <Header />
-        <div className="pt-10">
-          {oracleId === null ? <CreatePanel /> : <MainPanel oracle={oracle} />}
+
+        <div className="max-w-[1390px] px-4 xl:px-0 flex mx-auto pt-4">
+          <Sidebar setOracleId={setOracleId} />
+          <div className="w-full pt-10">
+            {oracleId === null ? (
+              <CreatePanel />
+            ) : (
+              <MainPanel oracle={oracle} />
+            )}
+          </div>
         </div>
       </div>
     </>

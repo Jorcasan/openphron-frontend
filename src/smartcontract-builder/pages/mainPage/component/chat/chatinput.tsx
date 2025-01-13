@@ -37,7 +37,7 @@ const ChatInput = () => {
   };
 
   return (
-    <div className="bg-white rounded-[6px]  w-full p-4 shadow-md">
+    <div className="bg-white rounded-[16px] w-full p-4 shadow-md">
       <div className="flex flex-wrap items-end gap-2">
         <div className="flex-grow">
           <Textarea

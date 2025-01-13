@@ -86,13 +86,13 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   const { pathname } = useLocation();
 
   return (
-    <div className="w-full">
+    <>
       {pathname === "/" ? <Header /> : null}
       {pathname === "/" ? (
         children
       ) : (
         <SidebarProvider>{children}</SidebarProvider>
       )}
-    </div>
+    </>
   );
 };

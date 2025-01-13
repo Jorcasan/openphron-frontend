@@ -48,12 +48,8 @@ const Header: React.FC = () => {
   }, [timer]);
 
   return (
-    <header
-      className={`${
-        pathname !== "/" ? "bg-white shadow-md" : "glassy-background"
-      } py-2 z-10 px-6 sticky top-0`}
-    >
-      <div className="container flex justify-between items-center">
+    <header className={`mt-5 rounded-full px-4 xl:px-0 z-10  sticky top-0`}>
+      <div className="bg-white rounded-full max-w-[1390px] py-2 px-6 mx-auto flex justify-between items-center">
         {/* <Link to="/" className="logo">
           <img
             className="logo-img"
@@ -67,10 +63,30 @@ const Header: React.FC = () => {
         <nav className="hidden lg:flex gap-6">
           {address ? (
             <>
-              <Link to="/oracle">AI Library</Link>
-              <Link to="/create-oracle">Contribute</Link>
-              <Link to="/agent">My Contracts</Link>
-              <Link to="/subscriptions">My Subscriptions</Link>
+              <Link
+                to="/oracle"
+                className={pathname === "/" ? "font-semibold" : ""}
+              >
+                AI Library
+              </Link>
+              <Link
+                to="/create-oracle"
+                className={pathname === "/create-oracle" ? "font-semibold" : ""}
+              >
+                Contribute
+              </Link>
+              <Link
+                to="/agent"
+                className={pathname === "/agent" ? "font-semibold" : ""}
+              >
+                My Contracts
+              </Link>
+              <Link
+                to="/subscriptions"
+                className={pathname === "/subscriptions" ? "font-semibold" : ""}
+              >
+                My Subscriptions
+              </Link>
             </>
           ) : (
             <>
@@ -125,7 +141,7 @@ const Header: React.FC = () => {
                 <div className="block w-full sm:hidden mt-6">
                   <ConnectWallet
                     switchToActiveChain={true}
-                    className="!rounded-full !w-full !px-6 !h-10"
+                    className="!rounded-full !w-full !px-6"
                   />
                 </div>
               </SheetContent>

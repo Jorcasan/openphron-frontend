@@ -3,6 +3,7 @@ import ContentViewer from "../../../../components/contentViewer";
 import useContract from "../../../../hooks/contract";
 import useWorkflow from "../../../../hooks/workflow";
 import Modal from "../../../../components/modal";
+import { ScrollArea } from "../../../../../components/ui/scroll-area";
 import "./index.scss";
 
 const ResultPage = () => {
@@ -28,28 +29,30 @@ const ResultPage = () => {
   }, [currentContract, workflow]);
 
   return (
-    <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 p-6">
-      {results.map((result, index) => (
-        <ResultCard
-          result={result}
-          key={index}
-          onClick={() => handleCardClick(index)}
-        />
-      ))}
-      {showModal != -1 && (
-        <Modal onClose={closeModal}>
-          <h2 className="card-name">{results[showModal].name}</h2>
-          <ContentViewer content={results[showModal].content} />
-        </Modal>
-      )}
-    </div>
+    <ScrollArea className="h-[calc(100vh-190px)] overflow-auto">
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        {results.map((result, index) => (
+          <ResultCard
+            result={result}
+            key={index}
+            onClick={() => handleCardClick(index)}
+          />
+        ))}
+        {showModal != -1 && (
+          <Modal onClose={closeModal}>
+            <h2 className="card-name">{results[showModal].name}</h2>
+            <ContentViewer content={results[showModal].content} />
+          </Modal>
+        )}
+      </div>
+    </ScrollArea>
   );
 };
 
 const ResultCard = ({ result, onClick }) => {
   return (
     <div
-      className="w-full overflow-hidden glassy-background px-4 py-4 rounded-[8px]"
+      className="w-full overflow-hidden cursor-pointer bg-white px-4 py-4 rounded-[8px]"
       onClick={onClick}
     >
       <div className="w-full">

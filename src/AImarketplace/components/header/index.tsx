@@ -4,11 +4,9 @@ import SearchPan from "../search";
 
 const OracleHeader = () => {
   return (
-    <header>
-      <nav>
-        <SearchPan />
-      </nav>
-    </header>
+    <div className="w-full">
+      <SearchPan />
+    </div>
   );
 };
 

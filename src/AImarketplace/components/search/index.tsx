@@ -7,18 +7,16 @@ const SearchPan = () => {
 
   return (
     <div className="max-w-[300px]">
-      <div className="search-container">
-        <div className="search-input-container bg-white rounded-lg">
-          <Input
-            type="text"
-            placeholder="ETH, Fantom, ..."
-            className="rounded-lg"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            aria-label="Search cryptocurrencies"
-          />
-          {/* <label className="search-label"> */}
-          {/* <input
+      <Input
+        type="text"
+        placeholder="ETH, Fantom, ..."
+        className="rounded-full bg-white px-5 py-5"
+        value={searchInput}
+        onChange={(e) => setSearchInput(e.target.value)}
+        aria-label="Search cryptocurrencies"
+      />
+      {/* <label className="search-label"> */}
+      {/* <input
               type="text"
               placeholder="ETH, Fantom, ..."
               className="search-input"
@@ -26,9 +24,7 @@ const SearchPan = () => {
               onChange={(e) => setSearchInput(e.target.value)}
               aria-label="Search cryptocurrencies"
             /> */}
-          {/* </label> */}
-        </div>
-      </div>
+      {/* </label> */}
     </div>
   );
 };

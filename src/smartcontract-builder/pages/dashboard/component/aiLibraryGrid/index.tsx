@@ -12,18 +12,18 @@ const AILibrary = () => {
 
   return (
     <div className="container">
-      <div className="glassy-background py-5 px-8 rounded-md">
+      <div className="bg-white py-5 px-8 rounded-md">
         <h1 className="text-center font-bold text-3xl mb-6">
           <Link to="/oracle">AI Library</Link>
         </h1>
         {/* <hr /> */}
         <div className="pb-6">
-          <div className="bg-primary flex-wrap gap-6 md:justify-between justify-center px-6 text-white rounded-lg flex py-3">
-            <h3 className="font-semibold">DeepAI</h3>
-            <h3 className="font-semibold">Sports</h3>
-            <h3 className="font-semibold">Finance</h3>
-            <h3 className="font-semibold">Game</h3>
-            <h3 className="font-semibold">StarryAI</h3>
+          <div className="theme-gradient flex-wrap gap-10 md:justify-between justify-center px-16 text-white flex py-5 rounded-lg md:rounded-full">
+            <h3 className="font-light">DeepAI</h3>
+            <h3 className="font-light">Sports</h3>
+            <h3 className="font-light">Finance</h3>
+            <h3 className="font-light">Game</h3>
+            <h3 className="font-light">StarryAI</h3>
           </div>
           {/* <hr /> */}
         </div>
