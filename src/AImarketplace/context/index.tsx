@@ -1,5 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode, useCallback } from 'react';
-
+import { createContext, useContext, useState, useCallback } from 'react';
 
 const initState: OracleState = {
   oracles: [],
@@ -18,20 +17,19 @@ export function useGlobalContext(): OracleContextValue {
   return context;
 }
 
-export const GlobalContextProvider = ({ children }: any) => {
+export const OracleContextProvider = ({ children }: any) => {
   const [state, setState] = useState<OracleState>(initState);
-
 
   const update = useCallback((newState: Partial<OracleState>) => {
     setState((prevState) => ({ ...prevState, ...newState }));
   }, []);
 
   return (
-    <GlobalContext.Provider value={{ state, update }
+    <GlobalContext.Provider value={{ state, update  }
     }>
       {children}
     </GlobalContext.Provider>
   );
 };
 
-export default GlobalContextProvider;
+export default OracleContextProvider;

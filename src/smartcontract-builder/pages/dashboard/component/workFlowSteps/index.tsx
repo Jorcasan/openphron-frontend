@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom'
 import useContract from '../../../../hooks/contract';
 import LoadingButton from '../../../../components/buttons';
-import { useAddress } from '@thirdweb-dev/react';
 import './index.scss';
+import { useAccount } from 'wagmi';
 
 const WorkflowSteps: React.FC = () => {
-  const address = useAddress()
+  const {address} = useAccount()
   const navigate = useNavigate();
   const [idea, setIdea] = useState("");
   const { createContract } = useContract();

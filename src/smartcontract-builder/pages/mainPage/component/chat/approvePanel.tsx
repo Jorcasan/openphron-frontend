@@ -1,11 +1,11 @@
 import React, { useContext, useEffect, useMemo, useState } from 'react';
 import useContract from '../../../../hooks/contract';
 import useWorkflow from '../../../../hooks/workflow';
-import { GlobalContext } from '../../../../context';
+import { ContractContext } from '../../../../context';
 import { Button } from '@mui/material';
 
 const ApprovePanel = () => {
-    const { state } = useContext(GlobalContext) as ContractContextValue;
+    const { state } = useContext(ContractContext) as ContractContextValue;
     const { stepId, currentMessages, approve } = useContract();
     const { workflow } = useWorkflow();
     const [autoApproveTime, setAutoApproveTime] = useState(15);

@@ -1,4 +1,3 @@
-import React from "react";
 import useContract from "../../../../hooks/contract";
 import useContracts from "../../../../hooks/contracts";
 import './index.scss'

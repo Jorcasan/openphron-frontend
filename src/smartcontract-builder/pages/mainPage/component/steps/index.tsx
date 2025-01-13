@@ -1,9 +1,7 @@
-import React, { useMemo } from "react";
+import React, { useMemo } from 'react';
 import './index.scss'
 import useContract from "../../../../hooks/contract";
 import useWorkflow from "../../../../hooks/workflow";
-
-
 
 const Steps = () => {
     const { workflow } = useWorkflow() as UseWorkflowReturn;

@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-
+import { useState } from 'react';
 import useOracles from '../../../../hooks/useOracles';
 import TextField from "../../../../components/textField";
 import Button from '../../../../components/button';

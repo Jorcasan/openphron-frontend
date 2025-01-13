@@ -30,15 +30,12 @@
         gap: 2rem;
         font-size: 1.25rem;
 
-
-
         nav {
             margin: auto;
             background: linear-gradient(to right, #857ae4, #eee, #cf6775);
             background-clip: text;
             -webkit-text-fill-color: transparent;
             font-weight: bolder;
-
 
             a {
                 margin-left: 20px;
@@ -49,22 +46,14 @@
         }
     }
 
-
-
-
-
 }
 
-
-
-
-
-
-
-
-.logo:hover {}
-
-
+.active-link {
+    border-bottom: solid 2px #ffff;
+    background: linear-gradient(to right, #ffff, #ffff, #ffff);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 
 
 .connect-button {
@@ -76,18 +65,14 @@
     font-family: Inter, sans-serif;
     font-size: 16px;
     color: #FFFFFF;
-    /* white */
     background: #636AE8FF;
-    /* primary-500 */
     border: none;
     border-radius: 10px;
     transition: background 0.3s ease;
-    /* smooth transition */
 }
 
 .connect-button:hover {
     background: #4850E4FF;
-    /* primary-550 */
 }
 
 /* Responsive Styles */
@@ -102,12 +87,10 @@
         flex-direction: column;
         gap: 1rem;
         font-size: 1rem;
-        /* smaller font size on mobile */
     }
 
     .connect-button {
         width: 100%;
-        /* full-width button on mobile */
         margin-top: 10px;
     }
 }

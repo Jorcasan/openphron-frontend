@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-
+import { useState } from 'react';
 import useOracles from '../../hooks/useOracles';
 import './index.scss';
 import Sidebar from './components/sidebar';
@@ -14,7 +13,7 @@ const CreateOracle = () => {
 
     return (
         <div className="create-oracle-page">
-            <Sidebar setOracleId={setOracleId} />
+            <Sidebar setOracleId={setOracleId} oracleId={oracleId} />
             <div className='content'>
                 {
                     oracleId === null ? <CreatePanel /> : <MainPanel oracle={oracle} />

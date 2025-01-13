@@ -1,9 +1,7 @@
 import React, { createContext, useState, ReactNode } from 'react';
 
-
-
 // Create the context with a default value
-export const GlobalContext = createContext<ContractContextValue | undefined>(undefined);
+export const ContractContext = createContext<ContractContextValue | undefined>(undefined);
 
 const initState: ContractState = {
     address: "",
@@ -19,7 +17,7 @@ const initState: ContractState = {
 };
 
 // Define the context provider component
-const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+const ContractContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [state, setState] = useState<ContractState>(initState);
 
     const update = (newState: any) => {
@@ -27,10 +25,10 @@ const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     };
 
     return (
-        <GlobalContext.Provider value={{ state, update }}>
+        <ContractContext.Provider value={{ state, update }}>
             {children}
-        </GlobalContext.Provider>
+        </ContractContext.Provider>
     );
 };
 
-export default ContextProvider;
+export default ContractContextProvider;

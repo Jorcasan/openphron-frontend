@@ -1,15 +1,14 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { ethers } from "ethers";
-import { useSigner } from "@thirdweb-dev/react";
-
 import { useGlobalContext } from "../context";
 import { marketplaceContract } from "../blockchain";
 import useQuestions from "./useQuestions";
+import  { useEthersSigner } from "../../utils/useSigner";
 
 const useOracle = ({ id }): UseOracleReturn => {
-    const signer = useSigner();
-    const { state, update } = useGlobalContext() as OracleContextValue;
+    const { state } = useGlobalContext() as OracleContextValue;
     const { updateQuestions } = useQuestions() as UseQuestionsReturn;
+    const signer:any = useEthersSigner();
 
     const oracle: any = useMemo(() => {
         const _oracle = state.oracles.find(oracle => oracle.id === id);
@@ -59,5 +58,4 @@ const useOracle = ({ id }): UseOracleReturn => {
         updateQuestion
     };
 };
-
 export default useOracle;

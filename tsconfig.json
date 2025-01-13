@@ -24,5 +24,4 @@
   "ts-node": {"files": true},
   "include": ["src/**/*"], // Specify the files to include
   "exclude": ["node_modules"] // Specify files to exclude
-
 }

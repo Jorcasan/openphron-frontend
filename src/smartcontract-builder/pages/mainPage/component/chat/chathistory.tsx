@@ -2,11 +2,11 @@ import { useContext, useEffect, useRef } from "react";
 import "./chathistory.scss";
 import ApprovePanel from "./approvePanel";
 import useContract from "../../../../hooks/contract";
-import { GlobalContext } from "../../../../context";
+import { ContractContext } from "../../../../context";
 import ContentViewer from "../../../../components/contentViewer";
 
 const ChatHistory: React.FC = () => {
-    const { state } = useContext(GlobalContext) as ContractContextValue;
+    const { state } = useContext(ContractContext) as ContractContextValue;
     const { currentMessages } = useContract();
 
     const contentRef = useRef<any>(null);

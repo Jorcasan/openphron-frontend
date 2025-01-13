@@ -27,3 +27,54 @@ export const generateChartCode = (chartData: string) => {
     const codeString = `${chartData}`;
     return codeString;
 };
+
+export const validateParameters = (parameters) => {
+    let flag = true;
+    parameters.forEach(element => {
+        if (!element) {
+            flag = false;
+            return;
+        };
+    });
+    return flag;
+}
+
+export const displayData = (data) => {
+    if (typeof data === 'undefined') {
+        return 'undefined';
+    }
+    if (data === null) {
+        return 'null';
+    }
+    if (typeof data === 'boolean') {
+        return data ? 'true' : 'false';
+    }
+    if (typeof data === 'number') {
+        return data.toFixed(2);
+    }
+    if (typeof data === 'symbol') {
+        return data.toString();
+    }
+    if (typeof data === 'function') {
+        return data.toString();
+    }
+    if (data instanceof Date) {
+        return data.toISOString();
+    }
+    if (typeof data === 'object') {
+        if (Array.isArray(data)) {
+            return data.map(displayData).join(', ');
+        }
+        if (typeof data.toString === 'function') {
+            return data.toString();
+        }
+        return JSON.stringify(data);
+    }
+    if (typeof data === 'string') {
+        if (data.includes('\n')) {
+            return data.split('\n').map(line => line.trim()).join(', ');
+        }
+        return `${data}`;
+    }
+    return String(data);
+};

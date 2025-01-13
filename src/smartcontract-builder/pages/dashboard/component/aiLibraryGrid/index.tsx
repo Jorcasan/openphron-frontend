@@ -1,10 +1,7 @@
-import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import image from '../../../../../AImarketplace/assets/oracleImage.webp'
-
 import useOracles from '../../../../../AImarketplace/hooks/useOracles';
 import './index.scss'
-import { styledString } from '../../../../../AImarketplace/utils';
 
 const AILibrary = () => {
   const { someOracles } = useOracles();

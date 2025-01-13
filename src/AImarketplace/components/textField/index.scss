@@ -11,8 +11,17 @@
         padding: 10px;
         font-size: 18px;
         border-radius: 5px;
-        border: 1px solid #ffffff;
+        border: 1px solid #b3b3b3;
         background-color: #ffffff;
+    }
+
+    textarea{
+        font-size: 20px;
+        padding: 10px;
+        min-width: 95%;
+        max-width: 95%;
+        max-height: 100px;
+        min-height: 100px;
     }
 
     button {

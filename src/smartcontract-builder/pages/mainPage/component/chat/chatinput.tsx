@@ -1,11 +1,11 @@
 import { useContext, useState } from "react";
 import LoadingButton from "../../../../components/buttons";
 import useContract from "../../../../hooks/contract"
-import { GlobalContext } from "../../../../context";
+import { ContractContext } from "../../../../context";
 import "./chatinput.scss";
 
 const ChatInput = () => {
-    const { state, update } = useContext(GlobalContext) as ContractContextValue;
+    const { state, update } = useContext(ContractContext) as ContractContextValue;
     const { sendMessage } = useContract() as UseContractReturn;
     const { currentContract }: { currentContract: any } = useContract()
 

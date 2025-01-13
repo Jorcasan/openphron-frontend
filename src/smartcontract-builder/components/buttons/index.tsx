@@ -1,8 +1,8 @@
 import { useContext } from "react";
-import { GlobalContext } from "../../context";
+import { ContractContext } from "../../context";
 
 const LoadingButton = (props) => {
-    const { state } = useContext(GlobalContext) as ContractContextValue;
+    const { state } = useContext(ContractContext) as ContractContextValue;
     const { onClick, className = "", children } = props;
     return (
         <button

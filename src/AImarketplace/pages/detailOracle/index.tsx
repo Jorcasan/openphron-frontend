@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext, } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import useOracle from '../../hooks/useOracle';
 import useQuestions from '../../hooks/useQuestions';
@@ -58,10 +58,11 @@ const OracleDataContrainer = ({ description, openModal, subscriptionPrice, name 
             <div className='oracle-data-container-right'>
                 <div className='left-content'>
                     <div className='oracle-data-container-right-top'>
-                        <span className='items'>NAME: <span style={{ color: '#4850E4FF' }}>{name ? name : ""}</span></span>
+
+                        <span className='items'>NAME: <span className='name-title' style={{ color: '#4850E4FF' }}>{name ? name : ""}</span></span>
                     </div>
                     <div className='oracle-data-container-right-main'>
-                        <p>
+                        <p className='description-title'>
                             <span className='title'>DESCRIPTION: </span>
                             {description}
                         </p>
@@ -72,7 +73,7 @@ const OracleDataContrainer = ({ description, openModal, subscriptionPrice, name 
                     <div className='oracle-data-container-right-top'>
                         <span className='price'>PRICE: <span style={{ color: '#4850E4FF' }}>{subscriptionPrice}</span></span>
                     </div>
-                    <button onClick={openModal} className='subscribe-button'>subscribe</button>
+                    <button onClick={openModal} className='subscribe-button'>Subscribe</button>
                 </div>
             </div>
         </div>
@@ -122,14 +123,10 @@ const SubScribleModal = ({ subscribe, isModalOpen, closeModal }) => {
                 onChange={(e) => setContractAddress(e.target.value)}
                 label='Contract Address Please'
             />
-            {/* <TextField
-                value={'SUBSCRIBE'}
-                tagType='button'
-                onChange={() => subscribe(contractAddress)}
-            /> */}
+
             <Button
                 onClick={onSubscribe}
-                value={isLoading?"Loading":"SUBSCRIBE"}
+                value={isLoading ? "Loading" : "SUBSCRIBE"}
                 isLoading={isLoading}
             >
             </Button>

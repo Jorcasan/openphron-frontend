@@ -1,8 +1,11 @@
 import axios from "axios";
-import config from "../../config";
+import { config } from "../../config";
+
+console.log({config});
 
 const serverProvider = {
     serverUrl: config.server,
+    deployUrl: config.deploy,
     createContract: async (data: any) => {
         const response = await axios.post(serverProvider.serverUrl + "/contract", data);
         return response.data;
@@ -25,6 +28,10 @@ const serverProvider = {
     },
     deleteContract: async (_id) => {
         const response = await axios.delete(serverProvider.serverUrl + `/contract/${_id}`);
+        return response.data;
+    },
+    compileContract: async (contractCode) => {
+        const response = await axios.post(serverProvider.deployUrl + "/test", {contractCode});
         return response.data;
     }
 }

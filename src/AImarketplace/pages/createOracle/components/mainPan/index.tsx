@@ -1,12 +1,12 @@
-import React, { useState, useContext } from "react";
+import { useState } from "react";
 import QuestionAnswer from "../../../../components/question";
 import useQuestions from "../../../../hooks/useQuestions";
 import TextField from "../../../../components/textField";
 import useOracle from "../../../../hooks/useOracle";
 import Modal from "../../../../components/modal";
-import "./index.scss";
 import Button from "../../../../components/button";
 import Oracle from "../../../oracleLists/components/oracle";
+import "./index.scss";
 
 const MainPanel = ({ oracle }) => {
 
@@ -33,7 +33,7 @@ const MainPanel = ({ oracle }) => {
     return (
         <div className='main-panel'>
             <div className="questions">
-                <button className='question-button' onClick={openModal}>addQuestion</button>
+                <button className='question-button' onClick={openModal}>AddQuestion</button>
 
                 {
                     questions && questions.map((question, index) =>
@@ -57,7 +57,7 @@ const MainPanel = ({ oracle }) => {
 
                     <TextField
                         value={question}
-                        tagType={"input"}
+                        tagType={"textarea"}
                         type={"text"}
                         label={"question please"}
                         onChange={(e) => setQuestion(e.target.value)}
@@ -65,7 +65,7 @@ const MainPanel = ({ oracle }) => {
 
                     <TextField
                         value={answer}
-                        tagType={"input"}
+                        tagType={"textarea"}
                         type={"text"}
                         label={"answer please"}
                         onChange={(e) => setAnswer(e.target.value)}

@@ -5,3 +5,8 @@ export const styledString = (str: string, limit: number = 20): string => {
 export const styledBigInt = (bigNum: number, decimals: number = 18): number => {
     return Number(bigNum / 10 ** decimals)
 }
+
+export const capitalizeSentences = (text) => {
+    return text.replace(/(?<=\.|\?|\!)\s*(\w)/g, (match) => match.toUpperCase())
+               .replace(/^(\w)/, (match) => match.toUpperCase());
+};

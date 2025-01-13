@@ -1,12 +1,9 @@
 import React from "react";
 import useOracles from "../../hooks/useOracles";
-import OracleHeader from "../../components/header";
 import "./index.scss";
 import Oracle from "./components/oracle";
 
 // Define the type for an Oracle
-
-
 const styles: React.CSSProperties = {
     display: "flex",
     flexWrap: "wrap",
@@ -19,7 +16,6 @@ const OracleList: React.FC = () => {
 
     return (
         <main className="main">
-            <OracleHeader />
             <div className="item-list" style={styles}>
                 {oracles.map((oracle: Oracle, index: number) => (
                     <Oracle oracle={oracle} key={index} />

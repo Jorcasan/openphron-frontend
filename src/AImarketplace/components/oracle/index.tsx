@@ -1,4 +1,3 @@
-import React from "react";
 import { styledString } from "../../utils";
 import image from '../../assets/oracleImage.webp';
 import { useNavigate } from "react-router-dom";
