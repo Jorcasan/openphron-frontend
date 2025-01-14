@@ -1,4 +1,3 @@
-import React from 'react';
 import "./index.scss"
 
 
@@ -10,7 +9,6 @@ const TextField = ({ value, onChange, label, type, tagType }: any) => {
                     <textarea
                         value={value}
                         onChange={onChange}
-                        rows={5}
                         placeholder={label}
                     />
                 );

@@ -6,7 +6,7 @@ import {
   SidebarGroupLabel,
 } from "../../../../../components/ui/sidebar";
 import "./index.scss";
-import { useAddress } from "@thirdweb-dev/react";
+// import { useAddress } from "@thirdweb-dev/react";
 import { Button } from "../../../../../components/ui/button";
 import { ScrollArea } from "../../../../../components/ui/scroll-area";
 import { MenuIcon, Plus } from "lucide-react";
@@ -19,23 +19,29 @@ import {
 } from "../../../../../components/ui/sheet";
 import { Logo } from "../../../../../components/ui/logo";
 import phronEyeSrc from "../../../../../assets/phron-eye.png";
+import { useAccount } from "wagmi";
 
 const CSidebar = ({ setOracleId }) => {
   const [isOpen, setIsOpen] = useState(false);
-
-  const address = useAddress();
+  const { address } = useAccount();
   const { oracles } = useOracles();
-  let userOracles = oracles.filter((item) => item.owner == address);
+  const [flag, setFlag] = useState(0);
+
+  const userOracles = oracles.filter((item) => item.owner === address);
 
   useEffect(() => {
-    if (userOracles.length > 0) setOracleId(userOracles[0].id);
-  }, []);
+    if (userOracles.length > 0 && flag === 0) {
+      setOracleId(userOracles[0].id);
+      setFlag(1);
+    }
+  }, [userOracles, flag, setOracleId]);
 
   return (
     <div className="relative">
+      {/* Desktop Sidebar */}
       <div className="hidden p-5 bg-white rounded-2xl md:flex flex-col justify-center w-full max-w-[320px] h-[calc(100vh-110px)]">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 mb-2">
             <img
               src={phronEyeSrc}
               alt="phron icon"
@@ -46,20 +52,21 @@ const CSidebar = ({ setOracleId }) => {
             <h2 className="text-lg font-semibold">Oracles</h2>
           </div>
 
-          {userOracles.map((oracle, index) => (
-            <div
-              key={index}
-              className="item"
-              onClick={() => setOracleId(oracle.id)}
-            >
-              {styledString(oracle.name)}
-            </div>
-          ))}
-
-          {userOracles.length === 0 ? (
+          {userOracles.length > 0 ? (
+            userOracles.map((oracle, index) => (
+              <div
+                key={index}
+                className="item cursor-pointer"
+                onClick={() => setOracleId(oracle.id)}
+              >
+                {styledString(oracle.name)}
+              </div>
+            ))
+          ) : (
             <p className="text-sm mt-3 opacity-70">No Oracles found</p>
-          ) : null}
+          )}
         </div>
+
         <Button className="mt-auto" variant="outline" asChild>
           <Link to="/create-oracle">
             <Plus className="mr-2 w-4 h-4" />
@@ -73,9 +80,7 @@ const CSidebar = ({ setOracleId }) => {
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
             <Button
-              onClick={() => {
-                setIsOpen(true);
-              }}
+              onClick={() => setIsOpen(true)}
               variant="outline"
               className="inline-block absolute left-0 top-0 lg:hidden rounded-full"
             >
@@ -84,7 +89,7 @@ const CSidebar = ({ setOracleId }) => {
           </SheetTrigger>
           <SheetContent
             side="left"
-            className="w-[300px] sm:w-[400px] border-black "
+            className="w-[300px] sm:w-[400px] border-black"
           >
             <SheetTitle>
               <Logo />
@@ -96,7 +101,7 @@ const CSidebar = ({ setOracleId }) => {
                   {userOracles.map((oracle, index) => (
                     <div
                       key={index}
-                      className="item"
+                      className="item cursor-pointer"
                       onClick={() => setOracleId(oracle.id)}
                     >
                       {styledString(oracle.name)}
@@ -107,7 +112,7 @@ const CSidebar = ({ setOracleId }) => {
 
               <div className="p-4">
                 <Button className="w-full" variant="outline">
-                  <Link to="/" className="flex gap-2">
+                  <Link to="/create-oracle" className="flex gap-2">
                     <Plus className="h-4 w-4" />
                     <span>Add New Oracle</span>
                   </Link>

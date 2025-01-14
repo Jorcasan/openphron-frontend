@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./index.scss";
 import { Input } from "../../../components/ui/input";
+import "./index.scss";
 
 const SearchPan = () => {
   const [searchInput, setSearchInput] = useState<string>("");

@@ -1,9 +1,9 @@
 import React from "react";
 import useOracles from "../../hooks/useOracles";
-import OracleHeader from "../../components/header";
 import "./index.scss";
 import Oracle from "./components/oracle";
 import Header from "../../../smartcontract-builder/components/header";
+import OracleHeader from "../../../AImarketplace/components/header";
 // Define the type for an Oracle
 
 const styles: React.CSSProperties = {
@@ -18,7 +18,6 @@ const OracleList: React.FC = () => {
 
   return (
     <div className="w-full">
-      <Header />
       <main className="max-w-[1390px] mx-auto px-4 xl:px-0 pt-10">
         <OracleHeader />
         <div

@@ -3,6 +3,7 @@ import "./index.scss";
 import useContract from "../../../../hooks/contract";
 import useWorkflow from "../../../../hooks/workflow";
 import { CheckIcon } from "lucide-react";
+import "./index.scss";
 
 const Steps = () => {
   const { workflow } = useWorkflow() as UseWorkflowReturn;

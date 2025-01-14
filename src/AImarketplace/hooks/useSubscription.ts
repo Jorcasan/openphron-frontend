@@ -1,8 +1,8 @@
-import { useAddress } from "@thirdweb-dev/react";
+import { useAccount } from "wagmi";
 import serverProvider from "../service/serverProvider";
 
 const useSubscription = () => {
-    const address = useAddress();
+    const { address } = useAccount();
 
     const getSubscriptionForOracle = async (oracle_id: String): Promise<SubScription[]> => {
         const subscriptions = await serverProvider.getSubscriptionForOracle(oracle_id);

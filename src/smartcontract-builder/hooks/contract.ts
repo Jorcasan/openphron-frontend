@@ -1,13 +1,15 @@
-import React, { useContext, useMemo } from 'react';
-import { GlobalContext } from '../context';
-import { useAddress } from '@thirdweb-dev/react';
+import { useContext, useMemo } from 'react';
+import { ContractContext } from '../context';
 import serverProvider from '../service/server';
 import useContracts from './contracts';
+import { useAccount } from 'wagmi';
+import useWorkflow from './workflow';
 
 const useContract = () => {
-    const address = useAddress() as string;
-    const { state, update } = useContext(GlobalContext) as ContractContextValue;
+    const { address } = useAccount();
+    const { state, update } = useContext(ContractContext) as ContractContextValue;
     const { updateContracts }: any = useContracts();
+    const { workflow } = useWorkflow();
 
     const currentContract: any = useMemo(() => {
         if (state.contracts.length === 0) return;
@@ -15,9 +17,23 @@ const useContract = () => {
     }, [state.contractId, state.contracts])
 
     const currentMessages = useMemo(() => {
-        if (!currentContract) return { history: [] };
+        if (!currentContract || !currentContract.steps[state.stepId]) return { history: [] };
         return currentContract.steps[state.stepId];
     }, [state.stepId, currentContract])
+
+    const results: any[] = useMemo(() => {
+        if (!currentContract) return [];
+        if (!workflow) return [];
+        return currentContract.steps.map((step: Step, index: number) => ({
+            name: workflow.assistors[index].name,
+            content: step.result
+        }));
+    }, [currentContract, workflow]);
+
+    const contractCode: string = useMemo(() => {
+        if (results.length < 3) return "";
+        return results[2].content;
+    }, [results])
 
     const createContract = async (idea: string) => {
         update({ isLoading: true });
@@ -96,17 +112,29 @@ const useContract = () => {
         }
     }
 
+    const compileContract = async (contractCode: string): Promise<any> => {
+        if (!contractCode) return null;
+        let reply = await serverProvider.compileContract(contractCode);
+        if (!reply.success) return null;
+        return reply;
+    }
+
+
+
     return {
         currentMessages,
         currentContract,
         stepId: state.stepId,
         isFinalStep: state.isFinalStep,
+        results,
+        contractCode,
         createContract,
         sendMessage,
         approve,
         changeStepId,
         changeToFinalStep,
-        deleteContract
+        deleteContract,
+        compileContract
     }
 }
 export default useContract;

@@ -1,9 +1,9 @@
 import { useContext } from "react";
-import { GlobalContext } from "../context";
+import { ContractContext } from "../context";
 import serverProvider from "../service/server";
 
 const useContracts = () => {
-    const { state, update } = useContext(GlobalContext) as ContractContextValue;
+    const { state, update } = useContext(ContractContext) as ContractContextValue;
 
     const updateContracts = async (address: string) => {
         if (!address) return;

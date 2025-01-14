@@ -4,6 +4,7 @@ import AILibraryGrid from "./component/aiLibraryGrid";
 import WorkflowSteps from "./component/workFlowSteps";
 import "./index.scss";
 import Header from "../../components/header";
+import "./index.scss";
 
 const Dashboard = () => {
   return (

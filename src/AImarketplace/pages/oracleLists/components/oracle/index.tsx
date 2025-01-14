@@ -30,11 +30,11 @@
 
 // export default Oracle;
 
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./index.scss";
 import image from "../../../../assets/oracleImage.webp";
 import { styledString } from "../../../../utils";
+import { Button } from "../../../../../components/ui/button";
 
 interface OracleProps {
   oracle: {
@@ -55,10 +55,10 @@ const Oracle: React.FC<OracleProps> = ({ oracle }) => {
 
   return (
     <div
-      className="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 ease-in-out transform hover:scale-105 cursor-pointer"
+      className="bg-white max-w-[500px] rounded-lg shadow-md overflow-hidden transition-transform duration-300 ease-in-out transform hover:scale-105 cursor-pointer"
       onClick={onDetail}
     >
-      <div className="relative h-48">
+      <div className="relative max-h-[200px] overflow-hidden">
         <img src={image} alt="Sports Information" className="object-cover" />
       </div>
       <div className="p-6">
@@ -74,15 +74,14 @@ const Oracle: React.FC<OracleProps> = ({ oracle }) => {
           <span className="text-lg font-bold text-indigo-600">
             {oracle.subscriptionPrice} ETH
           </span>
-          <button
-            className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors duration-300"
+          <Button
             onClick={(e) => {
               e.stopPropagation();
               onDetail();
             }}
           >
             View Details
-          </button>
+          </Button>
         </div>
       </div>
     </div>

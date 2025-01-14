@@ -4,11 +4,16 @@ import LoadingButton from "../../../../components/buttons";
 import { Button } from "../../../../../components/ui/button";
 import useContract from "../../../../hooks/contract";
 import { GlobalContext } from "../../../../context";
+import { ContractContext } from "../../../../context";
 import "./chatinput.scss";
 import { Send } from "lucide-react";
 
 const ChatInput = () => {
-  const { state, update } = useContext(GlobalContext) as ContractContextValue;
+  // const { state, update } = useContext(GlobalContext) as ContractContextValue;
+  // const { sendMessage } = useContract() as UseContractReturn;
+  // const { currentContract }: { currentContract: any } = useContract();
+
+  const { state, update } = useContext(ContractContext) as ContractContextValue;
   const { sendMessage } = useContract() as UseContractReturn;
   const { currentContract }: { currentContract: any } = useContract();
 

@@ -1,11 +1,11 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import image from "../../../../../AImarketplace/assets/oracleImage.webp";
-
 import useOracles from "../../../../../AImarketplace/hooks/useOracles";
 import "./index.scss";
 import { styledString } from "../../../../../AImarketplace/utils";
 import { ArrowRight } from "lucide-react";
+import "./index.scss";
 
 const AILibrary = () => {
   const { someOracles } = useOracles();
@@ -27,7 +27,7 @@ const AILibrary = () => {
           </div>
           {/* <hr /> */}
         </div>
-        <div className="grid grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {someOracles.map((oracle, i) => (
             <OracleCard oracleId={oracle.id} name={oracle.name} />
           ))}
@@ -60,7 +60,7 @@ const OracleCard = (props) => {
     //   <h4>Bitcoin predictor</h4>
     // </div>
     <div
-      className="oracle-card group cursor-pointer overflow-hidden rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105"
+      className="oracle-card group cursor-pointer overflow-hidden rounded-xl bg-white shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105"
       onClick={goOracle}
     >
       <div className="relative aspect-video overflow-hidden">
@@ -73,10 +73,10 @@ const OracleCard = (props) => {
       </div>
 
       <div className="p-4">
-        <h4 className="text-xl font-bold text-white mb-2">{name}</h4>
+        <h4 className="text-xl font-bold text-black mb-2">{name}</h4>
         {/* <p className="text-sm text-white/80 mb-4">Forecast the future of cryptocurrency</p> */}
         <div
-          className="flex items-center text-white/90 text-sm font-medium"
+          className="flex items-center text-black/90 text-sm font-medium"
           onClick={goOracle}
         >
           <span>Learn more</span>

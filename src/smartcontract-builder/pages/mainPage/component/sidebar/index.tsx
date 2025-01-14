@@ -20,6 +20,7 @@ import { ScrollArea } from "../../../../../components/ui/scroll-area";
 import {
   Tooltip,
   TooltipContent,
+  TooltipProvider,
   TooltipTrigger,
 } from "../../../../../components/ui/tooltip";
 import { SidebarProvider } from "../../../../../components/ui/sidebar";
@@ -64,21 +65,23 @@ const SideBar = () => {
                     className="w-full justify-between"
                   >
                     {contract.name}
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          className="h-6 w-2 text-muted-foreground hover:text-destructive"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            deleteContract(index);
-                          }}
-                          variant="ghost"
-                        >
-                          <Trash2 className="h-4 w-4 text-red-600" />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>Delete Contract</TooltipContent>
-                    </Tooltip>
+                    <TooltipProvider>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            className="h-6 w-2 text-muted-foreground hover:text-destructive"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              deleteContract(index);
+                            }}
+                            variant="ghost"
+                          >
+                            <Trash2 className="h-4 w-4 text-red-600" />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>Delete Contract</TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
                   </Button>
                 </div>
               ))}
@@ -130,22 +133,24 @@ const SideBar = () => {
                             className="w-full justify-between"
                           >
                             {contract.name}
-                            <Tooltip>
-                              <TooltipTrigger asChild>
-                                <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    deleteContract(index);
-                                  }}
-                                >
-                                  <Trash2 className="h-4 w-4" />
-                                </Button>
-                              </TooltipTrigger>
-                              <TooltipContent>Delete Contract</TooltipContent>
-                            </Tooltip>
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      deleteContract(index);
+                                    }}
+                                  >
+                                    <Trash2 className="h-4 w-4" />
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>Delete Contract</TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
                           </SidebarMenuButton>
                         </SidebarMenuItem>
                       ))}

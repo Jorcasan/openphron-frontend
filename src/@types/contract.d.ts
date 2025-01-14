@@ -12,6 +12,14 @@ interface ContractState {
     someOracles: Oracle[]
 }
 
+interface DeployedContract {
+    address: string;
+    contract: any;
+    abi: any;
+    constructorValues: any;
+    timestamp: string;
+}
+
 // Define the shape of the context value
 interface ContractContextValue {
     state: ContractState;
@@ -30,6 +38,7 @@ interface Assistor {
     result_instruction: string;
     minChatCount: number;
     isAuto: boolean;
+    action: boolean;
 }
 
 interface Contract {

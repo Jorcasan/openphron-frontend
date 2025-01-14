@@ -1,16 +1,14 @@
-import { useSigner } from "@thirdweb-dev/react";
+import { ethers } from "ethers";
 import { useGlobalContext } from "../context";
 import { marketplaceContract } from "../blockchain";
 import serverProvider from "../service/serverProvider";
-import { ethers } from "ethers";
-
-
+import  { useEthersSigner } from "../../utils/useSigner";
 
 const useOracles = () => {
     const { state, update } = useGlobalContext() as OracleContextValue;
-    const signer = useSigner();
+    const signer = useEthersSigner();
 
-    const updateOracle = async (): Promise<void> => {
+    const updateOracles = async (): Promise<void> => {
         try {
             const oracles = await serverProvider.getOracleList();
             console.log('Fetched oracles:', oracles);
@@ -43,6 +41,7 @@ const useOracles = () => {
             console.error("Signer is not available");
             return;
         }
+        console.log("signer: ", signer);
 
         try {
             const tx = await marketplaceContract.connect(signer).createOracle(
@@ -51,7 +50,7 @@ const useOracles = () => {
                 ethers.utils.parseUnits(price)
             );
             await tx.wait();
-            await updateOracle();
+            await updateOracles();
             console.log("Oracle created successfully.");
         } catch (error) {
             console.error("Error creating oracle:", error);
@@ -66,7 +65,7 @@ const useOracles = () => {
     return {
         oracles: state.oracles,
         someOracles: state.someOracles,
-        updateOracle,
+        updateOracles,
         createOracle,
         getOracleById,
         updateSomeOracle

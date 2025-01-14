@@ -3,6 +3,7 @@
 ## Description
 
 OpenPhron Marketplace provides a platform for users to explore various AI oracles and create smart contracts based on their ideas. The application consists of an AI Library for browsing oracles and a Workflow section for contract creation.
+
 ## Features
 
 - **OracleList**: All oracles generated in this project will appear in the browser and create oracles.
@@ -13,18 +14,29 @@ OpenPhron Marketplace provides a platform for users to explore various AI oracle
 
 1. Clone the repository:
 
+   ```bash
+   git clone https://github.com/idealbridgex/AI-smartcontract-builder/blob/main/frontend
+   ```
+
 2. Install dependencies:
    
    ```bash
    npm install
    ```
+3. Set up variables in .env file:
 
-5. Run the application:
+   -**REACT_APP_SERVER_URL**: http://your-Ip-Address:9001/api. (http://localhost:9001/api).
+
+   -**REACT_APP_DEPLOY_URL**: http://your-Ip-Address:9002/deploy. (http://localhost:9002/deploy).
+
+4. Run the application:
 
    Start the Client
    ```bash
    npm start
    ```
+
+
 
 ## License
 

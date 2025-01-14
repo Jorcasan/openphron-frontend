@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import ContentViewer from "../../../../components/contentViewer";
 import useContract from "../../../../hooks/contract";
 import useWorkflow from "../../../../hooks/workflow";
@@ -6,7 +6,7 @@ import Modal from "../../../../components/modal";
 import { ScrollArea } from "../../../../../components/ui/scroll-area";
 import "./index.scss";
 
-const ResultPage = () => {
+const ResultPage = ({ results }) => {
   const { currentContract } = useContract();
   const { workflow } = useWorkflow();
   const [showModal, setShowModal] = useState(-1);
@@ -19,14 +19,14 @@ const ResultPage = () => {
     setShowModal(-1);
   };
 
-  const results: any[] = useMemo(() => {
-    if (!currentContract) return [];
-    if (!workflow) return [];
-    return currentContract.steps.map((step: Step, index: number) => ({
-      name: workflow.assistors[index].name,
-      content: step.result,
-    }));
-  }, [currentContract, workflow]);
+  // const results: any[] = useMemo(() => {
+  //   if (!currentContract) return [];
+  //   if (!workflow) return [];
+  //   return currentContract.steps.map((step: Step, index: number) => ({
+  //     name: workflow.assistors[index].name,
+  //     content: step.result,
+  //   }));
+  // }, [currentContract, workflow]);
 
   return (
     <ScrollArea className="h-[calc(100vh-190px)] overflow-auto">

@@ -1,8 +1,7 @@
-import { useAddress } from "@thirdweb-dev/react";
+// import { useAddress } from "@thirdweb-dev/react";
 import React, { useEffect, useMemo, useState } from "react";
+// import { useEffect, useState } from 'react';
 import useSubscription from "../../hooks/useSubscription";
-import Oracle from "../../components/oracle";
-import { Preview } from "@mui/icons-material";
 import Subscription from "../../components/subscription";
 import "./index.scss";
 import useOracles from "../../hooks/useOracles";
@@ -17,6 +16,8 @@ import {
   TableHeader,
   TableRow,
 } from "../../../components/ui/table";
+import { useAccount } from "wagmi";
+import "./index.scss";
 
 const styles: React.CSSProperties = {
   display: "flex",
@@ -28,7 +29,7 @@ const styles: React.CSSProperties = {
 const Subscriptions = () => {
   const { getSubscriptionForUser } = useSubscription();
   const [subscriptions, setSubscriptions] = useState([]);
-  const address = useAddress();
+  const { address } = useAccount();
 
   useEffect(() => {
     const fetchSubscriptions = async () => {
@@ -39,14 +40,11 @@ const Subscriptions = () => {
         console.error("Error fetching subscriptions:", error);
       }
     };
-
     fetchSubscriptions();
   }, [address]);
-  console.log("subb", subscriptions);
 
   return (
     <div className="w-full">
-      <Header />
       <div className="container mt-10 glassy-background !border-none rounded-lg pb-4">
         <Table>
           <TableCaption
@@ -106,48 +104,4 @@ const Subscriptions = () => {
   );
 };
 
-const temp = [
-  {
-    user: "aasdfsdfsdafa",
-    userContract: "6+5+58+58+58+58+",
-    oracleId: "22",
-    expire: "true",
-  },
-  {
-    user: "aasdfsdfsdafa",
-    userContract: "6+5+58+58+58+58+",
-    oracleId: "23",
-    expire: "true",
-  },
-  {
-    user: "aasdfsdfsdafa",
-    userContract: "6+5+58+58+58+58+",
-    oracleId: "24",
-    expire: "true",
-  },
-  {
-    user: "aasdfsdfsdafa",
-    userContract: "6+5+58+58+58+58+",
-    oracleId: "25",
-    expire: "true",
-  },
-  {
-    user: "aasdfsdfsdafa",
-    userContract: "6+5+58+58+58+58+",
-    oracleId: "26",
-    expire: "true",
-  },
-  {
-    user: "aasdfsdfsdafa",
-    userContract: "6+5+58+58+58+58+",
-    oracleId: "27",
-    expire: "true",
-  },
-  {
-    user: "aasdfsdfsdafa",
-    userContract: "6+5+58+58+58+58+",
-    oracleId: "28",
-    expire: "true",
-  },
-];
 export default Subscriptions;

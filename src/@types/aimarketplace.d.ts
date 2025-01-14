@@ -45,7 +45,7 @@ interface UseOracleReturn {
 
 interface UseOraclesReturn {
   oracles: Oracle[] | undefined;
-  updateOracle: () => Promise<any>;
+  updateOracles: () => Promise<any>;
   createOracle: () => (name: string, description: string, price: number) => Promise<void>
 }
 

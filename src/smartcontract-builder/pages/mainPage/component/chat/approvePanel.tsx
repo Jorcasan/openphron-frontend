@@ -4,9 +4,16 @@ import useWorkflow from "../../../../hooks/workflow";
 import { GlobalContext } from "../../../../context";
 // import { Button } from "@/components/ui/button";
 import { Button } from "../../../../../components/ui/button";
+import { ContractContext } from "../../../../context";
+
+// const ApprovePanel = () => {
+//   const { state } = useContext(GlobalContext) as ContractContextValue;
+//   const { stepId, currentMessages, approve } = useContract();
+//   const { workflow } = useWorkflow();
+//   const [autoApproveTime, setAutoApproveTime] = useState(15);
 
 const ApprovePanel = () => {
-  const { state } = useContext(GlobalContext) as ContractContextValue;
+  const { state } = useContext(ContractContext) as ContractContextValue;
   const { stepId, currentMessages, approve } = useContract();
   const { workflow } = useWorkflow();
   const [autoApproveTime, setAutoApproveTime] = useState(15);

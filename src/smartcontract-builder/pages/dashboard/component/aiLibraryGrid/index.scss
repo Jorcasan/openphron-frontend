@@ -56,10 +56,11 @@
             justify-content: space-around;
             padding-left: 20px;
             transition: 1s;
-            &:hover{
+
+            &:hover {
                 background-color: rgb(202, 202, 202);
             }
-            
+
 
             .card-image {
                 width: 72px;
@@ -75,7 +76,7 @@
                 line-height: 30px;
                 font-weight: 700;
                 color: #171A1FFF;
-                white-space:nowrap;
+                white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
                 text-align: center;

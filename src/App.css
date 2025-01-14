@@ -8,10 +8,10 @@ General Reset * {
 
 body {
   /* font-family: Arial, sans-serif; */
-  background-color: #f3f4f6;
+  /* background-color: #f3f4f6; */
   color: #333;
   margin: 0;
-  font-family: "Plus Jakarta Sans", serif;
+  font-family: "Plus Jakarta Sans", serif !important;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
