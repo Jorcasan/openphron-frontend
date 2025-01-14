@@ -49,8 +49,8 @@ const Header: React.FC = () => {
   }, [timer]);
 
   return (
-    <div className="max-w-[1390px] mx-auto sticky top-2">
-      <header className={`pt-1 pb-2 rounded-full px-4 xl:px-0 z-10  `}>
+    <div className="max-w-[1390px] mx-auto sticky top-2 z-10">
+      <header className={`pt-1 pb-2 rounded-full px-4 xl:px-0`}>
         <div className="bg-white shadow-md rounded-full py-2 px-6 flex justify-between items-center">
           {/* <Link to="/" className="logo">
           <img

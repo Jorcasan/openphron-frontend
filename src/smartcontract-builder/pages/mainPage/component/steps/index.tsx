@@ -13,6 +13,8 @@ const Steps = () => {
     return workflow.assistors.map((assistor) => assistor.name);
   }, [workflow]);
 
+  console.log("steps", steps);
+
   return (
     <div className="container w-full pt-14 md:pt-0 pb-3 place-content-center flex overflow-auto ">
       {steps.map((step: string, index: number) => (
