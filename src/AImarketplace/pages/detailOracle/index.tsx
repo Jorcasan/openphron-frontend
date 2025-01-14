@@ -1,137 +1,194 @@
-import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import useOracle from '../../hooks/useOracle';
-import useQuestions from '../../hooks/useQuestions';
+import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
+import useOracle from "../../hooks/useOracle";
+import useQuestions from "../../hooks/useQuestions";
 import "./index.scss";
-import TextField from "../../components/textField"
-import QuestionAnswer from '../../components/question';
+import TextField from "../../components/textField";
+import QuestionAnswer from "../../components/question";
 import Modal from "../../components/modal";
-import image from "../../assets/oracleImage.webp"
-import Button from '../../components/button';
+import image from "../../assets/oracleImage.webp";
+import { Button } from "../../../components/ui/button";
 
 const DetailOracle = () => {
+  const { id } = useParams();
+  const { oracle, subscribe } = useOracle({ id }) as UseOracleReturn;
+  const { questions } = useQuestions();
+  const { name, description, subscriptionPrice } = oracle as Oracle;
 
-    const { id } = useParams();
-    const { oracle, subscribe } = useOracle({ id }) as UseOracleReturn;
-    const { questions } = useQuestions();
-    const { name, description, subscriptionPrice } = oracle as Oracle;
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isData, setIsData] = useState("Loading...");
 
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [isData, setIsData] = useState("Loading...")
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
 
-    const openModal = () => setIsModalOpen(true);
-    const closeModal = () => setIsModalOpen(false);
+  useEffect(() => {
+    setTimeout(() => {
+      console.log("nodata");
+      if (!oracle) setIsData("No Data!");
+    }, 5000);
+  }, [oracle]);
 
-    useEffect(() => {
-        setTimeout(() => {
-            console.log("nodata");
-            if (!oracle) setIsData("No Data!");
-        }, 5000)
-    }, [oracle])
-
-    return (
-        <div className='detail-oracle-page'>
-            {
-                !oracle ?
-                    <div className='loading' >
-                        <h1 className='no-data'  >{isData}</h1>
-                        {
-                            isData !== "No Data!" && <div className='loader' ></div>
-                        }
-                    </div> :
-                    <>
-                        <OracleDataContrainer openModal={openModal} subscriptionPrice={subscriptionPrice} name={name} description={description} />
-                        <QuestionContrainer questions={questions} oracle={oracle} />
-                        <SubScribleModal subscribe={subscribe} isModalOpen={isModalOpen} closeModal={closeModal} />
-                    </>
-            }
+  return (
+    <div className="py-5">
+      {!oracle ? (
+        <div className="loading">
+          <h1 className="no-data">{isData}</h1>
+          {isData !== "No Data!" && <div className="loader"></div>}
         </div>
-    )
-}
-
-const OracleDataContrainer = ({ description, openModal, subscriptionPrice, name }) => {
-    return (
-        <div className='oracle-data-container'>
-            <div className='oracle-data-container-left'>
-                <img src={image} alt="oracle-detail-image" />
+      ) : (
+        <div className="flex items-start max-w-[1390px] gap-6 mx-auto px-4 xl:px-0">
+          {/* <OracleDataContrainer
+            openModal={openModal}
+            subscriptionPrice={subscriptionPrice}
+            name={name}
+            description={description}
+          />
+          <QuestionContrainer questions={questions} oracle={oracle} />
+          */}
+          <SubScribleModal
+            subscribe={subscribe}
+            isModalOpen={isModalOpen}
+            closeModal={closeModal}
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="w-full space-y-4 bg-white p-1 rounded-2xl">
+              <img
+                src={image}
+                alt="oracle-detail-image"
+                className="rounded-xl"
+              />
             </div>
-            <div className='oracle-data-container-right'>
-                <div className='left-content'>
-                    <div className='oracle-data-container-right-top'>
-
-                        <span className='items'>NAME: <span className='name-title' style={{ color: '#4850E4FF' }}>{name ? name : ""}</span></span>
-                    </div>
-                    <div className='oracle-data-container-right-main'>
-                        <p className='description-title'>
-                            <span className='title'>DESCRIPTION: </span>
-                            {description}
-                        </p>
-                    </div>
-                    <hr />
+            <div className="space-y-8 lg:col-span-2 w-full">
+              <div className="bg-white w-full rounded-3xl p-5 md:p-8 shadow-lg">
+                <h2 className="text-3xl font-bold text-blue-800 mb-4">
+                  {name}
+                </h2>
+                <p className="text-gray-600 mb-4">{description} </p>
+                <div className="flex flex-wrap gap-4 justify-between items-center">
+                  <span className="text-2xl font-bold text-teal-600">
+                    {subscriptionPrice}
+                  </span>
+                  <Button
+                    onClick={openModal}
+                    className="w-full sm:w-auto text-white font-bold py-2 px-6 rounded-full text-lg transition-all duration-300 transform hover:scale-105"
+                  >
+                    Subscribe
+                  </Button>
                 </div>
-                <div className='right-content'>
-                    <div className='oracle-data-container-right-top'>
-                        <span className='price'>PRICE: <span style={{ color: '#4850E4FF' }}>{subscriptionPrice}</span></span>
-                    </div>
-                    <button onClick={openModal} className='subscribe-button'>Subscribe</button>
-                </div>
+              </div>
             </div>
+            <QuestionContrainer questions={questions} oracle={oracle} />
+          </div>
+          {/* <OracleDataContrainer
+            openModal={openModal}
+            subscriptionPrice={subscriptionPrice}
+            name={name}
+            description={description}
+          /> */}
         </div>
-    )
-}
+      )}
+    </div>
+  );
+};
+
+// const OracleDataContrainer = ({
+//   description,
+//   openModal,
+//   subscriptionPrice,
+//   name,
+// }) => {
+//   return (
+//     <div className="bg-white h-fit p-5 gap-6 rounded-xl flex">
+//       <div className="w-full md:w-[30%]">
+//         <img src={image} alt="oracle-detail-image" className="rounded-xl" />
+//       </div>
+//       <div className="w-full md:w-[70%]">
+//         <div>
+//           <p className="text-lg">
+//             <span className="font-bold">Name:</span>{" "}
+//             <span>{name ? name : ""}</span>
+//           </p>
+
+//           <div>
+//             <p className="text-lg">
+//               <span className="font-bold">Description:</span> {description}
+//             </p>
+//           </div>
+//           {/* <hr className="my-5" /> */}
+//         </div>
+//         <div>
+//           <div>
+//             <p className="text-lg">
+//               <span className="font-bold">Price:</span> {subscriptionPrice}
+//             </p>
+//           </div>
+//           <Button onClick={openModal} className="subscribe-button">
+//             Subscribe
+//           </Button>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
 
 const QuestionContrainer = ({ questions, oracle }) => {
-    return (
-        <div className='questions-container'>
-            {
-                !oracle ? <></> :
-                    questions && questions.map((question: Question, index) => (
-                        (oracle && question.oracleId === oracle.id) ?
-                            <QuestionAnswer key={index} oracle={oracle} question={question} questionId={question.id} />
-                            : ""
-                    ))
-            }
-        </div>
-    )
-}
+  return (
+    <div className="w-full space-y-4">
+      {!oracle ? (
+        <></>
+      ) : (
+        questions &&
+        questions.map((question: Question, index) =>
+          oracle && question.oracleId === oracle.id ? (
+            <QuestionAnswer
+              key={index}
+              oracle={oracle}
+              question={question}
+              questionId={question.id}
+            />
+          ) : (
+            ""
+          )
+        )
+      )}
+    </div>
+  );
+};
 
 const SubScribleModal = ({ subscribe, isModalOpen, closeModal }) => {
-    const [contractAddress, setContractAddress] = useState("");
-    const [isLoading, setLoading] = useState(false);
+  const [contractAddress, setContractAddress] = useState("");
+  const [isLoading, setLoading] = useState(false);
 
-    const onSubscribe = async () => {
-        try {
-            setLoading(true);
-            await subscribe(contractAddress)
-            setLoading(false);
-            closeModal();
-        } catch (error) {
-            setLoading(false);
-        }
+  const onSubscribe = async () => {
+    try {
+      setLoading(true);
+      await subscribe(contractAddress);
+      setLoading(false);
+      closeModal();
+    } catch (error) {
+      setLoading(false);
     }
+  };
 
-    return (
-        <Modal
-            isOpen={isModalOpen}
-            onClose={closeModal}
-            title={"Subscribe this Oracle"}
-        >
-            <TextField
-                value={contractAddress}
-                type='text'
-                tagType='input'
-                onChange={(e) => setContractAddress(e.target.value)}
-                label='Contract Address Please'
-            />
+  return (
+    <Modal
+      isOpen={isModalOpen}
+      onClose={closeModal}
+      title={"Subscribe this Oracle"}
+    >
+      <TextField
+        value={contractAddress}
+        type="text"
+        tagType="input"
+        onChange={(e) => setContractAddress(e.target.value)}
+        label="Contract Address Please"
+      />
 
-            <Button
-                onClick={onSubscribe}
-                value={isLoading ? "Loading" : "SUBSCRIBE"}
-                isLoading={isLoading}
-            >
-            </Button>
-        </Modal>
-    )
-}
+      <Button onClick={onSubscribe} disabled={isLoading}>
+        {isLoading ? "Loading" : "SUBSCRIBE"}
+      </Button>
+    </Modal>
+  );
+};
 
 export default DetailOracle;

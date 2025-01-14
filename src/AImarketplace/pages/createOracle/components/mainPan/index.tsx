@@ -4,77 +4,90 @@ import useQuestions from "../../../../hooks/useQuestions";
 import TextField from "../../../../components/textField";
 import useOracle from "../../../../hooks/useOracle";
 import Modal from "../../../../components/modal";
-import Button from "../../../../components/button";
+import { Button } from "../../../../../components/ui/button";
 import Oracle from "../../../oracleLists/components/oracle";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../../../../../components/ui/dialog";
 import "./index.scss";
+import { Input } from "../../../../../components/ui/input";
 
 const MainPanel = ({ oracle }) => {
+  const { id } = oracle;
+  const { questions } = useQuestions();
+  const { addQuestion } = useOracle({ id });
 
-    const { id } = oracle;
-    const { questions } = useQuestions();
-    const { addQuestion } = useOracle({ id });
+  const [answer, setAnswer] = useState("");
+  const [question, setQuestion] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const [answer, setAnswer] = useState('');
-    const [question, setQuestion] = useState('');
-    const [isModalOpen, setIsModalOpen] = useState(false);
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
 
+  const addtoQuestion = async () => {
+    console.log({ answer });
+    await addQuestion(question, answer);
+    setAnswer("");
+    setQuestion("");
+    closeModal();
+  };
 
-    const openModal = () => setIsModalOpen(true);
-    const closeModal = () => setIsModalOpen(false);
-
-    const addtoQuestion = async () => {
-        console.log({ answer })
-        await addQuestion(question, answer);
-        setAnswer("");
-        setQuestion("");
-        closeModal();
-    }
-
-    return (
-        <div className='main-panel'>
-            <div className="questions">
-                <button className='question-button' onClick={openModal}>AddQuestion</button>
-
-                {
-                    questions && questions.map((question, index) =>
-                        question.oracleId == oracle.id ?
-                            <QuestionAnswer key={index} question={question} oracle={oracle} questionId={question.id} />
-                            : " "
-                    )
-                }
-
-            </div>
-            <div>
-                <Oracle oracle={oracle} />
-            </div>
-
-            <Modal
-                isOpen={isModalOpen}
-                onClose={closeModal}
-                title={"Add New Question"}
-            >
-                <div>
-
-                    <TextField
-                        value={question}
-                        tagType={"textarea"}
-                        type={"text"}
-                        label={"question please"}
-                        onChange={(e) => setQuestion(e.target.value)}
-                    />
-
-                    <TextField
-                        value={answer}
-                        tagType={"textarea"}
-                        type={"text"}
-                        label={"answer please"}
-                        onChange={(e) => setAnswer(e.target.value)}
-                    />
-                    <Button onClick={addtoQuestion} value={"Add Question"} />
-                </div>
-            </Modal>
+  return (
+    <div className="flex gap-4 items-start justify-center md:pl-4">
+      <div className="questions space-y-4 pt-10 md:pt-0 w-full">
+        <h2 className="mb-4 font-semibold text-2xl">Questions</h2>
+        {questions &&
+          questions.map((q, index) =>
+            q.oracleId === oracle.id ? (
+              <QuestionAnswer
+                key={index}
+                question={q}
+                oracle={oracle}
+                questionId={q.id}
+              />
+            ) : null
+          )}
+        <div className="w-full">
+          <Button onClick={openModal}>AddQuestion</Button>
         </div>
-    )
-}
+      </div>
+
+      <div>
+        <Oracle oracle={oracle} />
+      </div>
+
+      <Dialog open={isModalOpen} onOpenChange={closeModal}>
+        {/* <DialogTrigger>Open</DialogTrigger> */}
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Add New Question</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3">
+            <Input
+              value={question}
+              type="text"
+              placeholder="Question"
+              onChange={(e) => setQuestion(e.target.value)}
+            />
+            <Input
+              value={answer}
+              type="text"
+              placeholder="Answer"
+              onChange={(e) => setAnswer(e.target.value)}
+            />
+            <Button onClick={addtoQuestion} size="lg" className="p-7 text-lg">
+              Add Question
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};
 
 export default MainPanel;

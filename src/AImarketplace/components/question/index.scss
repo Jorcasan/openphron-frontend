@@ -1,5 +1,4 @@
 .accordion-container {
-  width: 90%;
   margin: 0 auto;
   box-sizing: border-box;
   border-radius: 10px;
@@ -19,7 +18,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 10px;
-      background-color: #37474f;
+      background-color: #532da6;
       cursor: pointer;
       font-size: 18px;
       text-align: center;
@@ -29,14 +28,15 @@
       transition: background-color 0.3s ease, transform 0.3s ease;
 
       &:hover {
-        background-color: #323e44;
-        transform: translateX(5px);
+        // background-color: #323e44;
+        // transform: translateX(5px);
       }
 
       .span {
         width: 98%;
-        font-size: 23px;
+        font-size: 18px;
         color: white;
+        font-weight: normal;
       }
 
       .accordion-icon {
@@ -90,7 +90,7 @@
   display: inline-block;
   align-items: center;
   justify-content: center;
-  font-family: Inter, sans-serif;
+  // font-family: Inter, sans-serif;
   font-size: 16px;
   margin-left: 60px;
   margin-bottom: 18px !important;
@@ -105,7 +105,6 @@
 
 .question-button:hover {
   background: #006adb;
-
 }
 
 @media (max-width: 600px) {
@@ -152,7 +151,7 @@
 
 .cancel-btn:hover {
   background-color: #d0d0d0;
-  transform: translateY(-3px);
+  // transform: translateY(-3px);
 }
 
 .agree-btn {
@@ -162,7 +161,7 @@
 
 .agree-btn:hover {
   background-color: #45a049;
-  transform: translateY(-3px);
+  // transform: translateY(-3px);
 }
 
 /* Animation for content */
