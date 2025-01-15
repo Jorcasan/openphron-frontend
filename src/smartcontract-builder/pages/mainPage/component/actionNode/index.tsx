@@ -26,7 +26,7 @@ function ActionNode() {
   }, []);
 
   return (
-    <div className="action-node">
+    <div className="flex flex-col action-node">
       {bytecode && (
         <DeployContract
           constructorInfo={constructorInfo}

@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { Button, Input } from "@mui/material";
+// import { Button, Input } from "@mui/material";
 import { useEthersSigner } from "../../../../../utils/useSigner";
 import { Deploy } from "../../../../utils/deploy";
 import "./index.scss";
 import ConstructorInputs from "./constructorInputs";
 import useToDeployContract from "../../../../hooks/deploy";
 import { Contract } from "ethers";
+import { Button } from "../../../../../components/ui/button";
 
 function DeployContract(props) {
   const signer = useEthersSigner();
@@ -48,7 +49,7 @@ function DeployContract(props) {
         <Button
           className="deploy-button"
           onClick={deploy}
-          variant="outlined"
+          variant="outline"
           color="error"
         >
           Deploy

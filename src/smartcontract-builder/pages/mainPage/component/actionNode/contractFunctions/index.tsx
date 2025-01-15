@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import "./index.scss";
 import ContractFunctions from "./contractFuctions";
 import useToDeployContract from "../../../../../hooks/deploy";
-import { Button } from "@mui/material";
+// import { Button } from "@mui/material";
 import {
   Close,
   CopyAll,
@@ -10,6 +10,7 @@ import {
   KeyboardArrowRight,
   Done,
 } from "@mui/icons-material";
+import { Button } from "../../../../../../components/ui/button";
 
 function DeployedContracts({ contract }) {
   const { getDeployedContracts } = useToDeployContract();
@@ -18,7 +19,7 @@ function DeployedContracts({ contract }) {
   }, [contract]);
 
   return (
-    <div className="deployed-contracts">
+    <div className="max-w-[500px] mx-auto deployed-contracts">
       <h2>Deployed Contracts</h2>
       <div className="deployed-contract-list">
         {deployedContracts.map((contract, index) => (
@@ -55,7 +56,7 @@ const EachContract = (props) => {
 
   return (
     <div key={index} className="deployed-contract">
-      <Button variant="outlined">
+      <Button variant="outline">
         {selectedContract ? (
           <KeyboardArrowDown className="icon" />
         ) : (
