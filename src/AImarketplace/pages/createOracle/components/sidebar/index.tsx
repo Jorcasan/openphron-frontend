@@ -39,7 +39,7 @@ const CSidebar = ({ setOracleId }) => {
   return (
     <div className="relative">
       {/* Desktop Sidebar */}
-      <div className="hidden p-5 bg-white rounded-2xl md:flex flex-col justify-center w-full max-w-[320px] h-[calc(100vh-110px)]">
+      <div className="hidden p-5 bg-white rounded-2xl md:flex flex-col justify-center w-full max-w-[320px] h-[calc(100vh-95px)]">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <img
@@ -95,8 +95,8 @@ const CSidebar = ({ setOracleId }) => {
               <Logo />
             </SheetTitle>
             <div className="flex flex-col gap-4 mt-8">
-              <SidebarGroupLabel>Your Oracles</SidebarGroupLabel>
-              <SidebarGroupContent>
+              <p>Your Oracles</p>
+              <div>
                 <ScrollArea className="h-full overflow-auto">
                   {userOracles.map((oracle, index) => (
                     <div
@@ -108,7 +108,7 @@ const CSidebar = ({ setOracleId }) => {
                     </div>
                   ))}
                 </ScrollArea>
-              </SidebarGroupContent>
+              </div>
 
               <div className="p-4">
                 <Button className="w-full" variant="outline">

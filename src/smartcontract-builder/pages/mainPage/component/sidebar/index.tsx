@@ -5,17 +5,6 @@ import { Trash2, Plus, MenuIcon } from "lucide-react";
 import useContract from "../../../../hooks/contract";
 import useContracts from "../../../../hooks/contracts";
 import { Button } from "../../../../../components/ui/button";
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-} from "../../../../../components/ui/sidebar";
 import { ScrollArea } from "../../../../../components/ui/scroll-area";
 import {
   Tooltip,
@@ -23,7 +12,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "../../../../../components/ui/tooltip";
-import { SidebarProvider } from "../../../../../components/ui/sidebar";
 import { Link } from "react-router-dom";
 import {
   Sheet,
@@ -43,7 +31,10 @@ const SideBar = () => {
   return (
     <>
       <div className="relative">
-        <div className="hidden h-[calc(100vh-105px)] p-5 bg-white rounded-2xl md:flex flex-col justify-center w-full max-w-[320px]">
+        <div
+          id="agent-sidebar"
+          className="hidden fixed h-[calc(100vh-94px)] p-5 bg-white rounded-2xl lg:flex flex-col justify-center w-[250px]"
+        >
           <div>
             <div className="flex items-center gap-2 mb-4">
               <img
@@ -108,7 +99,7 @@ const SideBar = () => {
                 onClick={() => {
                   setIsOpen(true);
                 }}
-                className="inline-block absolute left-0 top-o lg:hidden rounded-full"
+                className="inline-block z-10 absolute left-0 top-o lg:hidden rounded-full"
               >
                 <MenuIcon />
               </Button>
@@ -121,14 +112,16 @@ const SideBar = () => {
                 <Logo />
               </SheetTitle>
               <div className="flex flex-col gap-4 mt-8">
-                <SidebarGroupLabel>Your Contracts</SidebarGroupLabel>
-                <SidebarGroupContent>
+                <p>Your Contracts</p>
+                <div>
                   <ScrollArea className="h-full overflow-auto">
-                    <SidebarMenu>
+                    <div>
                       {contracts.map((contract, index) => (
-                        <SidebarMenuItem key={index}>
-                          <SidebarMenuButton
-                            isActive={contractId === index}
+                        <div key={index}>
+                          <Button
+                            variant={
+                              contractId === index ? "default" : "outline"
+                            }
                             onClick={() => changeContract(index)}
                             className="w-full justify-between"
                           >
@@ -151,12 +144,12 @@ const SideBar = () => {
                                 <TooltipContent>Delete Contract</TooltipContent>
                               </Tooltip>
                             </TooltipProvider>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
+                          </Button>
+                        </div>
                       ))}
-                    </SidebarMenu>
+                    </div>
                   </ScrollArea>
-                </SidebarGroupContent>
+                </div>
               </div>
               <div className="pt-4">
                 <Button className="w-full" variant="outline">
