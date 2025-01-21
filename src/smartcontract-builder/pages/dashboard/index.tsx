@@ -4,6 +4,7 @@ import AILibraryGrid from "./component/aiLibraryGrid";
 import WorkflowSteps from "./component/workFlowSteps";
 import "./index.scss";
 import Header from "../../components/header";
+import { WordByWordTypewriter } from "../../../components/ui/typewriter-effect";
 import "./index.scss";
 
 const Dashboard = () => {
