@@ -25,30 +25,37 @@ const serverProvider = {
         }
     },
     createContract: async (data: any) => {
+        serverProvider.setAuthentication();
         const response = await axios.post(serverProvider.serverUrl + "/contract", data);
         return response.data;
     },
     getContracts: async () => {
+        serverProvider.setAuthentication();
         const response = await axios.get(serverProvider.serverUrl + "/contract" );
         return response.data;
     },
     sendMessage: async (data: any) => {
+        serverProvider.setAuthentication();
         const response = await axios.post(serverProvider.serverUrl + "/contract/message", data);
         return response.data;
     },
     saveResult: async (data: any) => {
+        serverProvider.setAuthentication();
         const response = await axios.post(serverProvider.serverUrl + "/contract/save-result", data);
         return response.data;
     },
     getWorkflows: async () => {
+        serverProvider.setAuthentication();
         const response = await axios.get(serverProvider.serverUrl + "/workflow");
         return response.data;
     },
     deleteContract: async (_id) => {
+        serverProvider.setAuthentication();
         const response = await axios.delete(serverProvider.serverUrl + `/contract/${_id}`);
         return response.data;
     },
     compileContract: async (contractCode) => {
+        serverProvider.setAuthentication();
         const response = await axios.post(serverProvider.contractUrl + "/compile", {contractCode});
         return response.data;
     },
