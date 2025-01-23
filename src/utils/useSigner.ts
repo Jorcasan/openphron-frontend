@@ -18,3 +18,9 @@ export const useEthersSigner = ({ chainId }: { chainId?: number } = {}): any => 
     const { data: client } = useConnectorClient<Config>({ chainId })
     return useMemo(() => (client ? clientToSigner(client) : undefined), [client])
 }
+
+export const saveAddress = (address: string | undefined) => {
+    if (!address) return;
+    localStorage.setItem("userAddress", address);
+    console.log("User Address is successly changed!")
+}

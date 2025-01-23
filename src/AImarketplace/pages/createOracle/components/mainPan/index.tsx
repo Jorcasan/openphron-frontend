@@ -1,21 +1,18 @@
 import { useState } from "react";
-import QuestionAnswer from "../../../../components/question";
-import useQuestions from "../../../../hooks/useQuestions";
-import TextField from "../../../../components/textField";
-import useOracle from "../../../../hooks/useOracle";
-import Modal from "../../../../components/modal";
-import { Button } from "../../../../../components/ui/button";
-import Oracle from "../../../oracleLists/components/oracle";
+
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "../../../../../components/ui/dialog";
-import "./index.scss";
+import { Button } from "../../../../../components/ui/button";
 import { Input } from "../../../../../components/ui/input";
+import QuestionAnswer from "../../../../components/question";
+import useQuestions from "../../../../hooks/useQuestions";
+import useOracle from "../../../../hooks/useOracle";
+import Oracle from "../../../oracleLists/components/oracle";
+import "./index.scss";
 
 const MainPanel = ({ oracle }) => {
   const { id } = oracle;
@@ -30,7 +27,6 @@ const MainPanel = ({ oracle }) => {
   const closeModal = () => setIsModalOpen(false);
 
   const addtoQuestion = async () => {
-    console.log({ answer });
     await addQuestion(question, answer);
     setAnswer("");
     setQuestion("");

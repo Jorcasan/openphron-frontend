@@ -1,0 +1,72 @@
+import React, { useContext } from 'react';
+import { ethers } from 'ethers';
+
+import { ContractContext } from '../context';
+import { useEthersSigner } from '../../utils/useSigner';
+import serverProvider from '../service/server';
+
+const useCost = () => {
+    const signer: any = useEthersSigner();
+    const { update } = useContext(ContractContext) as ContractContextValue;
+
+    const reduceTokens = async (token) => {
+        try {
+            const respose = await serverProvider.reduceTokens(token);
+            return respose.remainingTokens;
+        } catch (error: any) {
+            console.log("reduceTokens-Error:", error.message)
+        }
+    }
+
+    const getToken = async () => {
+        try {
+            const response = await serverProvider.getToken();
+            if (!response) return;
+            let token = response.remainingTokens;
+            update({ total_token: token });
+        } catch (error: any) {
+            console.log("getToken-Error:", error.message)
+        }
+    }
+
+    const subscribeToken = async () => {
+        try {
+            await transferEther();
+            const response = await serverProvider.subscribeToken();
+            if (response.success == true) alert("Subscribe Success");
+            await getToken();
+        } catch (error: any) {
+            console.log("subscribe-Error:", error.message)
+        }
+    }
+
+    const transferEther = async () => {
+        try {
+            console.log("transfer start!");
+            // if (!process.env.REACT_APP_AMOUNT) return;
+            // const tx = {
+            //     to: process.env.REACT_APP_RECIPIENT,
+            //     value: ethers.utils.parseEther(process.env.REACT_APP_AMOUNT),
+            // };
+
+            // console.log(JSON.stringify(signer, null, 2));
+            // const transactionResponse = await signer.sendTransaction(tx);
+
+            // await transactionResponse.wait();
+            alert('Transaction successful!');
+        } catch (error: any) {
+            console.error('Transaction failed:' + error.message);
+            throw new Error(error.message);
+        }
+    };
+
+
+    return {
+        subscribeToken,
+        getToken,
+        reduceTokens
+    }
+
+}
+
+export default useCost;

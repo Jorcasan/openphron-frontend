@@ -9,7 +9,8 @@ interface ContractState {
     workflowId: number;
     isLoading: boolean;
     isUserActive: boolean;
-    someOracles: Oracle[]
+    someOracles: Oracle[];
+    total_token: number;
 }
 
 interface DeployedContract {

@@ -10,6 +10,7 @@ const serverProvider = {
     },
     getOracleById: async (id) => {
         let res = await axios.get(serverProvider.serverUrl + `/oracle/${id}`)
+        return res.data;
     },
     getQuestions: async (): Promise<any> => {
         let res = await axios.get(serverProvider.serverUrl + "/question");
@@ -24,8 +25,7 @@ const serverProvider = {
         return res.data;
     },
     getSubscriptionForUser: async (userAddress: String): Promise<any> => {
-        console.log("frontend", userAddress)
-        let res = await axios.get(serverProvider.serverUrl + "/subscription/user/" + userAddress);
+        let res = await axios.get(serverProvider.serverUrl + "/subscription/user");
         return res.data;
     },
     getSubscriptionForOracle: async (oracleId: String): Promise<any> => {

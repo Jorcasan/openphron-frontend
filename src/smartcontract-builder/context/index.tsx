@@ -21,11 +21,9 @@ const initState: ContractState = {
   isFinalStep: false,
   isUserActive: true,
   someOracles: [],
+  total_token:0
 };
 
-// Define the context provider component
-// const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-//   const [state, setState] = useState<ContractState>(initState);
 const ContractContextProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {

@@ -1,15 +1,15 @@
 import { useMemo, useState } from "react";
+
+import { ScrollArea } from "../../../../../components/ui/scroll-area";
 import ContentViewer from "../../../../components/contentViewer";
 import useContract from "../../../../hooks/contract";
 import useWorkflow from "../../../../hooks/workflow";
 import Modal from "../../../../components/modal";
-import { ScrollArea } from "../../../../../components/ui/scroll-area";
 import "./index.scss";
 
 const ResultPage = ({ results }) => {
-  const { currentContract } = useContract();
-  const { workflow } = useWorkflow();
   const [showModal, setShowModal] = useState(-1);
+  const { workflow } = useWorkflow();
 
   const handleCardClick = (index: number) => {
     setShowModal(index);
@@ -18,15 +18,6 @@ const ResultPage = ({ results }) => {
   const closeModal = () => {
     setShowModal(-1);
   };
-
-  // const results: any[] = useMemo(() => {
-  //   if (!currentContract) return [];
-  //   if (!workflow) return [];
-  //   return currentContract.steps.map((step: Step, index: number) => ({
-  //     name: workflow.assistors[index].name,
-  //     content: step.result,
-  //   }));
-  // }, [currentContract, workflow]);
 
   return (
     <ScrollArea className="h-[calc(100vh-190px)] overflow-auto">
@@ -51,18 +42,23 @@ const ResultPage = ({ results }) => {
 
 const ResultCard = ({ result, onClick }) => {
   return (
-    <div
-      className="w-full overflow-hidden cursor-pointer bg-white px-4 py-4 rounded-[8px]"
-      onClick={onClick}
-    >
-      <div className="w-full">
-        <h2 className="text-base font-bold uppercase border-b pb-1 mb-2">
-          {result.name}
-        </h2>
+    <>
+      {
+        result.content &&
+        < div
+          className="w-full overflow-hidden cursor-pointer bg-white px-4 py-4 rounded-[8px]"
+          onClick={onClick}
+        >
+          <div className="w-full">
+            <h2 className="text-base font-bold uppercase border-b pb-1 mb-2">
+              {result.name}
+            </h2>
 
-        <ContentViewer content={result.content} />
-      </div>
-    </div>
+            <ContentViewer content={result.content} />
+          </div>
+        </div >
+      }
+    </>
   );
 };
 

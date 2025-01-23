@@ -1,12 +1,12 @@
 import React, { useState } from "react";
-// import { Button, Input } from "@mui/material";
+import { Contract } from "ethers";
+
 import { useEthersSigner } from "../../../../../utils/useSigner";
 import { Deploy } from "../../../../utils/deploy";
-import "./index.scss";
+import { Button } from "../../../../../components/ui/button";
 import ConstructorInputs from "./constructorInputs";
 import useToDeployContract from "../../../../hooks/deploy";
-import { Contract } from "ethers";
-import { Button } from "../../../../../components/ui/button";
+import "./index.scss";
 
 function DeployContract(props) {
   const signer = useEthersSigner();

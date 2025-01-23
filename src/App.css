@@ -7,8 +7,6 @@ General Reset * {
 }
 
 body {
-  /* font-family: Arial, sans-serif; */
-  /* background-color: #f3f4f6; */
   color: #333;
   margin: 0;
   font-family: "Plus Jakarta Sans", serif !important;
@@ -20,10 +18,8 @@ body {
   background-size: cover;
   background-repeat: no-repeat;
   min-height: 100vh;
-  /* @apply bg-gradient-to-br text-foreground from-[#87CEEB] via-[#B19CD9] to-[#E6A8D7] min-h-screen; */
 }
 
-/* Workflow Section */
 ::-webkit-scrollbar {
   width: 6px;
 }

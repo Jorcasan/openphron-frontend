@@ -11,11 +11,11 @@ const useQuestions = () => {
     const updateQuestions = async (): Promise<void> => {
         try {
             const questions = await serverProvider.getQuestions();
+            if(questions.verifyError)  throw new  Error(questions.verifyError);
             update({ questions });
-            console.log("Questions is updated!")
-        } catch (error) {
-            console.error("Failed to fetch questions:", error);
-            update({ questions: [] });
+        } catch (error: any) {
+            update({ questions: [] }); 
+            console.error("updateQuestionsError: ", error.message);
         }
     };
 

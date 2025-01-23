@@ -6,8 +6,13 @@ const useWorkflow = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
 
     const updateWorkflow = async () => {
-        const workflows: Workflow[] = await serverProvider.getWorkflows();
-        update({ workflows });
+        try {
+            const workflows: Workflow[] | any = await serverProvider.getWorkflows();
+            if (workflows.verifyError) throw new Error(workflows.verifyError);
+            update({ workflows });
+        } catch (error: any) {
+            console.log("updateWorkflowError: ", error.message);
+        }
     };
 
     const workflow = useMemo<Workflow | undefined>(() => {

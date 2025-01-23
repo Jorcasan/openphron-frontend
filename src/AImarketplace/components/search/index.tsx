@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./index.scss";
+
 import { Input } from "../../../components/ui/input";
 import "./index.scss";
 
@@ -16,16 +16,6 @@ const SearchPan = () => {
         onChange={(e) => setSearchInput(e.target.value)}
         aria-label="Search cryptocurrencies"
       />
-      {/* <label className="search-label"> */}
-      {/* <input
-              type="text"
-              placeholder="ETH, Fantom, ..."
-              className="search-input"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              aria-label="Search cryptocurrencies"
-            /> */}
-      {/* </label> */}
     </div>
   );
 };

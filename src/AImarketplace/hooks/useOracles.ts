@@ -2,21 +2,21 @@ import { ethers } from "ethers";
 import { useGlobalContext } from "../context";
 import { marketplaceContract } from "../blockchain";
 import serverProvider from "../service/serverProvider";
-import  { useEthersSigner } from "../../utils/useSigner";
+import { useEthersSigner } from "../../utils/useSigner";
 
 const useOracles = () => {
     const { state, update } = useGlobalContext() as OracleContextValue;
-    const signer = useEthersSigner();
+    const signer: any = useEthersSigner();
 
     const updateOracles = async (): Promise<void> => {
         try {
             const oracles = await serverProvider.getOracleList();
-            console.log('Fetched oracles:', oracles);
+            if (oracles.verifyError) throw new Error(oracles.verifyError);
             update({ oracles });
             return oracles;
-        } catch (error) {
-            console.error("Error fetching oracles:", error);
+        } catch (error: any) {
             update({ oracles: [] });
+            console.error("updateOraclesError: ", error.message);
         }
     };
 
@@ -24,6 +24,7 @@ const useOracles = () => {
         try {
             const len = 10;
             const oracles = await serverProvider.getOracleList();
+            if (oracles.verifyError) throw new Error(oracles.verifyError);
             if (oracles.length <= len) {
                 update({ someOracles: oracles });
                 return;
@@ -31,19 +32,14 @@ const useOracles = () => {
             let someOracles = oracles.slice(len * (-1));
             update({ someOracles });
             return;
-        } catch (error) {
-            console.log("Update some oracle error", error)
+        } catch (error: any) {
+            console.log("Update some oracle error", error.message);
         }
     }
 
     const createOracle = async ({ name, description, price }: { name: string; description: string; price: string }): Promise<void> => {
-        if (!signer) {
-            console.error("Signer is not available");
-            return;
-        }
-        console.log("signer: ", signer);
-
         try {
+            if (!signer) throw new Error("Sign Error!");
             const tx = await marketplaceContract.connect(signer).createOracle(
                 name,
                 description,
@@ -52,14 +48,19 @@ const useOracles = () => {
             await tx.wait();
             await updateOracles();
             console.log("Oracle created successfully.");
-        } catch (error) {
-            console.error("Error creating oracle:", error);
+        } catch (error: any) {
+            console.error("Error creating oracle:", error.message);
         }
     };
 
     const getOracleById = async (oracleId: string) => {
-        const oracle = await serverProvider.getOracleById(oracleId);
-        return oracle;
+        try {
+            const oracle = await serverProvider.getOracleById(oracleId);
+            if (oracle.verifyError) throw new Error(oracle.verifyError);
+            return oracle;
+        } catch (error: any) {
+            console.log("getOracleById: ", error.message);
+        }
     }
 
     return {

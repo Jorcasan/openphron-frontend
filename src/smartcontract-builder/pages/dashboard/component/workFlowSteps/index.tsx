@@ -1,12 +1,11 @@
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAccount } from "wagmi";
+
 import useContract from "../../../../hooks/contract";
 import LoadingButton from "../../../../components/buttons";
-// import { useAddress } from "@thirdweb-dev/react";
-import "./index.scss";
 import { Textarea } from "../../../../../components/ui/textarea";
 import "./index.scss";
-import { useAccount } from "wagmi";
 
 const WorkflowSteps: React.FC = () => {
   const { address } = useAccount();
@@ -22,19 +21,21 @@ const WorkflowSteps: React.FC = () => {
       alert("You must connect!");
       return;
     }
-    await createContract(idea);
+    const result = await createContract(idea);
+    if (typeof result == 'string') {
+      alert(result);
+      return;
+    };
     navigate(`/agent`);
   };
 
-  // const handleKeyDown = (
-  //   e: React.KeyboardEvent<HTMLTextAreaElement | HTMLInputElement>
-  // ) => {
-  //   if (e.key === "Enter" && !e.shiftKey) {
-  //     e.preventDefault(); // Prevents a new line from being added
-  //     console.log("Enter key pressed");
-  //     createIdea();
-  //   }
-  // };
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement | HTMLInputElement>) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault(); // Prevents a new line from being added
+      console.log("Enter key pressed");
+      createIdea();
+    }
+  };
 
   return (
     <div className="container mt-10 w-full bg-white p-6 rounded-md">
@@ -42,9 +43,9 @@ const WorkflowSteps: React.FC = () => {
         <Textarea
           value={idea}
           onChange={(e) => setIdea(e.target.value)}
-          // onKeyDown={handleKeyDown}
           placeholder="Input new idea..."
           className="placeholder:text-black/20 min-h-[100px]"
+          onKeyDown={handleKeyDown}
         />
       </div>
       <div className="text-center mt-4">

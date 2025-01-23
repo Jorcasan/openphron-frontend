@@ -1,26 +1,30 @@
-import { useContext, useEffect, useRef } from "react";
-import "./chathistory.scss";
+import { useEffect, useRef } from "react";
+
+import { ScrollArea } from "../../../../../components/ui/scroll-area";
 import ApprovePanel from "./approvePanel";
 import useContract from "../../../../hooks/contract";
-import { ContractContext } from "../../../../context";
 import ContentViewer from "../../../../components/contentViewer";
-import { ScrollArea } from "../../../../../components/ui/scroll-area";
+import "./chathistory.scss";
 
 const ChatHistory: React.FC = () => {
-  const { state } = useContext(ContractContext) as ContractContextValue;
   const { currentMessages } = useContract();
 
   const contentRef = useRef<any>(null);
 
-  useEffect(() => {
-    console.log("ChatHistory scrolled to bottom");
+  const scrollToBottom = () => {
     if (contentRef.current) {
       contentRef.current.scrollTo({
         top: contentRef.current.scrollHeight,
         behavior: "smooth",
       });
     }
-  }, [state.contracts]);
+    console.log(contentRef.current.scrollHeight);
+    console.log("ChatHistory scrolled to bottom");
+  }
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [currentMessages.history.length]);
 
   return (
     <ScrollArea className="h-[calc(100vh-310px)] mb-2" ref={contentRef}>
@@ -37,14 +41,13 @@ const ChatHistory: React.FC = () => {
 const ChatMessage = ({ message }: { message: Message }) => {
   return (
     <div
-      className={`chat-message ${
-        message.role === "user"
-          ? "user-message"
-          : "glassy-background other-message"
-      }`}
+      className={`chat-message ${message?.role === "user"
+        ? "user-message"
+        : "glassy-background other-message"
+        }`}
     >
       <div className="message-content px-4 py-1">
-        <ContentViewer content={message.content} />
+        <ContentViewer content={message?.content} />
       </div>
     </div>
   );

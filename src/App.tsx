@@ -1,21 +1,16 @@
-import React, { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import React from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-// import { ThirdwebProvider } from "@thirdweb-dev/react";
-import { SidebarProvider } from "./components/ui/sidebar";
+
 import Header from "./smartcontract-builder/components/header";
 import Dashboard from "./smartcontract-builder/pages/dashboard";
 import OracleList from "./AImarketplace/pages/oracleLists";
 import MainPage from "./smartcontract-builder/pages/mainPage";
 import CreateOracle from "./AImarketplace/pages/createOracle";
 import DetailOracle from "./AImarketplace/pages/detailOracle";
-import ContextProvider from "./smartcontract-builder/context";
 import Subscriptions from "./AImarketplace/pages/subscriptions";
-import GlobalContextProvider from "./AImarketplace/context";
-import "./App.css";
 import ContractContextProvider from "./smartcontract-builder/context";
 import OracleContextProvider from "./AImarketplace/context";
-import { arbitrum_sepolia } from "./AImarketplace/blockchain/thirdweb-networks";
+import Signature from "./smartcontract-builder/components/authentication";
 import "@rainbow-me/rainbowkit/styles.css";
 import "./App.css";
 
@@ -51,10 +46,18 @@ const App: React.FC = () => {
                 }
               />
               <Route
-                path="/"
+                path="/dashboard"
                 element={
                   <Layout>
                     <Dashboard />
+                  </Layout>
+                }
+              />
+              <Route
+                path='/'
+                element={
+                  <Layout>
+                    <Signature />
                   </Layout>
                 }
               />

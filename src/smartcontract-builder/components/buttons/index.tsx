@@ -1,7 +1,7 @@
 import { useContext } from "react";
+import { Loader } from "lucide-react";
 import { ContractContext } from "../../context";
 import { Button } from "../../../components/ui/button";
-import { Loader } from "lucide-react";
 
 const LoadingButton = (props) => {
   const { state } = useContext(ContractContext) as ContractContextValue;

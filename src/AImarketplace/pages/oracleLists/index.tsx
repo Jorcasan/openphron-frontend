@@ -1,10 +1,8 @@
 import React from "react";
 import useOracles from "../../hooks/useOracles";
-import "./index.scss";
 import Oracle from "./components/oracle";
-import Header from "../../../smartcontract-builder/components/header";
 import OracleHeader from "../../../AImarketplace/components/header";
-// Define the type for an Oracle
+import "./index.scss";
 
 const styles: React.CSSProperties = {
   display: "flex",

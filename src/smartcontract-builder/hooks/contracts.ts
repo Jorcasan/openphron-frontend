@@ -6,10 +6,15 @@ const useContracts = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
 
     const updateContracts = async (address: string) => {
-        if (!address) return;
-        const contracts = await serverProvider.getContracts(address);
-        update({ contracts: contracts });
-        console.log("contracts", state.contracts)
+        try {
+            if (!address) return;
+            const contracts = await serverProvider.getContracts();
+            if (contracts.verifyError) throw new Error(contracts.verifyError);
+            update({ contracts: contracts });
+        } catch (error: any) {
+            update({ contracts: [] });
+            console.log("updateContractsError: ", error.message);
+        }
     }
 
     const changeContract = (id: number) => {

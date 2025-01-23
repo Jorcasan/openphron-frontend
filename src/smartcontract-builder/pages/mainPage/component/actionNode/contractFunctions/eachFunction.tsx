@@ -29,7 +29,6 @@ function EachFunction({ functionInfo, contractInStorage }) {
             } else {
                 await tx.wait();
             }
-            console.log({ tx })
         } catch (error: any) {
             console.error("Error executing transaction:", error.message);
         }

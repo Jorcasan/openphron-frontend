@@ -1,14 +1,12 @@
 import React, { useContext, useEffect, useRef } from "react";
-// import Header from "../../components/header";
-import useContract from "../../hooks/contract";
+
 import { ContractContext } from "../../context";
+import useContract from "../../hooks/contract";
 import Loader from "../../components/loader";
 import ResultPage from "./component/result";
 import SideBar from "./component/sidebar";
 import Steps from "./component/steps";
 import Chat from "./component/chat";
-import Header from "../../../smartcontract-builder/components/header";
-import { SidebarProvider } from "../../../components/ui/sidebar";
 import "./index.scss";
 
 const MainPage = () => {
@@ -26,7 +24,6 @@ const MainPage = () => {
       }
     };
 
-    // Update margin initially
     updateMargin();
 
     // Add event listener for resize

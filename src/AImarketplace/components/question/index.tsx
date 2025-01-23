@@ -1,16 +1,17 @@
 import { useState } from "react";
-import { marketplaceContract } from "../../blockchain";
-import { capitalizeSentences } from "../../utils";
-import "./index.scss";
-import { useEthersSigner } from "../../../utils/useSigner";
-import { Button } from "../../../components/ui/button";
+
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "../../../components/ui/accordion";
+import { marketplaceContract } from "../../blockchain";
+import { capitalizeSentences } from "../../utils";
+import { useEthersSigner } from "../../../utils/useSigner";
+import { Button } from "../../../components/ui/button";
 import { Textarea } from "../../../components/ui/textarea";
+import "./index.scss";
 
 const QuestionAnswer = ({ question, questionId, oracle }: any) => {
   const signer = useEthersSigner();
