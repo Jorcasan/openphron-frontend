@@ -1,5 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Contract } from "ethers";
+import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+
 
 import { useEthersSigner } from "../../../../../utils/useSigner";
 import { Deploy } from "../../../../utils/deploy";
@@ -10,20 +13,19 @@ import "./index.scss";
 import useContract from "../../../../hooks/contract";
 import AnsiErrorDisplay from "./ansiErrorDisplay";
 
-function DeployContract(props) {
+function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setContract } = props;
-
+  const [contractAddress, setContractAddress] = useState("");
   const signer = useEthersSigner();
   const { saveToLocalStorage } = useToDeployContract();
-  const { testContract } = useContract();
-  const [contractAddress, setContractAddress] = useState("");
+  const { testContract, testCode } = useContract();
   const [constructorValues, setConstructorValues] = useState(
     Array(constructorInfo.length).fill("")
   );
   const [result, setResult] = useState("");
 
 
-  const handleInputChange = (index, value) => {
+  const handleInputChange = (index: number, value: string) => {
     const newValues = [...constructorValues];
     newValues[index] = value;
     setConstructorValues(newValues);
@@ -75,10 +77,21 @@ function DeployContract(props) {
           Deploy
         </Button>
         <Button onClick={runTest}>Test</Button>
+
+        <div className="test-deploy-info">
+          <div className="test-deploy-info-item">
+            <SyntaxHighlighter language="javascript" style={vscDarkPlus} className="test-code-editor">
+              {testCode}
+            </SyntaxHighlighter>
+          </div>
+          <div className="test-deploy-info-item test-deploy-info-item-result">
+            {
+              result && (<AnsiErrorDisplay errors={result} />)
+            }
+          </div>
+        </div>
       </div>
-      {
-        result && (<AnsiErrorDisplay errors={result} />)
-      }
+
     </div>
   );
 }

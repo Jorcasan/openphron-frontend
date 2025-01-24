@@ -3,7 +3,7 @@ import AnsiToHtml from "ansi-to-html"; // Library to parse ANSI escape codes
 import { Copy } from "lucide-react";
 import { Done } from "@mui/icons-material";
 
-const AnsiErrorDisplay = ({ errors }) => {
+const AnsiErrorDisplay = ({ errors }: { errors: string }) => {
     const [copied, setCopied] = useState(false);
     const ansiToHtml = new AnsiToHtml();
 
