@@ -6,14 +6,14 @@ import serverProvider from '../service/server';
 import useContracts from './contracts';
 import useWorkflow from './workflow';
 import useCost from './cost';
-import { IsTokenError } from '../utils';
+import { IsTokenError, tokenize } from '../utils';
 
 const useContract = () => {
     const { address } = useAccount();
     const { state, update } = useContext(ContractContext) as ContractContextValue;
     const { updateContracts }: any = useContracts();
     const { workflow } = useWorkflow();
-    const { getToken } = useCost()
+    const { getToken, reduceToken } = useCost()
 
     const currentContract: any = useMemo(() => {
         if (state.contracts.length === 0) return null;
@@ -72,12 +72,18 @@ const useContract = () => {
                 stepId: !stepId ? state.stepId : stepId,
                 content: message
             }
+            if(state.total_token < tokenize(message)) {
+                update({ isUpgradeModalVisible: true });
+                return false;
+            }
+            await reduceToken(tokenize(message));
             _addMessage({ role: "user", content: message })
             const botResponse = await serverProvider.sendMessage(data);
 
             if (botResponse.verifyError) throw new Error(botResponse.verifyError);
             if (IsTokenError(botResponse)) {
-                alert(botResponse);
+                update({ isUpgradeModalVisible: true });
+                return false;
             }
 
             _addMessage(botResponse.responseMessage);
@@ -184,7 +190,7 @@ const useContract = () => {
             if (reply.verifyError) throw new Error(reply.verifyError);
             if (!reply.success) {
                 console.log("compile-contract-error: ", reply.error);
-                return null;
+                return { error: "There was some errors in your contract. Please try again!" };
             }
             return reply;
         } catch (error: any) {
@@ -196,15 +202,19 @@ const useContract = () => {
         console.log("test start!")
         try {
             if (!testCode) throw new Error("TestScript is wrong!");
+            update({ isLoading: true });
             let reply: any = await serverProvider.testContract(testCode);
             if (reply.verifyError) throw new Error(reply.verifyError);
             if (!reply.success) {
                 console.log("test-error: ", reply);
+                update({ isLoading: false });
                 // return { error: "There was some errors in your testscript. Please try again!" };
                 return reply;
             }
+            update({ isLoading: false });
             return reply
         } catch (error: any) {
+            update({ isLoading: false });
             console.log("test-error: ", error.message);
         }
     }

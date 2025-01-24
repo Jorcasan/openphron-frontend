@@ -13,6 +13,7 @@ import OracleContextProvider from "./AImarketplace/context";
 import Signature from "./smartcontract-builder/components/authentication";
 import "@rainbow-me/rainbowkit/styles.css";
 import "./App.css";
+import UpgradeModal from "./smartcontract-builder/pages/mainPage/component/upgrade";
 
 const App: React.FC = () => {
   return (
@@ -74,6 +75,14 @@ const App: React.FC = () => {
                 element={
                   <Layout>
                     <Subscriptions />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/upgrade"
+                element={
+                  <Layout>
+                    <UpgradeModal />
                   </Layout>
                 }
               />
