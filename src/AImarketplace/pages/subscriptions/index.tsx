@@ -34,7 +34,7 @@ const Subscriptions = () => {
       <div className="container mt-10 glassy-background !border-none rounded-lg pb-4">
         <Table>
           <TableCaption
-            className={`${subscriptions.length === 0 ? "py-10" : ""}`}
+            className={`${subscriptions?.length === 0 ? "py-10" : ""}`}
           >
             A list of your subscription.
           </TableCaption>

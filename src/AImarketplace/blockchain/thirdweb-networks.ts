@@ -1,37 +1,96 @@
+import { Chain } from "viem";
 
-export const phronAI = {
-    // Required information for connecting to the network
-    chainId: 7744, // Chain ID of the network
-    rpc: ["https://testnet.phron.ai"], // Array of RPC URLs to use
-
-    // Information for adding the network to your wallet (how it will appear for first time users) === \\
-    // Information about the chain's native currency (i.e. the currency that is used to pay for gas)
-    nativeCurrency: {
-        decimals: 18,
-        name: "PHRON",
-        symbol: "PHR",
-    },
-    shortName: "PHRON", // Display value shown in the wallet UI
-    slug: "PHRON",
-    testnet: true, // Boolean indicating whether the chain is a testnet or mainnet
-    chain: "PHRON AI", // Name of the network
-    name: "PHRON AI", // Name of the network
+// Phron AI Testnet
+export const phronAI: Chain = {
+  id: 7744,
+  name: "Phron AI Testnet",
+  nativeCurrency: {
+    decimals: 18,
+    name: "PHRON",
+    symbol: "TPHR",
+  },
+  rpcUrls: {
+    default: { http: ["https://testnet.phron.ai"] },
+    public: { http: ["https://testnet.phron.ai"] },
+  },
+  blockExplorers: {
+    default: { name: "Phron Explorer", url: "https://explorer.testnet.phron.ai" },
+  },
+  testnet: true,
 };
 
-export const arbitrum_sepolia = {    // Required information for connecting to the network
-    chainId: 421614, // Chain ID of the network
-    rpc: ["https://arbitrum-sepolia.gateway.tenderly.co"], // Array of RPC URLs to use
+// Arbitrum Sepolia
+export const arbitrumSepolia: Chain = {
+  id: 421614,
+  name: "Arbitrum Sepolia",
+  nativeCurrency: {
+    decimals: 18,
+    name: "Ether",
+    symbol: "ETH",
+  },
+  rpcUrls: {
+    default: { http: ["https://arbitrum-sepolia.gateway.tenderly.co"] },
+    public: { http: ["https://arbitrum-sepolia.gateway.tenderly.co"] },
+  },
+  blockExplorers: {
+    default: { name: "Arbitrum Sepolia Explorer", url: "https://explorer.arbitrum-sepolia.com" },
+  },
+  testnet: true,
+};
 
-    // Information for adding the network to your wallet (how it will appear for first time users) === \\
-    // Information about the chain's native currency (i.e. the currency that is used to pay for gas)
-    nativeCurrency: {
-        decimals: 18,
-        name: "ETHER",
-        symbol: "ETH",
-    },
-    shortName: "ETHER", // Display value shown in the wallet UI
-    slug: "ETHER",
-    testnet: true, // Boolean indicating whether the chain is a testnet or mainnet
-    chain: "Arbitrum Sepolia", // Name of the network
-    name: "Arbitrum Sepolia", // Name of the network
+// Binance Smart Chain
+export const binanceSmartChain: Chain = {
+  id: 56,
+  name: "Binance Smart Chain",
+  nativeCurrency: {
+    decimals: 18,
+    name: "Binance Coin",
+    symbol: "BNB",
+  },
+  rpcUrls: {
+    default: { http: ["https://bsc-dataseed.binance.org/"] },
+    public: { http: ["https://bsc-dataseed.binance.org/"] },
+  },
+  blockExplorers: {
+    default: { name: "BscScan", url: "https://bscscan.com" },
+  },
+  testnet: false,
+};
+
+// Hyperledger Besu
+export const hyperledgerBesu: Chain = {
+  id: 1337,
+  name: "Hyperledger Besu",
+  nativeCurrency: {
+    decimals: 18,
+    name: "Ether",
+    symbol: "ETH",
+  },
+  rpcUrls: {
+    default: { http: ["http://127.0.0.1:8545"] },
+    public: { http: ["http://127.0.0.1:8545"] },
+  },
+  blockExplorers: {
+    default: { name: "Block Explorer", url: "http://localhost:25000" },
+  },
+  testnet: true,
+};
+
+// StarkNet
+export const starknet: Chain = {
+  id: 23456,
+  name: "StarkNet",
+  nativeCurrency: {
+    decimals: 18,
+    name: "StarkNet Token",
+    symbol: "STRK",
+  },
+  rpcUrls: {
+    default: { http: ["https://alpha4.starknet.io"] },
+    public: { http: ["https://alpha4.starknet.io"] },
+  },
+  blockExplorers: {
+    default: { name: "StarkScan", url: "https://starkscan.co" },
+  },
+  testnet: true,
 };

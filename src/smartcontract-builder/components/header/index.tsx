@@ -31,12 +31,14 @@ const Header: React.FC = () => {
   const { updateOracles, updateSomeOracle } = useOracles();
   const { updateQuestions } = useQuestions();
   const { updateWorkflow } = useWorkflow();
+  const { getToken } = useCost();
   const { timer } = useTimer(10);
   const { pathname } = useLocation();
 
   useEffect(() => {
     if (address) {
       saveAddress(address);
+      getToken();
     }
   }, [address]);
 

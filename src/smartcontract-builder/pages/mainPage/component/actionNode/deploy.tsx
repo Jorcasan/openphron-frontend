@@ -7,15 +7,20 @@ import { Button } from "../../../../../components/ui/button";
 import ConstructorInputs from "./constructorInputs";
 import useToDeployContract from "../../../../hooks/deploy";
 import "./index.scss";
+import useContract from "../../../../hooks/contract";
 
 function DeployContract(props) {
-  const signer = useEthersSigner();
   const { constructorInfo, abi, bytecode, setContract } = props;
+
+  const signer = useEthersSigner();
+  const { saveToLocalStorage } = useToDeployContract();
+  const { testContract } = useContract();
   const [contractAddress, setContractAddress] = useState("");
   const [constructorValues, setConstructorValues] = useState(
     Array(constructorInfo.length).fill("")
   );
-  const { saveToLocalStorage } = useToDeployContract();
+  const [result, setResult] = useState("");
+
 
   const handleInputChange = (index, value) => {
     const newValues = [...constructorValues];
@@ -34,6 +39,20 @@ function DeployContract(props) {
       console.log("Deploy Error: ", error.message);
     }
   };
+
+  const runTest = async () => {
+    try {
+
+      const _result = await testContract();
+      if (_result.success)
+        setResult(_result.output);
+      setResult(_result.detail);
+      console.log("Test Result: ", _result);
+    } catch (error: any) {
+      console.log("Test Error: ", error.message);
+    }
+  };
+
 
   return (
     <div className="deploy-contract">
@@ -54,6 +73,10 @@ function DeployContract(props) {
         >
           Deploy
         </Button>
+        <div>
+          <Button onClick={runTest}>Test</Button>
+          {result && <p>Test Result: {result}</p>}
+        </div>
       </div>
     </div>
   );

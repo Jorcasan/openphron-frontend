@@ -14,6 +14,7 @@ const ChatInput = () => {
   const { currentContract }: { currentContract: any } = useContract();
 
   const [userInput, setUserInput] = useState("");
+  const [available, setAvailable] = useState(true);
 
   const handleSendMessage = async () => {
     if (state.isLoading) return;

@@ -7,7 +7,7 @@ import ContentViewer from "../../../../components/contentViewer";
 import "./chathistory.scss";
 
 const ChatHistory: React.FC = () => {
-  const { currentMessages } = useContract();
+  const { currentMessages, stepId } = useContract();
 
   const contentRef = useRef<any>(null);
 
@@ -18,17 +18,15 @@ const ChatHistory: React.FC = () => {
         behavior: "smooth",
       });
     }
-    console.log(contentRef.current.scrollHeight);
-    console.log("ChatHistory scrolled to bottom");
   }
 
   useEffect(() => {
     scrollToBottom();
-  }, [currentMessages.history.length]);
+  }, [currentMessages.history, stepId]);
 
   return (
-    <ScrollArea className="h-[calc(100vh-310px)] mb-2" ref={contentRef}>
-      <div className="chat-history ">
+    <ScrollArea className="h-[calc(100vh-310px)] mb-2" ref={contentRef}  >
+      <div className="chat-history" >
         {currentMessages.history.map((msg: Message, index: number) => (
           <ChatMessage key={index} message={msg} />
         ))}

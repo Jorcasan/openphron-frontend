@@ -65,6 +65,7 @@ const useContract = () => {
 
     const sendMessage = async (_id: string, message: string, stepId: number) => {
         try {
+            if(!_id || !message ) return;
             const data = {
                 _id,
                 stepId: !stepId ? state.stepId : stepId,
@@ -174,7 +175,8 @@ const useContract = () => {
             let reply = await serverProvider.compileContract(contractCode);
             if (reply.verifyError) throw new Error(reply.verifyError);
             if (!reply.success) {
-                return { error: "There is an error in your contract. Please try again!" };
+                console.log("compile-contract-error: ", reply.error);
+                return {error: "Your contract code contains some errors such as TypeError, ParserError, DeclarationError and so on. Please try again!"};  
             }
             return reply;
         } catch (error: any) {
@@ -189,9 +191,8 @@ const useContract = () => {
             let reply: any = await serverProvider.testContract(testCode);
             if (reply.verifyError) throw new Error(reply.verifyError);
             if (!reply.success) {
-                console.log("There is an error in your testscript. Please try again!");
-                alert("There is an error in your testscript. Please try again!")
-                return null;
+                console.log("test-error: ", reply);
+                return { error: "There was some errors in your testscript. Please try again!" };
             }
             return reply
         } catch (error: any) {
