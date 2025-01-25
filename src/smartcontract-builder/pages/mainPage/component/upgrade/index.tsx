@@ -1,36 +1,53 @@
-import React, { useState } from 'react';
-import { Modal, Button, Card, Row, Col, Typography } from 'antd';
-import { CrownFilled, RocketFilled, StarFilled } from '@ant-design/icons';
+import React from 'react';
+import {
+  Dialog,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  Grid,
+  Typography,
+  Box
+} from '@mui/material';
+import { WorkspacePremium, Rocket, Star } from '@mui/icons-material';
 import './index.scss';
 import useCost from '../../../../hooks/cost';
-
-const { Title, Text } = Typography;
 
 const Plan = ({ title, price, features, icon, recommended }: any) => {
     const { subscribeToken } = useCost();
     return (
-        <Card
+        <Card 
             className={`upgrade-plan ${recommended ? 'recommended' : ''}`}
-            title={
-                <div className="plan-header">
-                    {icon}
-                    <Title level={4}>{title}</Title>
-                    {recommended && <div className="recommended-badge">Recommended</div>}
-                </div>
-            }
+            raised={recommended}
         >
-            <div className="plan-price">
-                <Title level={3}>{price}</Title>
-                <Text type="secondary">/month</Text>
-            </div>
-            <ul className="feature-list">
-                {features.map((feature, index) => (
-                    <li key={index}>{feature}</li>
-                ))}
-            </ul>
-            <Button type={recommended ? 'primary' : 'default'}  block>
-                Choose Plan
-            </Button>
+            <CardHeader
+                className="plan-header"
+                title={
+                    <Box sx={{ textAlign: 'center', position: 'relative' }}>
+                        {icon}
+                        <Typography variant="h5">{title}</Typography>
+                        {recommended && <div className="recommended-badge">Recommended</div>}
+                    </Box>
+                }
+            />
+            <CardContent>
+                <Box className="plan-price">
+                    <Typography variant="h4">{price}</Typography>
+                    <Typography variant="subtitle1" color="text.secondary">/month</Typography>
+                </Box>
+                <ul className="feature-list">
+                    {features.map((feature: string, index: number) => (
+                        <li key={index}>{feature}</li>
+                    ))}
+                </ul>
+                <Button 
+                    variant={recommended ? 'contained' : 'outlined'}
+                    onClick={subscribeToken}
+                    fullWidth
+                >
+                    Choose Plan
+                </Button>
+            </CardContent>
         </Card>
     );
 }
@@ -40,7 +57,7 @@ const UpgradeModal = ({ visible, onClose }: any) => {
         {
             title: 'Basic',
             price: '$9.99',
-            icon: <StarFilled className="plan-icon" />,
+            icon: <Star className="plan-icon" />,
             features: [
                 'Up to 5 smart contracts',
                 'Basic templates',
@@ -51,7 +68,7 @@ const UpgradeModal = ({ visible, onClose }: any) => {
         {
             title: 'Pro',
             price: '$24.99',
-            icon: <CrownFilled className="plan-icon" />,
+            icon: <WorkspacePremium className="plan-icon" />,
             recommended: true,
             features: [
                 'Unlimited smart contracts',
@@ -64,7 +81,7 @@ const UpgradeModal = ({ visible, onClose }: any) => {
         {
             title: 'Enterprise',
             price: '$99.99',
-            icon: <RocketFilled className="plan-icon" />,
+            icon: <Rocket className="plan-icon" />,
             features: [
                 'Everything in Pro',
                 'Dedicated support',
@@ -76,27 +93,27 @@ const UpgradeModal = ({ visible, onClose }: any) => {
     ];
 
     return (
-        <Modal
-            visible={visible}
-            onCancel={onClose}
-            width={1000}
-            footer={null}
+        <Dialog
+            open={visible}
+            onClose={onClose}
+            maxWidth="lg"
+            fullWidth
             className="upgrade-modal"
-            title={
-                <div className="modal-header">
-                    <Title level={2}>Upgrade Your Plan</Title>
-                    <Text>Choose the perfect plan for your needs</Text>
-                </div>
-            }
         >
-            <Row gutter={[24, 24]} justify="center">
-                {plans.map((plan, index) => (
-                    <Col key={index} xs={24} md={8}>
-                        <Plan {...plan} />
-                    </Col>
-                ))}
-            </Row>
-        </Modal>
+            <Box sx={{ p: 4 }}>
+                <Box className="modal-header">
+                    <Typography variant="h3">Upgrade Your Plan</Typography>
+                    <Typography variant="subtitle1">Choose the perfect plan for your needs</Typography>
+                </Box>
+                <Grid container spacing={3} justifyContent="center">
+                    {plans.map((plan, index) => (
+                        <Grid item key={index} xs={12} md={4}>
+                            <Plan {...plan} />
+                        </Grid>
+                    ))}
+                </Grid>
+            </Box>
+        </Dialog>
     );
 };
 

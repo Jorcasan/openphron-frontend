@@ -52,7 +52,7 @@ const ChatInput = () => {
           />
         </div>
         <div className="" >
-          <h5>Token:{state.total_token}</h5>
+          <h5>{state.total_token}</h5>
           <Button
             className="rounded-[6px] h-10 px-4"
             onClick={handleSendMessage}

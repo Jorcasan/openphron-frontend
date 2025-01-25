@@ -2,38 +2,23 @@
   .modal-header {
     text-align: center;
     margin-bottom: 2rem;
-    
-    h2 {
-      margin-bottom: 0.5rem;
-    }
-  }
-
-  .ant-modal-content {
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-  .ant-modal-body {
-    padding: 24px 32px;
   }
 }
 
 .upgrade-plan {
   height: 100%;
   transition: all 0.3s ease;
-  border-radius: 12px;
+  border-radius: 12px !important;
   
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-    cursor: pointer;
   }
   
   &.recommended {
-    border: 2px solid #1890ff;
+    border: 2px solid #1976d2;
     
-    .ant-card-head {
-      background: #f0f7ff;
+    .MuiCardHeader-root {
+      background: #f5f9ff;
     }
   }
 
@@ -43,12 +28,8 @@
     
     .plan-icon {
       font-size: 32px;
-      color: #1890ff;
+      color: #1976d2;
       margin-bottom: 12px;
-    }
-
-    h4 {
-      margin: 8px 0;
     }
   }
 
@@ -56,7 +37,7 @@
     position: absolute;
     top: -24px;
     right: -24px;
-    background: #1890ff;
+    background: #1976d2;
     color: white;
     padding: 4px 12px;
     border-radius: 12px;
@@ -68,13 +49,9 @@
     text-align: center;
     margin: 24px 0;
     
-    h3 {
+    h4 {
       margin: 0;
-      color: #1890ff;
-    }
-    
-    .ant-typography-secondary {
-      font-size: 14px;
+      color: #1976d2;
     }
   }
 
@@ -92,21 +69,14 @@
         content: "✓";
         position: absolute;
         left: 0;
-        color: #52c41a;
+        color: #2e7d32;
       }
     }
-  }
-
-  .ant-btn {
-    height: 40px;
-    font-weight: 500;
   }
 }
 
 @media (max-width: 768px) {
   .upgrade-modal {
-    .ant-modal-body {
-      padding: 16px;
-    }
+    padding: 16px;
   }
 }
