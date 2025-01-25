@@ -13,9 +13,13 @@ const AnsiErrorDisplay = ({ errors }) => {
     };
 
     const copyErrorToClipboard = (): void => {
-        const cleanedError = cleanErrorMessage(errors);
-        navigator.clipboard.writeText(cleanedError);
-        setCopied(true);
+        try {
+            const cleanedError = cleanErrorMessage(errors);
+            navigator.clipboard.writeText(cleanedError);
+            setCopied(true);
+        } catch (error) {
+            console.error("Error copying to clipboard:", error);
+        }
     };
 
     useEffect(() => {

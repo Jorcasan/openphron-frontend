@@ -6,8 +6,8 @@ import { useEthersSigner } from '../../utils/useSigner';
 import serverProvider from '../service/server';
 
 const useCost = () => {
+    const { state, update } = useContext(ContractContext) as ContractContextValue;
     const signer: any = useEthersSigner();
-    const { update } = useContext(ContractContext) as ContractContextValue;
 
     const reduceTokens = async (token) => {
         try {
@@ -60,11 +60,26 @@ const useCost = () => {
         }
     };
 
+    const reduceToken = async (token: number) => {
+        update({ total_token: state.total_token - token });
+    }
+
+    const openUpgradeModal = () => {
+        update({ isUpgradeModalVisible: true });
+    }
+
+    const closeUpgradeModal = () => {
+        update({ isUpgradeModalVisible: false });
+    }
 
     return {
+        upgradeModalVisible: state.isUpgradeModalVisible,
         subscribeToken,
         getToken,
-        reduceTokens
+        reduceTokens,
+        openUpgradeModal,
+        closeUpgradeModal,
+        reduceToken
     }
 
 }

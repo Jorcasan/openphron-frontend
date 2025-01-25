@@ -1,18 +1,19 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAccount } from "wagmi";
-
 import useContract from "../../../../hooks/contract";
 import LoadingButton from "../../../../components/buttons";
 import { Textarea } from "../../../../../components/ui/textarea";
-import "./index.scss";
 import { IsTokenError } from "../../../../utils";
+import useCost from "../../../../hooks/cost";
+import "./index.scss";
 
 const WorkflowSteps: React.FC = () => {
   const { address } = useAccount();
   const navigate = useNavigate();
   const [idea, setIdea] = useState("");
   const { createContract } = useContract();
+  const { subscribeToken, openUpgradeModal } = useCost();
 
   const createIdea = async () => {
     if (!idea.trim()) {
@@ -49,10 +50,12 @@ const WorkflowSteps: React.FC = () => {
           onKeyDown={handleKeyDown}
         />
       </div>
+      <span className="sub-icon" onClick={openUpgradeModal}>🚀</span>
       <div className="text-center mt-4">
         <LoadingButton onClick={createIdea} className="w-full create-button">
           Create
         </LoadingButton>
+
       </div>
     </div>
   );

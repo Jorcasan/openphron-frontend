@@ -50,3 +50,62 @@
 
     }
 }
+
+.sub-icon {
+    float: right;
+    margin: 10px;
+    cursor: pointer;
+    &:hover {
+        transform: scale(1.1);
+    }
+}
+
+.subscribe-btn-wave {
+    position: relative;
+    padding: 15px 50px;
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: white;
+    background: linear-gradient(90deg, #390179, #7f05f1);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(79, 252, 254, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .subscribe-btn-wave:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(79, 252, 254, 0.5);
+  }
+
+  .subscribe-btn-wave::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: skewX(-45deg);
+    transition: 0.3s ease;
+    animation: shimmer 3s infinite;
+  }
+
+  .subscribe-btn-wave:hover::before {
+    animation-duration: 1.5s;
+  }
+
+  @keyframes shimmer {
+    0% {
+      left: -100%;
+    }
+    50% {
+      left: 0;
+    }
+    100% {
+      left: 100%;
+    }
+}

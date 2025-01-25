@@ -79,6 +79,11 @@ export const displayData = (data) => {
     return String(data);
 };
 
+export const tokenize = (message:string) => {
+    const averageTokenLength = 4;
+    return Math.ceil(message.length/averageTokenLength);
+  }
+
 export const IsTokenError = (error: any) => {
     if(typeof error !== 'string') return false;
     if (error === "You must subscribe tokens!" || error === "Not enough tokens!" || error === "Subscribe already finished!") return true;

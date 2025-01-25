@@ -143,7 +143,7 @@ const SideBar = () => {
                 <p>Your Contracts</p>
                 <div>
                   <ScrollArea className="h-full overflow-auto">
-                    <div>
+                    <div className="scrollbar-hide overflow-y-auto h-[calc(100vh-232px)]">
                       {contracts.map((contract, index) => (
                         <div key={index}>
                           {/* <Button

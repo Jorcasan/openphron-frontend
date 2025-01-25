@@ -58,7 +58,7 @@ const Header: React.FC = () => {
       <header className={`pt-1 pb-2 rounded-full px-4 xl:px-0`}>
         <div className="bg-white shadow-md rounded-full py-2 px-6 flex justify-between items-center">
           <Logo />
-
+          
           <nav className="hidden xl:flex gap-6">
             {address ? (
               <>

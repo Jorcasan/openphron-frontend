@@ -20,6 +20,7 @@ const initState: ContractState = {
   isLoading: false,
   isFinalStep: false,
   isUserActive: true,
+  isUpgradeModalVisible: false,
   someOracles: [],
   total_token:0
 };
