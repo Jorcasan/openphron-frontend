@@ -5,7 +5,7 @@ const ConstructorInputs = ({ constructorInfo, onInputChange }) => {
         <div className="constructor-inputs">
             {
                 constructorInfo.map((item, index) => (
-                    <div className="each-input" >
+                    <div className="each-input" key={index}>
                         <span>{item.name}</span>
                         <Input
                             className="input"

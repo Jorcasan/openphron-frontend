@@ -8,6 +8,7 @@ import ConstructorInputs from "./constructorInputs";
 import useToDeployContract from "../../../../hooks/deploy";
 import "./index.scss";
 import useContract from "../../../../hooks/contract";
+import AnsiErrorDisplay from "./ansiErrorDisplay";
 
 function DeployContract(props) {
   const { constructorInfo, abi, bytecode, setContract } = props;
@@ -73,11 +74,11 @@ function DeployContract(props) {
         >
           Deploy
         </Button>
-        <div>
-          <Button onClick={runTest}>Test</Button>
-          {result && <p>Test Result: {result}</p>}
-        </div>
+        <Button onClick={runTest}>Test</Button>
       </div>
+      {
+        result && (<AnsiErrorDisplay errors={result} />)
+      }
     </div>
   );
 }

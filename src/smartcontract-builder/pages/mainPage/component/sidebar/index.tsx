@@ -48,10 +48,10 @@ const SideBar = () => {
               <h2 className="text-lg font-semibold">Contracts</h2>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-3 scrollbar-hide overflow-y-auto h-[calc(100vh-232px)]">
               {contracts.map((contract, index) => (
                 <div key={index}>
-                  <Button
+                  {/* <Button
                     variant={contractId === index ? "default" : "outline"}
                     onClick={() => changeContract(index)}
                     className="w-full justify-between"
@@ -74,7 +74,34 @@ const SideBar = () => {
                         <TooltipContent>Delete Contract</TooltipContent>
                       </Tooltip>
                     </TooltipProvider>
+                  </Button> */}
+                  <Button
+                    variant={contractId === index ? "default" : "outline"}
+                    onClick={() => changeContract(index)}
+                    className="w-full justify-between"
+                  >
+                    {contract.name}
+                    <TooltipProvider>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <div
+                            role="button"
+                            tabIndex={0}
+                            className="h-6 w-2 text-muted-foreground hover:text-destructive flex items-center justify-center"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              deleteContract(index);
+                            }}
+                            aria-label="Delete Contract"
+                          >
+                            <Trash2 className="h-4 w-4 text-red-600" />
+                          </div>
+                        </TooltipTrigger>
+                        <TooltipContent>Delete Contract</TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
                   </Button>
+
                 </div>
               ))}
             </div>
@@ -119,7 +146,7 @@ const SideBar = () => {
                     <div>
                       {contracts.map((contract, index) => (
                         <div key={index}>
-                          <Button
+                          {/* <Button
                             variant={
                               contractId === index ? "default" : "outline"
                             }
@@ -141,6 +168,32 @@ const SideBar = () => {
                                   >
                                     <Trash2 className="h-4 w-4" />
                                   </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>Delete Contract</TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
+                          </Button> */}
+                          <Button
+                            variant={contractId === index ? "default" : "outline"}
+                            onClick={() => changeContract(index)}
+                            className="w-full justify-between"
+                          >
+                            {contract.name}
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <div
+                                    role="button"
+                                    tabIndex={0}
+                                    aria-label="Delete Contract"
+                                    className="h-8 w-8 text-muted-foreground hover:text-destructive flex items-center justify-center"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      deleteContract(index);
+                                    }}
+                                  >
+                                    <Trash2 className="h-4 w-4" />
+                                  </div>
                                 </TooltipTrigger>
                                 <TooltipContent>Delete Contract</TooltipContent>
                               </Tooltip>

@@ -7,22 +7,23 @@ import DeployContract from "./deploy";
 import "./index.scss";
 
 function ActionNode() {
-  const [abi, setAbi] = useState(null);
-  const [bytecode, setBytecode] = useState("");
+  const [abi, setAbi] = useState<any>(null);
+  const [bytecode, setBytecode] = useState<string>("");
   const { contractCode, compileContract } = useContract();
-  const [constructorInfo, setConstructorInfo] = useState([]);
-  const [contract, setContract] = useState(null);
-  const [errorDetails, setErrorDetails] = useState(null);
+  const [constructorInfo, setConstructorInfo] = useState<any[]>([]);
+  const [contract, setContract] = useState<any>(null);
 
   const compile = async () => {
-    const result: any = await compileContract(contractCode);
-    if (result?.error) {
-      setErrorDetails(result.error);
+    try {
+      const result = await compileContract(contractCode);
+      if (!result) return;
+
+      setAbi(result.abi);
+      setBytecode(result.bytecode);
+      setConstructorInfo(getConstructorInfo(result.abi));
+    } catch (error) {
+      console.error('Compilation failed:', error);
     }
-    setAbi(result.abi);
-    setBytecode(result.bytecode);
-    const _constructorInfo = getConstructorInfo(result.abi);
-    setConstructorInfo(_constructorInfo);
   };
 
   useEffect(() => {
@@ -38,9 +39,6 @@ function ActionNode() {
           bytecode={bytecode}
           setContract={setContract}
         />
-      )}
-      {errorDetails && (
-        <h5 style={{ textAlign: 'center', color: 'red' }} >{errorDetails}</h5>
       )}
       {
         contract && (

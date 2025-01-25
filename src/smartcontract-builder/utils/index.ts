@@ -78,3 +78,12 @@ export const displayData = (data) => {
     }
     return String(data);
 };
+
+export const IsTokenError = (error: any) => {
+    if(typeof error !== 'string') return false;
+    if (error === "You must subscribe tokens!" || error === "Not enough tokens!" || error === "Subscribe already finished!") return true;
+    return false;
+}
+
+
+

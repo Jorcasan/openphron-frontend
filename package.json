@@ -18,6 +18,7 @@
     "@thirdweb-dev/react": "^4.9.4",
     "@thirdweb-dev/sdk": "^4.0.99",
     "@types/react-syntax-highlighter": "^15.5.13",
+    "ansi-to-html": "^0.7.2",
     "axios": "^1.7.9",
     "bootstrap": "^5.3.3",
     "class-variance-authority": "^0.7.1",

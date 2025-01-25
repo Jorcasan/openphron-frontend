@@ -6,6 +6,7 @@ import serverProvider from '../service/server';
 import useContracts from './contracts';
 import useWorkflow from './workflow';
 import useCost from './cost';
+import { IsTokenError } from '../utils';
 
 const useContract = () => {
     const { address } = useAccount();
@@ -65,7 +66,7 @@ const useContract = () => {
 
     const sendMessage = async (_id: string, message: string, stepId: number) => {
         try {
-            if(!_id || !message ) return;
+            if (!_id || !message) return;
             const data = {
                 _id,
                 stepId: !stepId ? state.stepId : stepId,
@@ -75,7 +76,7 @@ const useContract = () => {
             const botResponse = await serverProvider.sendMessage(data);
 
             if (botResponse.verifyError) throw new Error(botResponse.verifyError);
-            if (typeof botResponse == 'string') {
+            if (IsTokenError(botResponse)) {
                 alert(botResponse);
             }
 
@@ -105,6 +106,13 @@ const useContract = () => {
         try {
             update({ isLoading: true });
             const result = await _saveResult();
+
+            if (result.verifyError) throw new Error(result.verifyError);
+            if (IsTokenError(result)) {
+                alert(result);
+                update({ isLoading: false });
+                return;
+            }
 
             if (state.stepId === currentContract.steps.length - 1) {
                 update({ isFinalStep: true });
@@ -162,7 +170,7 @@ const useContract = () => {
             const result = await serverProvider.deleteContract(_id);
             if (result.verifyError) throw new Error(result.verifyError);
 
-            update({ contractId: id - 1 });
+            update({ contractId: id > 0 ? id - 1 : 0 });
             await updateContracts(address);
         } catch (error: any) {
             console.log("deleteContractError: ", error.message);
@@ -176,7 +184,7 @@ const useContract = () => {
             if (reply.verifyError) throw new Error(reply.verifyError);
             if (!reply.success) {
                 console.log("compile-contract-error: ", reply.error);
-                return {error: "Your contract code contains some errors such as TypeError, ParserError, DeclarationError and so on. Please try again!"};  
+                return null;
             }
             return reply;
         } catch (error: any) {
@@ -192,7 +200,8 @@ const useContract = () => {
             if (reply.verifyError) throw new Error(reply.verifyError);
             if (!reply.success) {
                 console.log("test-error: ", reply);
-                return { error: "There was some errors in your testscript. Please try again!" };
+                // return { error: "There was some errors in your testscript. Please try again!" };
+                return reply;
             }
             return reply
         } catch (error: any) {

@@ -6,6 +6,7 @@ import useContract from "../../../../hooks/contract";
 import LoadingButton from "../../../../components/buttons";
 import { Textarea } from "../../../../../components/ui/textarea";
 import "./index.scss";
+import { IsTokenError } from "../../../../utils";
 
 const WorkflowSteps: React.FC = () => {
   const { address } = useAccount();
@@ -22,7 +23,7 @@ const WorkflowSteps: React.FC = () => {
       return;
     }
     const result = await createContract(idea);
-    if (typeof result == 'string') {
+    if (IsTokenError(result)) {
       alert(result);
       return;
     };
