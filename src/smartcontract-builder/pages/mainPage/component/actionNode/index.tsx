@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import useContract from "../../../../hooks/contract";
 import { getConstructorInfo } from "../../../../utils/deploy";
