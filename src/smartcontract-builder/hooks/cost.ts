@@ -7,7 +7,7 @@ import serverProvider from '../service/server';
 
 const useCost = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
-    const signer: any = useEthersSigner();
+    const { signer } = useEthersSigner();
 
     const reduceTokens = async (token) => {
         try {
