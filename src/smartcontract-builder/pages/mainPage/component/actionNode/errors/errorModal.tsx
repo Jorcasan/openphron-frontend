@@ -35,7 +35,7 @@ function ErrorModal({ errors, isModalOpen, setIsModalOpen, isLoading }: ErrorMod
         if (!currentContract || isModify) return;
         setIsModify(true);
         const stepId = errors.form === 'compile' ? 2 : 3;
-        await sendMessage(currentContract._id, cleanErrorMessage(errors), stepId);
+        await sendMessage(currentContract._id, errors.message, stepId);
         changeStepId(stepId);
         setIsUserActive(false);
         setIsModify(false);

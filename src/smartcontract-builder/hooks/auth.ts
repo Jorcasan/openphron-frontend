@@ -5,7 +5,7 @@ import { useAccount } from "wagmi";
 
 const useAuth = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
-    const signer: any = useEthersSigner();
+    const { signer } = useEthersSigner();
     const { address } = useAccount();
 
     const getSignature = () => {

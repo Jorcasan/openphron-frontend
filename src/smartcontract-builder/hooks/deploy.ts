@@ -1,41 +1,49 @@
 import { Contract } from "ethers";
 import { useAccount } from "wagmi";
 
-import {  useEthersSigner } from '../../utils/useSigner'
+import { useEthersSigner } from '../../utils/useSigner'
 import useContract from "./contract";
 
 const useToDeployContract = () => {
     const { currentContract } = useContract();
-    const signer : any = useEthersSigner();
+    const { signer } = useEthersSigner();
     const account = useAccount();
 
     const saveToLocalStorage = ({ address, abi, chainId }: any) => {
-        const contractToDeploy = {
-            userAddress: account.address,
-            address,
-            abi,
-            chainId,
-            timestamp: new Date().toISOString()
-        }
-        const _deployedContracts: any = localStorage.getItem(currentContract.id);
-        let deployedContracts: any = JSON.parse(_deployedContracts);
+        try {
+            const contractToDeploy = {
+                userAddress: account.address,
+                address,
+                abi,
+                chainId,
+                timestamp: new Date().toISOString()
+            }
+            const _deployedContracts: any = localStorage.getItem(currentContract.id);
+            let deployedContracts: any = JSON.parse(_deployedContracts);
 
-        if (!deployedContracts) {
-            localStorage.setItem(currentContract.id, JSON.stringify([contractToDeploy]))
-        } else {
-            deployedContracts.push(contractToDeploy)
-            localStorage.setItem(currentContract.id, JSON.stringify(deployedContracts))
+            if (!deployedContracts) {
+                localStorage.setItem(currentContract.id, JSON.stringify([contractToDeploy]))
+            } else {
+                deployedContracts.push(contractToDeploy)
+                localStorage.setItem(currentContract.id, JSON.stringify(deployedContracts))
+            }
+            return contractToDeploy;
+        } catch (error: any) {
+            console.log("saveToLocalStorage Error!", error.message);
         }
-        return contractToDeploy;
     }
 
     const deleteContract = (id: any) => {
-        if (!window.confirm("Do you want delete this contract?")) return;
-        const _deployedContracts: any = localStorage.getItem(currentContract.id);
-        const deployedContracts = JSON.parse(_deployedContracts);
-        deployedContracts.splice(id, 1);
-        localStorage.setItem(currentContract.id, JSON.stringify(deployedContracts));
-        return deployedContracts;
+        try {
+            if (!window.confirm("Do you want delete this contract?")) return;
+            const _deployedContracts: any = localStorage.getItem(currentContract.id);
+            const deployedContracts = JSON.parse(_deployedContracts);
+            deployedContracts.splice(id, 1);
+            localStorage.setItem(currentContract.id, JSON.stringify(deployedContracts));
+            return deployedContracts;
+        } catch (error: any) {
+            console.log("deleteContract Error!", error.message);
+        }
     }
 
     const getDeployedContracts = (): any => {
