@@ -71,11 +71,7 @@ const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { error
                             <LoadingButton className="badge time modify" onClick={handleModify} disabled={isModify}>Modify</LoadingButton>
                         </>
                     ) : (
-<<<<<<< HEAD:src/smartcontract-builder/pages/mainPage/component/actionNode/test/ansiErrorDisplay.tsx
                         <LoadingButton className="badge time modify" onClick={handleModify} disabled={isModify}>Modify</LoadingButton>
-=======
-                        <span className="badge time modify" onClick={handleModify} >Modify</span>
->>>>>>> 62e0da8630fcceb8a1d263bb8b43fafea2f6cb78:src/smartcontract-builder/pages/mainPage/component/actionNode/errors/ansiErrorDisplay.tsx
                     )}
                 </div>
                 <div className="actions">

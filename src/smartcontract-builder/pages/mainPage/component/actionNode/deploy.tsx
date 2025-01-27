@@ -10,7 +10,7 @@ import ErrorModal from "./errors/errorModal";
 
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setContract } = props;
-  const { testContract } = useContract();
+  const { testContract, contractCode } = useContract();
   const [isLoading, setIsLoading] = useState(false);
 
   const [contractAddress, setContractAddress] = useState("");
@@ -45,6 +45,8 @@ function DeployContract(props: any) {
       setIsLoading(true);
       setIsModalOpen(true);
       const _result = await testContract();
+      if (!_result) return;
+      console.log(_result);
       setResult({
         form: 'test',
         message: _result.success ? _result.output : _result.error
