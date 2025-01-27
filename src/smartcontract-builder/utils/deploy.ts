@@ -76,5 +76,5 @@ export const getAllFunctionsInfo = (abi) => {
 export const cleanErrorMessage = (errorMessage: any): string => {
     if (errorMessage.form === 'compile') return errorMessage.message;
     const lines = errorMessage?.message?.split("\n");
-    return lines?.slice(1, -3)?.join("\n");
+    return lines?.slice(3, -3)?.join("\n");
 };

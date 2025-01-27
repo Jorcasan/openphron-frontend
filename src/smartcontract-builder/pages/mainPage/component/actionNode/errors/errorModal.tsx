@@ -21,7 +21,7 @@ interface ErrorModalProps {
 function ErrorModal({ errors, isModalOpen, setIsModalOpen, isLoading }: ErrorModalProps) {
 
     const { currentContract, sendMessage, changeStepId } = useContract();
-    const { setIsUserActive: isUserActive } = useContracts();
+    const { setIsUserActive } = useContracts();
     const [isModify, setIsModify] = useState(false);
 
     const isCompileError = errors?.form === 'compile';
@@ -37,7 +37,7 @@ function ErrorModal({ errors, isModalOpen, setIsModalOpen, isLoading }: ErrorMod
         const stepId = errors.form === 'compile' ? 2 : 3;
         await sendMessage(currentContract._id, cleanErrorMessage(errors), stepId);
         changeStepId(stepId);
-        isUserActive(false);
+        setIsUserActive(false);
         setIsModify(false);
         console.log("Modify");
     };
