@@ -73,6 +73,7 @@ const useContract = () => {
                 update({ isUpgradeModalVisible: true });
                 return false;
             }
+            update({ isLoading: true });
             await reduceToken(tokenize(message));
             if (!isApprove) _addMessage({ role: "user", content: message })
             const botResponse = await serverProvider.sendMessage(data);
@@ -80,6 +81,7 @@ const useContract = () => {
             if (botResponse.verifyError) throw new Error(botResponse.verifyError);
             if (IsTokenError(botResponse)) {
                 update({ isUpgradeModalVisible: true });
+                update({ isLoading: false });
                 return false;
             }
 
@@ -87,8 +89,10 @@ const useContract = () => {
             await getToken();
             await updateContracts(address);
 
+            update({ isLoading: false });
             return botResponse.responseMessage ? true : false;
         } catch (error: any) {
+            update({ isLoading: false });
             console.log("sendMessageError: ", error.message);
         }
     }

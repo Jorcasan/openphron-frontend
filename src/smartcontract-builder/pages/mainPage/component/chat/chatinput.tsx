@@ -7,12 +7,14 @@ import { ContractContext } from "../../../../context";
 import useContract from "../../../../hooks/contract";
 import "./chatinput.scss";
 import LoadingButton from "../../../../components/buttons";
+import useContracts from "smartcontract-builder/hooks/contracts";
 
 const ChatInput = () => {
 
   const { state, update } = useContext(ContractContext) as ContractContextValue;
   const { sendMessage } = useContract() as UseContractReturn;
   const { currentContract }: { currentContract: any } = useContract();
+  const { setIsUserActive, setIsLoading } = useContracts();
 
   const [userInput, setUserInput] = useState("");
   const [available, setAvailable] = useState(true);
@@ -36,7 +38,8 @@ const ChatInput = () => {
   };
 
   const changeInput = (value) => {
-    update({ isUserActive: true });
+    if (state.isLoading) return;
+    setIsUserActive(true);
     setUserInput(value);
   };
 

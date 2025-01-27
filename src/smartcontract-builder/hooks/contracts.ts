@@ -21,11 +21,11 @@ const useContracts = () => {
         update({ contractId: id, stepId: 0, isFinalStep: false })
     }
 
-    const isUserActive = (bool: boolean) => {
+    const setIsUserActive = (bool: boolean) => {
         update({ isUserActive: bool });
     }
 
-    const isLoading = (bool: boolean) => {
+    const setIsLoading = (bool: boolean) => {
         update({ isLoading: bool });
     }
 
@@ -34,8 +34,8 @@ const useContracts = () => {
         contracts: state.contracts,
         updateContracts,
         changeContract,
-        isUserActive,
-        isLoading
+        setIsUserActive,
+        setIsLoading 
     };
 }
 

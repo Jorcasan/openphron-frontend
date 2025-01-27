@@ -4,7 +4,7 @@ import useContract from "../../../../hooks/contract";
 import { getConstructorInfo } from "../../../../utils/deploy";
 import DeployedContracts from "./contractFunctions";
 import DeployContract from "./deploy";
-import ErrorModal from "./test/errorModal";
+import ErrorModal from "./errors/errorModal";
 import useContracts from "../../../../hooks/contracts";
 import "./index.scss";
 
