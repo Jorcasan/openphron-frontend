@@ -4,8 +4,9 @@ import { Copy, X } from "lucide-react";
 import { Done } from "@mui/icons-material";
 import "./ansiErrorDisplay.scss";
 import { cleanErrorMessage } from "smartcontract-builder/utils/deploy";
+import LoadingButton from "smartcontract-builder/components/buttons";
 
-const AnsiErrorDisplay = ({ errors, className, handleModify }: { errors: any; className?: string, handleModify?: any }) => {
+const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { errors: any; className?: string, handleModify?: any, isModify: boolean }) => {
 
 
     const [copied, setCopied] = useState(false);
@@ -67,10 +68,10 @@ const AnsiErrorDisplay = ({ errors, className, handleModify }: { errors: any; cl
                             <span className="badge time">
                                 {errors?.message?.match(/Time:\s*([\d.]+)\s*s/)?.[1] || '0.00'}s
                             </span>
-                            <span className="badge time modify" onClick={handleModify}>Modify</span>
+                            <LoadingButton className="badge time modify" onClick={handleModify} disabled={isModify}>Modify</LoadingButton>
                         </>
                     ) : (
-                        <span className="badge time modify" onClick={handleModify}>Modify</span>
+                        <LoadingButton className="badge time modify" onClick={handleModify} disabled={isModify}>Modify</LoadingButton>
                     )}
                 </div>
                 <div className="actions">

@@ -34,7 +34,7 @@ function ErrorModal({ errors, isModalOpen, setIsModalOpen, isLoading }: ErrorMod
     const handleModify = async () => {
         if (!currentContract || isModify) return;
         setIsModify(true);
-        const stepId = errors.form === 'compile' ? 1 : 3;
+        const stepId = errors.form === 'compile' ? 2 : 3;
         await sendMessage(currentContract._id, cleanErrorMessage(errors), stepId);
         changeStepId(stepId);
         isUserActive(false);
@@ -93,6 +93,7 @@ function ErrorModal({ errors, isModalOpen, setIsModalOpen, isLoading }: ErrorMod
                                 errors={errors}
                                 className={isCompileError ? 'compile-content' : 'test-content'}
                                 handleModify={handleModify}
+                                isModify={isModify}
                             />
                         </>
                     )}
