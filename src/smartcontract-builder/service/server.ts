@@ -59,11 +59,7 @@ const serverProvider = {
         const response = await axios.post(serverProvider.contractUrl + "/compile", { contractCode });
         return response.data;
     },
-<<<<<<< HEAD
-    testContract: async ({testCode, contractCode}) => {
-=======
     testContract: async (testCode, contractCode) => {
->>>>>>> 8d8dd5dc951a7bc2eb475e1a9802e3ae69f2c758
         serverProvider.setAuthentication();
         const response = await axios.post(serverProvider.contractUrl + "/test", { testCode, contractCode });
         return response.data;
