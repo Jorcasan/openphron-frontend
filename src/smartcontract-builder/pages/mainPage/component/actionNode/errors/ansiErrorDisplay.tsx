@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import AnsiToHtml from "ansi-to-html";
-import { Copy, X } from "lucide-react";
+import { Copy, Loader, X } from "lucide-react";
 import { Done } from "@mui/icons-material";
 import "./ansiErrorDisplay.scss";
 import { cleanErrorMessage } from "smartcontract-builder/utils/deploy";
@@ -68,7 +68,7 @@ const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { error
                             <span className="badge time">
                                 {errors?.message?.match(/Time:\s*([\d.]+)\s*s/)?.[1] || '0.00'}s
                             </span>
-                            <LoadingButton className="badge time modify" onClick={handleModify} disabled={isModify}>Modify</LoadingButton>
+                            <span className="badge time modify" onClick={handleModify}>Modify</span>
                         </>
                     ) : (
                         <LoadingButton className="badge time modify" onClick={handleModify} disabled={isModify}>Modify</LoadingButton>

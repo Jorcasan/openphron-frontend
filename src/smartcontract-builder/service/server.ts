@@ -1,7 +1,7 @@
 import axios from "axios";
 import { config } from "../../config";
 
-console.log({config});
+console.log({ config });
 
 const serverProvider = {
     serverUrl: config.server,
@@ -31,7 +31,7 @@ const serverProvider = {
     },
     getContracts: async () => {
         serverProvider.setAuthentication();
-        const response = await axios.get(serverProvider.serverUrl + "/contract" );
+        const response = await axios.get(serverProvider.serverUrl + "/contract");
         return response.data;
     },
     sendMessage: async (data: any) => {
@@ -56,27 +56,31 @@ const serverProvider = {
     },
     compileContract: async (contractCode) => {
         serverProvider.setAuthentication();
-        const response = await axios.post(serverProvider.contractUrl + "/compile", {contractCode});
+        const response = await axios.post(serverProvider.contractUrl + "/compile", { contractCode });
         return response.data;
     },
-    testContract: async (testCode) => {
+<<<<<<< HEAD
+    testContract: async ({testCode, contractCode}) => {
+=======
+    testContract: async (testCode, contractCode) => {
+>>>>>>> 8d8dd5dc951a7bc2eb475e1a9802e3ae69f2c758
         serverProvider.setAuthentication();
-        const response = await axios.post(serverProvider.contractUrl + "/test", { testCode });
+        const response = await axios.post(serverProvider.contractUrl + "/test", { testCode, contractCode });
         return response.data;
     },
     reduceTokens: async (token) => {
         serverProvider.setAuthentication();
-        const response = await axios.post(serverProvider.serverUrl + "/token/reduce",{token});
+        const response = await axios.post(serverProvider.serverUrl + "/token/reduce", { token });
         return response.data;
     },
-    getToken: async() => {
+    getToken: async () => {
         serverProvider.setAuthentication();
-        const response = await axios.get(serverProvider.serverUrl + "/token" );
+        const response = await axios.get(serverProvider.serverUrl + "/token");
         return response.data;
     },
-    subscribeToken: async() => {
+    subscribeToken: async () => {
         serverProvider.setAuthentication();
-        const response = await axios.post(serverProvider.serverUrl + "/token/subscribe" );
+        const response = await axios.post(serverProvider.serverUrl + "/token/subscribe");
         return response.data;
     }
 }

@@ -56,7 +56,7 @@ const ErrorMessage = ({ errors, handleModify, isModify = false }: ErrorMessagePr
                             </span>
                         )}
                     </div>
-                    {isExpanded && hasError && (
+                    {isExpanded && (
                         <div
                             className="error-details"
                             dangerouslySetInnerHTML={{

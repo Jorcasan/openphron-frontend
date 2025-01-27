@@ -24,3 +24,8 @@ export const saveAddress = (address: string | undefined) => {
     localStorage.setItem("userAddress", address);
     console.log("User Address is successly changed!")
 }
+
+export const useChainId = () => {
+    const { data: client } = useConnectorClient<Config>({});
+    return client?.chain.id;
+}

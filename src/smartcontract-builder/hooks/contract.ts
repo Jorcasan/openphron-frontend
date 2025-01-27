@@ -199,7 +199,11 @@ const useContract = () => {
     const testContract = async (): Promise<any> => {
         try {
             if (!testCode) throw new Error("TestScript is wrong!");
-            let reply: any = await serverProvider.testContract(testCode);
+<<<<<<< HEAD
+            let reply: any = await serverProvider.testContract({testCode,contractCode});
+=======
+            let reply: any = await serverProvider.testContract(testCode, contractCode);
+>>>>>>> 8d8dd5dc951a7bc2eb475e1a9802e3ae69f2c758
             if (reply.verifyError) throw new Error(reply.verifyError);
             return reply
         } catch (error: any) {
