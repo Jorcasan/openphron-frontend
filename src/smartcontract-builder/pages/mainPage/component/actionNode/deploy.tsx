@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Contract } from "ethers";
-import { useChainId, useEthersSigner } from "../../../../../utils/useSigner";
+import { useEthersSigner } from "../../../../../utils/useSigner";
 import { Deploy } from "../../../../utils/deploy";
 import { Button } from "../../../../../components/ui/button";
 import ConstructorInputs from "./constructorInputs";
@@ -14,8 +14,7 @@ function DeployContract(props: any) {
 
   const [isLoading, setIsLoading] = useState(false);
   const [contractAddress, setContractAddress] = useState("");
-  const signer = useEthersSigner();
-  const chainId = useChainId();
+  const { signer, chainId } = useEthersSigner();
 
   const { saveToLocalStorage } = useToDeployContract();
   const [constructorValues, setConstructorValues] = useState(
@@ -35,7 +34,7 @@ function DeployContract(props: any) {
       console.log({ chainId });
       const address = await Deploy(constructorValues, abi, bytecode, signer);
       const contract = new Contract(address, abi, signer);
-      
+
       saveToLocalStorage({ address, abi, chainId });
       setContractAddress(address);
       setContract(contract);
