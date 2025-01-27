@@ -3,8 +3,6 @@ import AnsiToHtml from "ansi-to-html";
 import { Copy, Loader, X } from "lucide-react";
 import { Done } from "@mui/icons-material";
 import "./ansiErrorDisplay.scss";
-import { cleanErrorMessage } from "smartcontract-builder/utils/deploy";
-import LoadingButton from "smartcontract-builder/components/buttons";
 
 const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { errors: any; className?: string, handleModify?: any, isModify: boolean }) => {
 
@@ -18,7 +16,7 @@ const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { error
 
     const copyErrorToClipboard = (): void => {
         try {
-            const cleanedError = cleanErrorMessage(errors);
+            const cleanedError = errors.message;
             navigator.clipboard.writeText(cleanedError);
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
@@ -28,7 +26,7 @@ const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { error
     };
 
     useEffect(() => {
-        const cleanedError = cleanErrorMessage(errors);
+        const cleanedError = errors.message;
         const sentences = cleanedError.split(/\n/).filter(line => line.trim());
         let currentIndex = 0;
         setIsComplete(false);
@@ -68,10 +66,14 @@ const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { error
                             <span className="badge time">
                                 {errors?.message?.match(/Time:\s*([\d.]+)\s*s/)?.[1] || '0.00'}s
                             </span>
-                            <span className="badge time modify" onClick={handleModify}>Modify</span>
+                            <span className="badge time modify" onClick={handleModify}>
+                                {isModify ? <Loader className="w-4 h-4 animate-spin" /> : 'Modify'}
+                            </span>
                         </>
                     ) : (
-                        <LoadingButton className="badge time modify" onClick={handleModify} disabled={isModify}>Modify</LoadingButton>
+                        <span className="badge time modify" onClick={handleModify}>
+                            {isModify ? <Loader className="w-4 h-4 animate-spin" /> : 'Modify'}
+                        </span>
                     )}
                 </div>
                 <div className="actions">
