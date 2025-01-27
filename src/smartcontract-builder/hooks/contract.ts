@@ -6,14 +6,14 @@ import serverProvider from '../service/server';
 import useContracts from './contracts';
 import useWorkflow from './workflow';
 import useCost from './cost';
-import { IsTokenError } from '../utils';
+import { IsTokenError, tokenize } from '../utils';
 
 const useContract = () => {
     const { address } = useAccount();
     const { state, update } = useContext(ContractContext) as ContractContextValue;
     const { updateContracts }: any = useContracts();
     const { workflow } = useWorkflow();
-    const { getToken } = useCost()
+    const { getToken, reduceToken } = useCost()
 
     const currentContract: any = useMemo(() => {
         if (state.contracts.length === 0) return null;
@@ -64,20 +64,23 @@ const useContract = () => {
         }
     }
 
-    const sendMessage = async (_id: string, message: string, stepId: number) => {
+    const sendMessage = async (_id: string, message: string, _stepId: number, isApprove: boolean = false) => {
         try {
-            if (!_id || !message) return;
-            const data = {
-                _id,
-                stepId: !stepId ? state.stepId : stepId,
-                content: message
+            const stepId = !_stepId ? state.stepId : _stepId;
+            const data = { _id, stepId, content: message }
+
+            if (state.total_token < tokenize(message)) {
+                update({ isUpgradeModalVisible: true });
+                return false;
             }
-            _addMessage({ role: "user", content: message })
+            await reduceToken(tokenize(message));
+            if (!isApprove) _addMessage({ role: "user", content: message })
             const botResponse = await serverProvider.sendMessage(data);
 
             if (botResponse.verifyError) throw new Error(botResponse.verifyError);
             if (IsTokenError(botResponse)) {
-                alert(botResponse);
+                update({ isUpgradeModalVisible: true });
+                return false;
             }
 
             _addMessage(botResponse.responseMessage);
@@ -120,7 +123,8 @@ const useContract = () => {
                 update({ isLoading: false });
                 return;
             }
-            const response = await sendMessage(currentContract._id, result, state.stepId + 1);
+
+            const response = await sendMessage(currentContract._id, result, state.stepId + 1, true);
             if (response) {
                 update({ stepId: state.stepId + 1 });
             }
@@ -182,10 +186,6 @@ const useContract = () => {
             if (!contractCode) return null;
             let reply = await serverProvider.compileContract(contractCode);
             if (reply.verifyError) throw new Error(reply.verifyError);
-            if (!reply.success) {
-                console.log("compile-contract-error: ", reply.error);
-                return null;
-            }
             return reply;
         } catch (error: any) {
             console.log("compile-contract-error: ", error.message);
@@ -193,23 +193,15 @@ const useContract = () => {
     }
 
     const testContract = async (): Promise<any> => {
-        console.log("test start!")
         try {
             if (!testCode) throw new Error("TestScript is wrong!");
             let reply: any = await serverProvider.testContract(testCode);
             if (reply.verifyError) throw new Error(reply.verifyError);
-            if (!reply.success) {
-                console.log("test-error: ", reply);
-                // return { error: "There was some errors in your testscript. Please try again!" };
-                return reply;
-            }
             return reply
         } catch (error: any) {
             console.log("test-error: ", error.message);
         }
     }
-
-
 
     return {
         currentMessages,
@@ -218,6 +210,7 @@ const useContract = () => {
         isFinalStep: state.isFinalStep,
         results,
         contractCode,
+        testCode,
         createContract,
         sendMessage,
         approve,

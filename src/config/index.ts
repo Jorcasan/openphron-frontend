@@ -63,7 +63,7 @@ export const wagmiConfig = getDefaultConfig({
     telos,
     zksync
   ],
-  ssr: true, // If your dApp uses server side rendering (SSR)
+  // ssr: true, // If your dApp uses server side rendering (SSR)
 });
 
 export const queryClient = new QueryClient();

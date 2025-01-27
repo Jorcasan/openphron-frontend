@@ -1,29 +1,30 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Contract } from "ethers";
-
 import { useEthersSigner } from "../../../../../utils/useSigner";
 import { Deploy } from "../../../../utils/deploy";
 import { Button } from "../../../../../components/ui/button";
 import ConstructorInputs from "./constructorInputs";
 import useToDeployContract from "../../../../hooks/deploy";
-import "./index.scss";
 import useContract from "../../../../hooks/contract";
-import AnsiErrorDisplay from "./ansiErrorDisplay";
+import ErrorModal from "./test/errorModal";
+import ErrorMessage from './test/errorMessage';
+import "./index.scss";
 
-function DeployContract(props) {
+function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setContract } = props;
+  const { testContract } = useContract();
+  const [isLoading, setIsLoading] = useState(false);
 
+  const [contractAddress, setContractAddress] = useState("");
   const signer = useEthersSigner();
   const { saveToLocalStorage } = useToDeployContract();
-  const { testContract } = useContract();
-  const [contractAddress, setContractAddress] = useState("");
   const [constructorValues, setConstructorValues] = useState(
     Array(constructorInfo.length).fill("")
   );
-  const [result, setResult] = useState("");
+  const [result, setResult] = useState<any>({ form: 'test', message: '' });
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-
-  const handleInputChange = (index, value) => {
+  const handleInputChange = (index: number, value: string) => {
     const newValues = [...constructorValues];
     newValues[index] = value;
     setConstructorValues(newValues);
@@ -43,17 +44,19 @@ function DeployContract(props) {
 
   const runTest = async () => {
     try {
-
+      setIsLoading(true);
+      setIsModalOpen(true);
       const _result = await testContract();
-      if (_result.success)
-        setResult(_result.output);
-      setResult(_result.detail);
-      console.log("Test Result: ", _result);
+      setResult({
+        form: 'test',
+        message: _result.success ? _result.output : _result.error
+      });
     } catch (error: any) {
       console.log("Test Error: ", error.message);
+    } finally {
+      setIsLoading(false);
     }
   };
-
 
   return (
     <div className="deploy-contract">
@@ -66,19 +69,24 @@ function DeployContract(props) {
         ) : (
           <p>Constructor</p>
         )}
-        <Button
-          className="deploy-button"
-          onClick={deploy}
-          variant="outline"
-          color="error"
-        >
-          Deploy
-        </Button>
-        <Button onClick={runTest}>Test</Button>
+        <div className="button-group">
+          <Button
+            className="deploy-button"
+            onClick={deploy}
+            variant="outline"
+            color="error"
+          >
+            Deploy
+          </Button>
+          <Button onClick={runTest}>Test</Button>
+        </div>
+        <ErrorModal
+          errors={result}
+          isModalOpen={isModalOpen}
+          setIsModalOpen={setIsModalOpen}
+          isLoading={isLoading}
+        />
       </div>
-      {
-        result && (<AnsiErrorDisplay errors={result} />)
-      }
     </div>
   );
 }

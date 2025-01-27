@@ -1,15 +1,12 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { ScrollArea } from "../../../../../components/ui/scroll-area";
 import ContentViewer from "../../../../components/contentViewer";
-import useContract from "../../../../hooks/contract";
-import useWorkflow from "../../../../hooks/workflow";
 import Modal from "../../../../components/modal";
 import "./index.scss";
 
 const ResultPage = ({ results }) => {
   const [showModal, setShowModal] = useState(-1);
-  const { workflow } = useWorkflow();
 
   const handleCardClick = (index: number) => {
     setShowModal(index);

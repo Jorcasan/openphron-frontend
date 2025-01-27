@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DoneIcon from "@mui/icons-material/Done";
+import AnsiToHtml from "ansi-to-html";
 
 import { formatText, generateChartCode, parseMessage } from "../../utils";
 import "./index.scss";
@@ -70,10 +71,13 @@ const ContentViewer = ({ content }: { content: any }) => {
             </div>
           );
         }
+        const ansiToHtml = new AnsiToHtml();
+        const htmlContent = ansiToHtml.toHtml(formatText(part.content));
+
         return (
           <div key={index} style={{ margin: "0.5rem 0" }}>
             <div
-              dangerouslySetInnerHTML={{ __html: formatText(part.content) }}
+              dangerouslySetInnerHTML={{ __html: htmlContent }}
             />
           </div>
         );

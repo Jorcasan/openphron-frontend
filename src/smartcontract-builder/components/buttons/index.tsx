@@ -5,10 +5,10 @@ import { Button } from "../../../components/ui/button";
 
 const LoadingButton = (props) => {
   const { state } = useContext(ContractContext) as ContractContextValue;
-  const { onClick, className = "", children } = props;
+  const { onClick, children, className = "", disabled = false } = props;
 
   return (
-    <Button disabled={state.isLoading} onClick={onClick} className={className}>
+    <Button disabled={state.isLoading||disabled} onClick={onClick} className={className}>
       {state.isLoading ? <Loader className="w-4 h-4 animate-spin" /> : null}
       {children}
     </Button>

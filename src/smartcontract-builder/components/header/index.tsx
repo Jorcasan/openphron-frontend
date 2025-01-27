@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { MenuIcon } from "lucide-react";
@@ -23,6 +23,7 @@ import useQuestions from "../../../AImarketplace/hooks/useQuestions";
 import useTimer from "../../../utils/useTimer";
 import useCost from "../../hooks/cost";
 import { saveAddress } from "../../../utils/useSigner";
+import useAuth from "smartcontract-builder/hooks/auth";
 
 const Header: React.FC = () => {
   const { address } = useAccount();
@@ -32,6 +33,7 @@ const Header: React.FC = () => {
   const { updateQuestions } = useQuestions();
   const { updateWorkflow } = useWorkflow();
   const { getToken } = useCost();
+  const { getSignature } = useAuth()
   const { timer } = useTimer(10);
   const { pathname } = useLocation();
 
@@ -39,6 +41,7 @@ const Header: React.FC = () => {
     if (address) {
       saveAddress(address);
       getToken();
+      getSignature();
     }
   }, [address]);
 
