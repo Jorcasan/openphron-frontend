@@ -1,19 +1,10 @@
 import React, { useState } from "react";
 
 import useOracles from "../../hooks/useOracles";
-import "./index.scss";
 import Sidebar from "./components/sidebar";
 import MainPanel from "./components/mainPan";
 import CreatePanel from "./components/createPanel";
-import { useLocation } from "react-router-dom";
-import Header from "../../../smartcontract-builder/components/header";
-
-// import { useState } from 'react';
-// import useOracles from '../../hooks/useOracles';
-// import './index.scss';
-// import Sidebar from './components/sidebar';
-// import MainPanel from './components/mainPan';
-// import CreatePanel from './components/createPanel';
+import "./index.scss";
 
 const CreateOracle = () => {
   const { oracles } = useOracles();

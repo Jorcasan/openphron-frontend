@@ -1,9 +1,10 @@
+import { useState, useEffect } from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
-import React, { useState, useEffect } from "react";
-import { formatText, generateChartCode, parseMessage } from "../../utils";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DoneIcon from "@mui/icons-material/Done";
+
+import { formatText, generateChartCode, parseMessage } from "../../utils";
 import "./index.scss";
 
 const ContentViewer = ({ content }: { content: any }) => {
@@ -15,7 +16,6 @@ const ContentViewer = ({ content }: { content: any }) => {
     try {
       const codeString: string = generateChartCode(chartData);
       if (!navigator.clipboard) {
-        console.log(navigator.clipboard, "ggggg");
         return;
       }
 

@@ -5,7 +5,10 @@ export const Deploy = async (constructorValues, abi, bytecode, signer): Promise<
     console.log("depolystart!")
     try {
         if (!signer) throw new Error("Signer is not available!");
-        if (!validateParameters(constructorValues)) throw new Error("Please enter the information accurately!")
+        if (!validateParameters(constructorValues)) {
+            alert("Please enter the information accurately!");
+            throw new Error("Please enter the information accurately!")
+        }
 
         const factory = new ethers.ContractFactory(abi, bytecode, signer);
 
@@ -22,7 +25,7 @@ export const Deploy = async (constructorValues, abi, bytecode, signer): Promise<
 };
 
 export const getConstructorInfo = (abi) => {
-    if(!abi) return [];
+    if (!abi) return [];
     const constructorAbi = abi.find((item: any) => item.type === 'constructor');
 
     if (constructorAbi && constructorAbi.inputs) {
@@ -54,17 +57,15 @@ export const getFunctionInfo = (abi, functionName) => {
 }
 
 export const getAllFunctionsInfo = (abi) => {
-    console.log({abi})
     const allFunctions = abi.filter((item: any) => item.type === "function");
-    console.log({allFunctions})
     const functionInfo = allFunctions.map((functionItem: any) => ({
         name: functionItem.name,
         stateMutability: functionItem.stateMutability,
-        inputInfos: functionItem.inputs? functionItem.inputs.map((input: any) => ({
+        inputInfos: functionItem.inputs ? functionItem.inputs.map((input: any) => ({
             name: input.name,
             type: input.type,
         })) : [],
-        outputInfos: functionItem.outputs? functionItem.outputs.map((output: any) => ({
+        outputInfos: functionItem.outputs ? functionItem.outputs.map((output: any) => ({
             name: output.name,
             type: output.type,
         })) : [],

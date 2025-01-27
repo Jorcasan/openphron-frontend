@@ -1,25 +1,21 @@
 import { useEffect, useState } from "react";
-import { styledString } from "../../../../utils";
-import useOracles from "../../../../hooks/useOracles";
-import {
-  SidebarGroupContent,
-  SidebarGroupLabel,
-} from "../../../../../components/ui/sidebar";
-import "./index.scss";
-// import { useAddress } from "@thirdweb-dev/react";
-import { Button } from "../../../../../components/ui/button";
-import { ScrollArea } from "../../../../../components/ui/scroll-area";
-import { MenuIcon, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
+
 import {
   Sheet,
   SheetContent,
   SheetTitle,
   SheetTrigger,
 } from "../../../../../components/ui/sheet";
+import { styledString } from "../../../../utils";
+import { Button } from "../../../../../components/ui/button";
+import { ScrollArea } from "../../../../../components/ui/scroll-area";
+import { MenuIcon, Plus } from "lucide-react";
 import { Logo } from "../../../../../components/ui/logo";
-import phronEyeSrc from "../../../../../assets/phron-eye.png";
 import { useAccount } from "wagmi";
+import phronEyeSrc from "../../../../../assets/phron-eye.png";
+import useOracles from "../../../../hooks/useOracles";
+import "./index.scss";
 
 const CSidebar = ({ setOracleId }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,7 +34,6 @@ const CSidebar = ({ setOracleId }) => {
 
   return (
     <div className="relative">
-      {/* Desktop Sidebar */}
       <div className="hidden p-5 bg-white rounded-2xl md:flex flex-col justify-center w-full max-w-[320px] h-[calc(100vh-95px)]">
         <div>
           <div className="flex items-center gap-2 mb-2">

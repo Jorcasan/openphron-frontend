@@ -2,24 +2,25 @@
 
 import React, { useState } from "react";
 import { Trash2, Plus, MenuIcon } from "lucide-react";
-import useContract from "../../../../hooks/contract";
-import useContracts from "../../../../hooks/contracts";
-import { Button } from "../../../../../components/ui/button";
-import { ScrollArea } from "../../../../../components/ui/scroll-area";
+
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "../../../../../components/ui/tooltip";
-import { Link } from "react-router-dom";
 import {
   Sheet,
   SheetContent,
   SheetTitle,
   SheetTrigger,
 } from "../../../../../components/ui/sheet";
+import { Button } from "../../../../../components/ui/button";
+import { ScrollArea } from "../../../../../components/ui/scroll-area";
+import { Link } from "react-router-dom";
 import { Logo } from "../../../../../components/ui/logo";
+import useContract from "../../../../hooks/contract";
+import useContracts from "../../../../hooks/contracts";
 import phronEyeSrc from "../../../../../assets/phron-eye.png";
 
 const SideBar = () => {
@@ -47,10 +48,10 @@ const SideBar = () => {
               <h2 className="text-lg font-semibold">Contracts</h2>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-3 scrollbar-hide overflow-y-auto h-[calc(100vh-232px)]">
               {contracts.map((contract, index) => (
                 <div key={index}>
-                  <Button
+                  {/* <Button
                     variant={contractId === index ? "default" : "outline"}
                     onClick={() => changeContract(index)}
                     className="w-full justify-between"
@@ -73,7 +74,34 @@ const SideBar = () => {
                         <TooltipContent>Delete Contract</TooltipContent>
                       </Tooltip>
                     </TooltipProvider>
+                  </Button> */}
+                  <Button
+                    variant={contractId === index ? "default" : "outline"}
+                    onClick={() => changeContract(index)}
+                    className="w-full justify-between"
+                  >
+                    {contract.name}
+                    <TooltipProvider>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <div
+                            role="button"
+                            tabIndex={0}
+                            className="h-6 w-2 text-muted-foreground hover:text-destructive flex items-center justify-center"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              deleteContract(index);
+                            }}
+                            aria-label="Delete Contract"
+                          >
+                            <Trash2 className="h-4 w-4 text-red-600" />
+                          </div>
+                        </TooltipTrigger>
+                        <TooltipContent>Delete Contract</TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
                   </Button>
+
                 </div>
               ))}
             </div>
@@ -83,7 +111,7 @@ const SideBar = () => {
             ) : null}
           </div>
           <Button className="mt-auto" variant="outline" asChild>
-            <Link to="/">
+            <Link to="/dashboard">
               <Plus className="mr-2 w-4 h-4" />
               Add New Contract
             </Link>
@@ -115,10 +143,10 @@ const SideBar = () => {
                 <p>Your Contracts</p>
                 <div>
                   <ScrollArea className="h-full overflow-auto">
-                    <div>
+                    <div className="scrollbar-hide overflow-y-auto h-[calc(100vh-232px)]">
                       {contracts.map((contract, index) => (
                         <div key={index}>
-                          <Button
+                          {/* <Button
                             variant={
                               contractId === index ? "default" : "outline"
                             }
@@ -144,6 +172,32 @@ const SideBar = () => {
                                 <TooltipContent>Delete Contract</TooltipContent>
                               </Tooltip>
                             </TooltipProvider>
+                          </Button> */}
+                          <Button
+                            variant={contractId === index ? "default" : "outline"}
+                            onClick={() => changeContract(index)}
+                            className="w-full justify-between"
+                          >
+                            {contract.name}
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <div
+                                    role="button"
+                                    tabIndex={0}
+                                    aria-label="Delete Contract"
+                                    className="h-8 w-8 text-muted-foreground hover:text-destructive flex items-center justify-center"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      deleteContract(index);
+                                    }}
+                                  >
+                                    <Trash2 className="h-4 w-4" />
+                                  </div>
+                                </TooltipTrigger>
+                                <TooltipContent>Delete Contract</TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
                           </Button>
                         </div>
                       ))}
@@ -153,9 +207,9 @@ const SideBar = () => {
               </div>
               <div className="pt-4">
                 <Button className="w-full" variant="outline">
-                  <Link to="/" className="flex gap-2">
+                  <Link to="/dashboard" className="flex gap-2">
                     <Plus className="h-4 w-4" />
-                    <span>Add Contract</span>
+                    <span>Add New Contract</span>
                   </Link>
                 </Button>
               </div>
@@ -163,125 +217,6 @@ const SideBar = () => {
           </Sheet>
         </div>
       </div>
-
-      {/* <Sidebar className="border-r">
-        <SidebarHeader className="p-4">
-          <h2 className="text-lg font-semibold">Contracts</h2>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Your Contracts</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <ScrollArea className="h-full overflow-auto">
-                <SidebarMenu>
-                  {contracts.map((contract, index) => (
-                    <SidebarMenuItem key={index}>
-                      <SidebarMenuButton
-                        isActive={contractId === index}
-                        onClick={() => changeContract(index)}
-                        className="w-full justify-between"
-                      >
-                        {contract.name}
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                deleteContract(index);
-                              }}
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
-                          </TooltipTrigger>
-                          <TooltipContent>Delete Contract</TooltipContent>
-                        </Tooltip>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </ScrollArea>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-        <div className="p-4">
-          <Button className="w-full" variant="outline">
-            <Link to="/" className="flex gap-2">
-              <Plus className="h-4 w-4" />
-              <span>Add Contract</span>
-            </Link>
-          </Button>
-        </div>
-      </Sidebar> */}
-      {/* Mobile Navigation */}
-      {/* <div className="lg:hidden">
-        <Sheet open={isOpen} onOpenChange={setIsOpen}>
-          <SheetTrigger asChild>
-            <Button
-              onClick={() => {
-                setIsOpen(true);
-              }}
-              className="inline-block absolute left-5 top-16 lg:hidden rounded-full"
-            >
-              <MenuIcon />
-            </Button>
-          </SheetTrigger>
-          <SheetContent
-            side="left"
-            className="w-[300px] sm:w-[400px] border-black "
-          >
-            <SheetTitle>
-              <Logo />
-            </SheetTitle>
-            <div className="flex flex-col gap-4 mt-8">
-              <SidebarGroupLabel>Your Contracts</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <ScrollArea className="h-full overflow-auto">
-                  <SidebarMenu>
-                    {contracts.map((contract, index) => (
-                      <SidebarMenuItem key={index}>
-                        <SidebarMenuButton
-                          isActive={contractId === index}
-                          onClick={() => changeContract(index)}
-                          className="w-full justify-between"
-                        >
-                          {contract.name}
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  deleteContract(index);
-                                }}
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </Button>
-                            </TooltipTrigger>
-                            <TooltipContent>Delete Contract</TooltipContent>
-                          </Tooltip>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                </ScrollArea>
-              </SidebarGroupContent>
-            </div>
-            <div className="p-4">
-              <Button className="w-full" variant="outline">
-                <Link to="/" className="flex gap-2">
-                  <Plus className="h-4 w-4" />
-                  <span>Add Contract</span>
-                </Link>
-              </Button>
-            </div>
-          </SheetContent>
-        </Sheet>
-      </div> */}
     </>
   );
 };

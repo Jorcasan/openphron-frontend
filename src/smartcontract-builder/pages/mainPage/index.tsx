@@ -1,19 +1,21 @@
-import React, { useContext, useEffect, useRef } from "react";
-// import Header from "../../components/header";
-import useContract from "../../hooks/contract";
+import React, { useContext, useEffect, useRef, useState } from "react";
+
 import { ContractContext } from "../../context";
+import useContract from "../../hooks/contract";
 import Loader from "../../components/loader";
 import ResultPage from "./component/result";
 import SideBar from "./component/sidebar";
 import Steps from "./component/steps";
 import Chat from "./component/chat";
-import Header from "../../../smartcontract-builder/components/header";
-import { SidebarProvider } from "../../../components/ui/sidebar";
 import "./index.scss";
+import UpgradeModal from "./component/upgrade";
+import { Button } from "@mui/material";
+import useCost from "../../hooks/cost";
 
 const MainPage = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;
   const { isFinalStep, results } = useContract();
+  const { upgradeModalVisible, openUpgradeModal, closeUpgradeModal } = useCost();
 
   const content = useRef<HTMLDivElement>(null);
 
@@ -26,13 +28,10 @@ const MainPage = () => {
       }
     };
 
-    // Update margin initially
     updateMargin();
 
-    // Add event listener for resize
     window.addEventListener("resize", updateMargin);
 
-    // Clean up event listener on unmount
     return () => {
       window.removeEventListener("resize", updateMargin);
     };
@@ -41,7 +40,9 @@ const MainPage = () => {
   return (
     <div className="w-full">
       {state.isLoading ? <Loader type={"normal"} /> : <></>}
-
+      {
+        upgradeModalVisible && <UpgradeModal visible={true} onClose={closeUpgradeModal} />
+      }
       <div className=" max-w-[1390px] mx-auto px-4 xl:px-0 pt-5">
         <div className=" flex">
           <SideBar />

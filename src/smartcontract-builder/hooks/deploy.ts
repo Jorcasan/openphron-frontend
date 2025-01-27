@@ -1,13 +1,17 @@
 import { Contract } from "ethers";
+import { useAccount } from "wagmi";
+
+import {  useEthersSigner } from '../../utils/useSigner'
 import useContract from "./contract";
-import { useEthersSigner } from '../../utils/useSigner'
 
 const useToDeployContract = () => {
     const { currentContract } = useContract();
-    const signer = useEthersSigner();
+    const signer : any = useEthersSigner();
+    const account = useAccount();
 
     const saveToLocalStorage = ({ address, abi, constructorValues }: any) => {
         const contractToDeploy = {
+            userAddress: account.address,
             address: address,
             abi: abi,
             constructorValues: constructorValues,
@@ -22,12 +26,11 @@ const useToDeployContract = () => {
             deployedContracts.push(contractToDeploy)
             localStorage.setItem(currentContract.id, JSON.stringify(deployedContracts))
         }
-
         return contractToDeploy;
     }
 
-    const deleteContract = (id) => {
-        if(!window.confirm("Do you want delete this contract?")) return;
+    const deleteContract = (id: any) => {
+        if (!window.confirm("Do you want delete this contract?")) return;
         const _deployedContracts: any = localStorage.getItem(currentContract.id);
         const deployedContracts = JSON.parse(_deployedContracts);
         deployedContracts.splice(id, 1);
@@ -36,13 +39,18 @@ const useToDeployContract = () => {
     }
 
     const getDeployedContracts = (): any => {
-        const _deployedContracts: any = localStorage.getItem(currentContract.id);
-        const deployedContracts = JSON.parse(_deployedContracts);
-        if (!deployedContracts) return [];
-        return deployedContracts.map((item, index) => ({
-            ...item,
-            contract: new Contract(item.address, item.abi, signer)
-        }))
+        try {
+            const _deployedContracts: any = localStorage.getItem(currentContract.id);
+            const deployedContracts = JSON.parse(_deployedContracts);
+            if (!deployedContracts) return [];
+            return deployedContracts.map((item: any, index: any) => ({
+                ...item,
+                contract: new Contract(item.address, item.abi, signer)
+            }))
+        } catch (error: any) {
+            console.log("getDeployedContracts Error!", error.message);
+            return [];
+        }
     }
 
 

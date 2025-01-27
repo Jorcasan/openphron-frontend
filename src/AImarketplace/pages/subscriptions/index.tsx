@@ -1,30 +1,16 @@
-// import { useAddress } from "@thirdweb-dev/react";
-import React, { useEffect, useMemo, useState } from "react";
-// import { useEffect, useState } from 'react';
-import useSubscription from "../../hooks/useSubscription";
-import Subscription from "../../components/subscription";
-import "./index.scss";
-import useOracles from "../../hooks/useOracles";
-import Header from "../../../smartcontract-builder/components/header";
+import React, { useEffect, useState } from "react";
+import { useAccount } from "wagmi";
 import {
   Table,
   TableBody,
   TableCaption,
-  TableCell,
-  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
 } from "../../../components/ui/table";
-import { useAccount } from "wagmi";
+import useSubscription from "../../hooks/useSubscription";
+import Subscription from "../../components/subscription";
 import "./index.scss";
-
-const styles: React.CSSProperties = {
-  display: "flex",
-  flexWrap: "wrap",
-  justifyContent: "center",
-  alignItems: "start",
-};
 
 const Subscriptions = () => {
   const { getSubscriptionForUser } = useSubscription();
@@ -48,7 +34,7 @@ const Subscriptions = () => {
       <div className="container mt-10 glassy-background !border-none rounded-lg pb-4">
         <Table>
           <TableCaption
-            className={`${subscriptions.length === 0 ? "py-10" : ""}`}
+            className={`${subscriptions?.length === 0 ? "py-10" : ""}`}
           >
             A list of your subscription.
           </TableCaption>
@@ -83,23 +69,6 @@ const Subscriptions = () => {
           </TableBody>
         </Table>
       </div>
-      {/* <div className="" style={styles}>
-        <table className="sub-table">
-          <tr className="sub-header">
-            <th>Number</th>
-            <th>OracleId</th>
-            <th>OracleName</th>
-            <th>UserAddress</th>
-            <th>UserContractId</th>
-            <th>Expire</th>
-          </tr>
-          {subscriptions &&
-            subscriptions.length > 0 &&
-            subscriptions.map((item, index) => (
-              <Subscription sub={item} key={index} index={index} />
-            ))}
-        </table>
-      </div> */}
     </div>
   );
 };

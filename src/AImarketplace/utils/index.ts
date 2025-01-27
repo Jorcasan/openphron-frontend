@@ -8,5 +8,5 @@ export const styledBigInt = (bigNum: number, decimals: number = 18): number => {
 
 export const capitalizeSentences = (text) => {
     return text.replace(/(?<=\.|\?|\!)\s*(\w)/g, (match) => match.toUpperCase())
-               .replace(/^(\w)/, (match) => match.toUpperCase());
+        .replace(/^(\w)/, (match) => match.toUpperCase());
 };

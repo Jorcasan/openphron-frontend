@@ -1,24 +1,35 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+
 import useContract from "../../../../hooks/contract";
 import { getConstructorInfo } from "../../../../utils/deploy";
 import DeployedContracts from "./contractFunctions";
-import "./index.scss";
 import DeployContract from "./deploy";
+import "./index.scss";
+
 function ActionNode() {
-  const [abi, setAbi] = useState(null);
-  const [bytecode, setBytecode] = useState("");
+  const [abi, setAbi] = useState<any>(null);
+  const [bytecode, setBytecode] = useState<string>("");
   const { contractCode, compileContract } = useContract();
-  const [constructorInfo, setConstructorInfo] = useState([]);
-  const [contract, setContract] = useState(null);
+  const [constructorInfo, setConstructorInfo] = useState<any[]>([]);
+  const [contract, setContract] = useState<any>(null);
+  const [error, setError] = useState<string>("");
 
   const compile = async () => {
-    const result: any = await compileContract(contractCode);
-    if (result == null) return;
-    setAbi(result.abi);
-    setBytecode(result.bytecode);
-    const _constructorInfo = getConstructorInfo(result.abi);
-    console.log({ _constructorInfo });
-    setConstructorInfo(_constructorInfo);
+    try {
+      const result = await compileContract(contractCode);
+      if (!result) return;
+      if (result.error) {
+        console.log("compile-error: ", result.error);
+        setError(result.error);
+        return;
+      }
+
+      setAbi(result.abi);
+      setBytecode(result.bytecode);
+      setConstructorInfo(getConstructorInfo(result.abi));
+    } catch (error) {
+      console.error('Compilation failed:', error);
+    }
   };
 
   useEffect(() => {
@@ -27,6 +38,7 @@ function ActionNode() {
 
   return (
     <div className="flex flex-col action-node">
+      {error && <p className="text-red-500 text-center">{error}</p>}
       {bytecode && (
         <DeployContract
           constructorInfo={constructorInfo}
@@ -35,7 +47,11 @@ function ActionNode() {
           setContract={setContract}
         />
       )}
-      <DeployedContracts contract={contract} />
+      {
+        contract && (
+          <DeployedContracts contract={contract} />
+        )
+      }
     </div>
   );
 }

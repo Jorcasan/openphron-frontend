@@ -1,6 +1,7 @@
 import { styledString } from "../../utils";
-import image from '../../assets/oracleImage.webp';
 import { useNavigate } from "react-router-dom";
+
+import image from '../../assets/oracleImage.webp';
 import "./index.scss"
 
 const Oracle = ({ oracle }: { oracle: Oracle }) => {

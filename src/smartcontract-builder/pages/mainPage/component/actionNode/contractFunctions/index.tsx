@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import "./index.scss";
 import ContractFunctions from "./contractFuctions";
 import useToDeployContract from "../../../../../hooks/deploy";
-// import { Button } from "@mui/material";
 import {
   Close,
   CopyAll,

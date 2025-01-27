@@ -4,17 +4,27 @@ import serverProvider from "../service/serverProvider";
 const useSubscription = () => {
     const { address } = useAccount();
 
-    const getSubscriptionForOracle = async (oracle_id: String): Promise<SubScription[]> => {
-        const subscriptions = await serverProvider.getSubscriptionForOracle(oracle_id);
-        return subscriptions;
+    const getSubscriptionForOracle = async (oracle_id: String): Promise<SubScription[] | any> => {
+        try{
+            const subscriptions = await serverProvider.getSubscriptionForOracle(oracle_id);
+            if(subscriptions.verifyError)  throw new  Error(subscriptions.verifyError);
+            return subscriptions;
+        }catch(error: any){
+            console.log("getSubscriptionForOracleError: ", error.message);
+        }
     }
 
     const getSubscriptionForUser = async (): Promise<any> => {
-        let userAddress: any = address;
-        if (!userAddress) return;
-        const subscriptions = await serverProvider.getSubscriptionForUser(userAddress);
-        console.log(subscriptions, "get")
-        return subscriptions;
+        try {
+
+            let userAddress: any = address;
+            if (!userAddress) return;
+            const subscriptions = await serverProvider.getSubscriptionForUser(userAddress);
+            if(subscriptions.verifyError)  throw new  Error(subscriptions.verifyError);
+            return subscriptions;
+        } catch (error: any) {
+            console.log("getSubscriptionForUserError: ", error.message);
+        }
     }
 
     return {

@@ -1,16 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import "./index.scss";
 import { Link } from "react-router-dom";
-// import { ConnectWallet, useAddress } from "@thirdweb-dev/react";
-import "./index.scss";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
-import useWorkflow from "../../hooks/workflow";
-import useContracts from "../../hooks/contracts";
-import useOracles from "../../../AImarketplace/hooks/useOracles";
-import useQuestions from "../../../AImarketplace/hooks/useQuestions";
-import useTimer from "../../../utils/useTimer";
-import { ArrowRight, Menu, MenuIcon } from "lucide-react";
+import { MenuIcon } from "lucide-react";
+import { useAccount } from "wagmi";
+
+import "./index.scss";
+import "./index.scss";
+
 import {
   Sheet,
   SheetContent,
@@ -19,7 +16,13 @@ import {
 } from "../../../components/ui/sheet";
 import { Logo } from "../../../components/ui/logo";
 import { Button } from "../../../components/ui/button";
-import { useAccount } from "wagmi";
+import useWorkflow from "../../hooks/workflow";
+import useContracts from "../../hooks/contracts";
+import useOracles from "../../../AImarketplace/hooks/useOracles";
+import useQuestions from "../../../AImarketplace/hooks/useQuestions";
+import useTimer from "../../../utils/useTimer";
+import useCost from "../../hooks/cost";
+import { saveAddress } from "../../../utils/useSigner";
 
 const Header: React.FC = () => {
   const { address } = useAccount();
@@ -28,40 +31,34 @@ const Header: React.FC = () => {
   const { updateOracles, updateSomeOracle } = useOracles();
   const { updateQuestions } = useQuestions();
   const { updateWorkflow } = useWorkflow();
-  const location = useLocation();
+  const { getToken } = useCost();
   const { timer } = useTimer(10);
   const { pathname } = useLocation();
 
   useEffect(() => {
     if (address) {
-      updateContracts(address);
+      saveAddress(address);
+      getToken();
     }
   }, [address]);
 
   useEffect(() => {
-    updateOracles();
-    updateQuestions();
-    updateWorkflow();
-    updateSomeOracle();
     if (address) {
+      updateOracles();
+      updateSomeOracle();
+      updateQuestions();
       updateContracts(address);
+      updateWorkflow();
+      console.log("All data updated!");
     }
-  }, [timer]);
+  }, [timer, address]);
 
   return (
     <div className="max-w-[1390px] mx-auto xl:sticky top-2 z-10">
       <header className={`pt-1 pb-2 rounded-full px-4 xl:px-0`}>
         <div className="bg-white shadow-md rounded-full py-2 px-6 flex justify-between items-center">
-          {/* <Link to="/" className="logo">
-          <img
-            className="logo-img"
-            src="/images/logo.svg"
-            alt="OpenPhron Logo"
-          />
-          <span className="logo-text">OpenPhron</span>
-        </Link> */}
           <Logo />
-
+          
           <nav className="hidden xl:flex gap-6">
             {address ? (
               <>

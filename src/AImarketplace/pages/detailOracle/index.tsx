@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+
+import { Button } from "../../../components/ui/button";
 import useOracle from "../../hooks/useOracle";
 import useQuestions from "../../hooks/useQuestions";
-import "./index.scss";
 import TextField from "../../components/textField";
 import QuestionAnswer from "../../components/question";
 import Modal from "../../components/modal";
 import image from "../../assets/oracleImage.webp";
-import { Button } from "../../../components/ui/button";
+import "./index.scss";
 
 const DetailOracle = () => {
   const { id } = useParams();
@@ -37,14 +38,6 @@ const DetailOracle = () => {
         </div>
       ) : (
         <div className="flex items-start max-w-[1390px] gap-6 mx-auto px-4 xl:px-0">
-          {/* <OracleDataContrainer
-            openModal={openModal}
-            subscriptionPrice={subscriptionPrice}
-            name={name}
-            description={description}
-          />
-          <QuestionContrainer questions={questions} oracle={oracle} />
-          */}
           <SubScribleModal
             subscribe={subscribe}
             isModalOpen={isModalOpen}
@@ -79,57 +72,11 @@ const DetailOracle = () => {
             </div>
             <QuestionContrainer questions={questions} oracle={oracle} />
           </div>
-          {/* <OracleDataContrainer
-            openModal={openModal}
-            subscriptionPrice={subscriptionPrice}
-            name={name}
-            description={description}
-          /> */}
         </div>
       )}
     </div>
   );
 };
-
-// const OracleDataContrainer = ({
-//   description,
-//   openModal,
-//   subscriptionPrice,
-//   name,
-// }) => {
-//   return (
-//     <div className="bg-white h-fit p-5 gap-6 rounded-xl flex">
-//       <div className="w-full md:w-[30%]">
-//         <img src={image} alt="oracle-detail-image" className="rounded-xl" />
-//       </div>
-//       <div className="w-full md:w-[70%]">
-//         <div>
-//           <p className="text-lg">
-//             <span className="font-bold">Name:</span>{" "}
-//             <span>{name ? name : ""}</span>
-//           </p>
-
-//           <div>
-//             <p className="text-lg">
-//               <span className="font-bold">Description:</span> {description}
-//             </p>
-//           </div>
-//           {/* <hr className="my-5" /> */}
-//         </div>
-//         <div>
-//           <div>
-//             <p className="text-lg">
-//               <span className="font-bold">Price:</span> {subscriptionPrice}
-//             </p>
-//           </div>
-//           <Button onClick={openModal} className="subscribe-button">
-//             Subscribe
-//           </Button>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
 
 const QuestionContrainer = ({ questions, oracle }) => {
   return (

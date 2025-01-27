@@ -15,7 +15,7 @@ OpenPhron Marketplace provides a platform for users to explore various AI oracle
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/idealbridgex/AI-smartcontract-builder/blob/main/frontend
+   git clone https://github.com/idealbridgex/openphron-frontend
    ```
 
 2. Install dependencies:
@@ -28,6 +28,10 @@ OpenPhron Marketplace provides a platform for users to explore various AI oracle
    -**REACT_APP_SERVER_URL**: http://your-Ip-Address:9001/api. (http://localhost:9001/api).
 
    -**REACT_APP_DEPLOY_URL**: http://your-Ip-Address:9002/deploy. (http://localhost:9002/deploy).
+
+   -**REACT_APP_RECIPIENT**: Recipient wallet address that receives the tokens.
+
+   -**REACT_APP_AMOUNT**: Amount of tokens transferred at once.
 
 4. Run the application:
 

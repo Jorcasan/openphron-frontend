@@ -1,12 +1,10 @@
 import React, { useState } from "react";
 
-import useOracles from "../../../../hooks/useOracles";
-import TextField from "../../../../components/textField";
 import { Button } from "../../../../../components/ui/button";
 import { Textarea } from "../../../../../components/ui/textarea";
 import { Input } from "../../../../../components/ui/input";
 import phronEyeSrc from "../../../../../assets/phron-eye.png";
-
+import useOracles from "../../../../hooks/useOracles";
 import "./index.scss";
 
 const CreatePanel = () => {
@@ -17,13 +15,11 @@ const CreatePanel = () => {
   const [description, setDescription] = useState("");
 
   const handleCreate = async () => {
-    console.log("000");
     if (!name || !description) {
       alert("something is empty.");
       return;
     }
     try {
-      console.log({ name });
       await createOracle({ name, description, price });
     } catch (err) {
       console.log(err);
