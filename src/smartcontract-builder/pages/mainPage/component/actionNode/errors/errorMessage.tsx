@@ -60,7 +60,7 @@ const ErrorMessage = ({ errors, handleModify, isModify = false }: ErrorMessagePr
                         <div
                             className="error-details"
                             dangerouslySetInnerHTML={{
-                                __html: ansiToHtml.toHtml(cleanErrorMessage(errors))
+                                __html: ansiToHtml.toHtml(errors?.message || '')
                             }}
                         />
                     )}

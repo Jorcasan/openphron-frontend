@@ -18,7 +18,7 @@ const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { error
 
     const copyErrorToClipboard = (): void => {
         try {
-            const cleanedError = cleanErrorMessage(errors);
+            const cleanedError = errors.message;
             navigator.clipboard.writeText(cleanedError);
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
@@ -28,7 +28,7 @@ const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { error
     };
 
     useEffect(() => {
-        const cleanedError = cleanErrorMessage(errors);
+        const cleanedError = errors.message;
         const sentences = cleanedError.split(/\n/).filter(line => line.trim());
         let currentIndex = 0;
         setIsComplete(false);
@@ -68,7 +68,7 @@ const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { error
                             <span className="badge time">
                                 {errors?.message?.match(/Time:\s*([\d.]+)\s*s/)?.[1] || '0.00'}s
                             </span>
-                            <span className="badge time modify" onClick={handleModify}>Modify</span>
+                            <LoadingButton className="badge time modify" onClick={handleModify}>Modify</LoadingButton>
                         </>
                     ) : (
                         <LoadingButton className="badge time modify" onClick={handleModify} disabled={isModify}>Modify</LoadingButton>
