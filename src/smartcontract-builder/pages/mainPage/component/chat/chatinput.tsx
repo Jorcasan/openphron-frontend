@@ -38,7 +38,8 @@ const ChatInput = () => {
   };
 
   const changeInput = (value) => {
-    setIsUserActive(true);
+    if (!state.isUserActive)
+      setIsUserActive(true);
     setUserInput(value);
   };
 

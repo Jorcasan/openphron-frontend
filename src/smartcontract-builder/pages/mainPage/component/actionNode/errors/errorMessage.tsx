@@ -65,7 +65,7 @@ const ErrorMessage = (props: ErrorMessageProps) => {
                     )}
                 </div>
             </div>
-            <LoadingButton onClick={handleModify} disabled={state.isLoading} className="modify" >Modify</LoadingButton>
+            {hasError && <LoadingButton onClick={handleModify} disabled={state.isLoading} className="modify" >Modify</LoadingButton>}
         </div>
     );
 };

@@ -59,11 +59,11 @@ function ActionNode() {
           setContract={setContract}
         />
       )}
-      {
-        contract && (
+      {/* {
+        contract && ( */}
           <DeployedContracts contract={contract} />
-        )
-      }
+        {/* )
+      } */}
     </div>
   );
 }
