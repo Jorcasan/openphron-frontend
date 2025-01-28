@@ -12,6 +12,7 @@ interface ContractState {
     isUpgradeModalVisible: boolean; 
     someOracles: Oracle[];
     total_token: number;
+    isAuth:boolean
 }
 
 interface DeployedContract {

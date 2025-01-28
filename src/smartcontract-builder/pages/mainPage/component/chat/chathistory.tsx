@@ -22,7 +22,7 @@ const ChatHistory: React.FC = () => {
 
   useEffect(() => {
     scrollToBottom();
-  }, [currentMessages.history, currentMessages.history.length, stepId]);
+  }, [currentMessages.history.length, stepId]);
 
   return (
     <ScrollArea className="h-[calc(100vh-310px)] mb-2" ref={contentRef}  >

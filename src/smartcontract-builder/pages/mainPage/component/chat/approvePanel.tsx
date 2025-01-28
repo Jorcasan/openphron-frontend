@@ -55,7 +55,7 @@ useEffect(() => {
         <></>
       ) : isAutoApprovable == true ? (
         <Button className="approve-button" onClick={approve}>
-          Approve {autoApproveTime}
+          Approve ({autoApproveTime})
         </Button>
       ) : (
         <Button className="approve-button" onClick={approve}>

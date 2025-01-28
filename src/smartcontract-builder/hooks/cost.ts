@@ -23,7 +23,7 @@ const useCost = () => {
             const response = await serverProvider.getToken();
             if (!response) return;
             let token = response.remainingTokens;
-            update({ total_token: token });
+            // update({ total_token: token });
         } catch (error: any) {
             console.log("getToken-Error:", error.message)
         }

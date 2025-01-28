@@ -24,6 +24,7 @@ const WorkflowSteps: React.FC = () => {
       return;
     }
     const result = await createContract(idea);
+    console.log("result: ", result);
     if (IsTokenError(result)) {
       alert(result);
       return;

@@ -6,6 +6,7 @@ import { Button } from "../../../../../components/ui/button";
 import { ContractContext } from "../../../../context";
 import useContract from "../../../../hooks/contract";
 import "./chatinput.scss";
+import LoadingButton from "../../../../components/buttons";
 
 const ChatInput = () => {
 
@@ -52,21 +53,15 @@ const ChatInput = () => {
           />
         </div>
         <div className="" >
-          <h5>{state.total_token}</h5>
-          <Button
+          {/* <h5>{state.total_token}</h5> */}
+          <LoadingButton
             className="rounded-[6px] h-10 px-4"
-            onClick={handleSendMessage}
             disabled={state.isLoading || userInput.trim() === ""}
+            onClick={handleSendMessage}
           >
-            {state.isLoading ? (
-              <span className="loading loading-spinner loading-sm"></span>
-            ) : (
-              <>
-                <Send className="w-4 h-4 mr-2" />
-                Send
-              </>
-            )}
-          </Button>
+            <Send className="w-4 h-4 mr-2" />
+            Send
+          </LoadingButton>
         </div>
       </div>
     </div>

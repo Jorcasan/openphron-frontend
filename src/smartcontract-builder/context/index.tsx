@@ -18,11 +18,12 @@ const initState: ContractState = {
   workflows: [],
   workflowId: 0,
   isLoading: false,
-  isFinalStep: false,
   isUserActive: true,
+  isFinalStep: false,
   isUpgradeModalVisible: false,
   someOracles: [],
-  total_token:0
+  total_token:10000000000,
+  isAuth:false
 };
 
 const ContractContextProvider: React.FC<{ children: ReactNode }> = ({

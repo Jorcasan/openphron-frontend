@@ -64,20 +64,17 @@ const useContract = () => {
         }
     }
 
-    const sendMessage = async (_id: string, message: string, stepId: number) => {
+    const sendMessage = async (_id: string, message: string, _stepId: number, isApprove: boolean = false) => {
         try {
-            if (!_id || !message) return;
-            const data = {
-                _id,
-                stepId: !stepId ? state.stepId : stepId,
-                content: message
-            }
-            if(state.total_token < tokenize(message)) {
+            const stepId = !_stepId ? state.stepId : _stepId;
+            const data = { _id, stepId, content: message }
+
+            if (state.total_token < tokenize(message)) {
                 update({ isUpgradeModalVisible: true });
                 return false;
             }
             await reduceToken(tokenize(message));
-            _addMessage({ role: "user", content: message })
+            if (!isApprove) _addMessage({ role: "user", content: message })
             const botResponse = await serverProvider.sendMessage(data);
 
             if (botResponse.verifyError) throw new Error(botResponse.verifyError);
@@ -126,7 +123,8 @@ const useContract = () => {
                 update({ isLoading: false });
                 return;
             }
-            const response = await sendMessage(currentContract._id, result, state.stepId + 1);
+
+            const response = await sendMessage(currentContract._id, result, state.stepId + 1, true);
             if (response) {
                 update({ stepId: state.stepId + 1 });
             }
@@ -188,10 +186,6 @@ const useContract = () => {
             if (!contractCode) return null;
             let reply = await serverProvider.compileContract(contractCode);
             if (reply.verifyError) throw new Error(reply.verifyError);
-            if (!reply.success) {
-                console.log("compile-contract-error: ", reply.error);
-                return { error: "There was some errors in your contract. Please try again!" };
-            }
             return reply;
         } catch (error: any) {
             console.log("compile-contract-error: ", error.message);
@@ -199,27 +193,15 @@ const useContract = () => {
     }
 
     const testContract = async (): Promise<any> => {
-        console.log("test start!")
         try {
             if (!testCode) throw new Error("TestScript is wrong!");
-            update({ isLoading: true });
             let reply: any = await serverProvider.testContract(testCode);
             if (reply.verifyError) throw new Error(reply.verifyError);
-            if (!reply.success) {
-                console.log("test-error: ", reply);
-                update({ isLoading: false });
-                // return { error: "There was some errors in your testscript. Please try again!" };
-                return reply;
-            }
-            update({ isLoading: false });
             return reply
         } catch (error: any) {
-            update({ isLoading: false });
             console.log("test-error: ", error.message);
         }
     }
-
-
 
     return {
         currentMessages,
@@ -229,7 +211,7 @@ const useContract = () => {
         results,
         contractCode,
         testCode,
-                createContract,
+        createContract,
         sendMessage,
         approve,
         changeStepId,

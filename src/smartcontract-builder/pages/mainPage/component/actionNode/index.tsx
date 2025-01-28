@@ -4,31 +4,45 @@ import useContract from "../../../../hooks/contract";
 import { getConstructorInfo } from "../../../../utils/deploy";
 import DeployedContracts from "./contractFunctions";
 import DeployContract from "./deploy";
+import ErrorModal from "./test/errorModal";
+import useContracts from "../../../../hooks/contracts";
 import "./index.scss";
 
 function ActionNode() {
+  const { contractCode, compileContract } = useContract();
+  const [isLoading, setIsLoading] = useState(false);
+
   const [abi, setAbi] = useState<any>(null);
   const [bytecode, setBytecode] = useState<string>("");
-  const { contractCode, compileContract } = useContract();
   const [constructorInfo, setConstructorInfo] = useState<any[]>([]);
   const [contract, setContract] = useState<any>(null);
-  const [error, setError] = useState<string>("");
+  const [error, setError] = useState<any>({ form: 'compile', message: '' });
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const compile = async () => {
     try {
+      setIsModalOpen(true);
+      setIsLoading(true);
       const result = await compileContract(contractCode);
       if (!result) return;
       if (result.error) {
-        console.log("compile-error: ", result.error);
-        setError(result.error);
+        setError({
+          form: 'compile',
+          message: result.error
+        });
         return;
       }
-
       setAbi(result.abi);
       setBytecode(result.bytecode);
       setConstructorInfo(getConstructorInfo(result.abi));
-    } catch (error) {
-      console.error('Compilation failed:', error);
+      setIsModalOpen(false);
+    } catch (error: any) {
+      setError({
+        form: 'compile',
+        message: error.message
+      });
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -38,7 +52,7 @@ function ActionNode() {
 
   return (
     <div className="flex flex-col action-node">
-      {error && <p className="text-red-500 text-center">{error}</p>}
+      <ErrorModal errors={error} isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} isLoading={isLoading} />
       {bytecode && (
         <DeployContract
           constructorInfo={constructorInfo}

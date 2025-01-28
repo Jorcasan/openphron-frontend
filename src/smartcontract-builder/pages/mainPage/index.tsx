@@ -39,7 +39,7 @@ const MainPage = () => {
 
   return (
     <div className="w-full">
-      {state.isLoading ? <Loader type={"normal"} /> : <></>}
+      {/* {state.isLoading ? <Loader type={"normal"} /> : <></>} */}
       {
         upgradeModalVisible && <UpgradeModal visible={true} onClose={closeUpgradeModal} />
       }

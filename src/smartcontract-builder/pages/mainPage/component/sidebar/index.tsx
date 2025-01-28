@@ -1,8 +1,5 @@
-"use client";
-
 import React, { useState } from "react";
 import { Trash2, Plus, MenuIcon } from "lucide-react";
-
 import {
   Tooltip,
   TooltipContent,
@@ -22,6 +19,7 @@ import { Logo } from "../../../../../components/ui/logo";
 import useContract from "../../../../hooks/contract";
 import useContracts from "../../../../hooks/contracts";
 import phronEyeSrc from "../../../../../assets/phron-eye.png";
+import { formatText } from "../../../../utils";
 
 const SideBar = () => {
   const { contractId, contracts, changeContract } = useContracts();
@@ -80,7 +78,7 @@ const SideBar = () => {
                     onClick={() => changeContract(index)}
                     className="w-full justify-between"
                   >
-                    {contract.name}
+                    <span dangerouslySetInnerHTML={{ __html: formatText(contract.name) }} />
                     <TooltipProvider>
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -178,7 +176,7 @@ const SideBar = () => {
                             onClick={() => changeContract(index)}
                             className="w-full justify-between"
                           >
-                            {contract.name}
+                            <span dangerouslySetInnerHTML={{ __html: formatText(contract.name) }} />
                             <TooltipProvider>
                               <Tooltip>
                                 <TooltipTrigger asChild>
