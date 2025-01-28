@@ -7,24 +7,11 @@
     background: #1e1e1e;
     border: 1px solid transparent;
 
-    .badge {
-        padding: 4px 8px;
-        border-radius: 4px;
+    .modify {
+        padding: -5px 1px;
         font-size: 12px;
         font-weight: 500;
-
-        &.time {
-            background: rgba(139, 233, 253, 0.1);
-            color: #8be9fd;
-        }
-
-        &.modify {
-            cursor: pointer;
-
-            &:hover {
-                background: rgba(139, 233, 253, 0.2);
-            }
-        }
+        cursor: pointer;
     }
 
     &.error {
@@ -70,6 +57,7 @@
 
         .message-text {
             flex: 1;
+            width: 90%;
 
             h4 {
                 margin: 0;
@@ -114,6 +102,7 @@
 
             .error-details {
                 width: 95%;
+                max-width: 550px;
                 margin-top: 16px;
                 padding: 16px;
                 background: rgba(0, 0, 0, 0.3);

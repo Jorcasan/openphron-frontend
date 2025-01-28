@@ -4,6 +4,7 @@ import './errorMessage.scss';
 import AnsiToHtml from "ansi-to-html";
 import { Button } from 'components/ui/button';
 import LoadingButton from 'smartcontract-builder/components/buttons';
+import { cleanErrorMessage } from 'smartcontract-builder/utils/deploy';
 
 interface ErrorMessageProps {
     errors: {
@@ -59,14 +60,13 @@ const ErrorMessage = ({ errors, handleModify, isModify = false }: ErrorMessagePr
                         <div
                             className="error-details"
                             dangerouslySetInnerHTML={{
-                                __html: ansiToHtml.toHtml(errors.message)
+                                __html: ansiToHtml.toHtml(cleanErrorMessage(errors))
                             }}
                         />
                     )}
                 </div>
             </div>
-
-            <LoadingButton onClick={handleModify} disabled={isModify}>Modify</LoadingButton>
+            <LoadingButton onClick={handleModify} disabled={isModify} className="modify" >Modify</LoadingButton>
         </div>
     );
 };

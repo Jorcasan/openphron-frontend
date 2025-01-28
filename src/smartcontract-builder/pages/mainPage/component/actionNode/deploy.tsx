@@ -6,9 +6,7 @@ import { Button } from "../../../../../components/ui/button";
 import ConstructorInputs from "./constructorInputs";
 import useToDeployContract from "../../../../hooks/deploy";
 import useContract from "../../../../hooks/contract";
-import ErrorModal from "./test/errorModal";
-import ErrorMessage from './test/errorMessage';
-import "./index.scss";
+import ErrorModal from "./errors/errorModal";
 
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setContract } = props;

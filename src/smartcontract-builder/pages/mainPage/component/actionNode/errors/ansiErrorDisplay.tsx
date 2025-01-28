@@ -70,7 +70,7 @@ const AnsiErrorDisplay = ({ errors, className, handleModify }: { errors: any; cl
                             <span className="badge time modify" onClick={handleModify}>Modify</span>
                         </>
                     ) : (
-                        <span className="badge time modify" onClick={handleModify}>Modify</span>
+                        <span className="badge time modify" onClick={handleModify} >Modify</span>
                     )}
                 </div>
                 <div className="actions">
