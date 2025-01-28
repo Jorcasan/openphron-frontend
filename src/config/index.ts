@@ -29,7 +29,7 @@ import {
 import { binanceSmartChain, hyperledgerBesu, phronAI, starknet } from "../AImarketplace/blockchain/thirdweb-networks";
 
 export const config = {
-  server: process.env.REACT_APP_SERVER_URL || "http://localhost:9000/api",
+  server: process.env.REACT_APP_SERVER_URL || "REACT_APP_SERVER_URLREACT_APP_SERVER_URLREACT_APP_SERVER_URL",
   deploy: process.env.REACT_APP_DEPLOY_URL,
 };
 
