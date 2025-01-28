@@ -85,7 +85,7 @@ const useContract = () => {
                 return false;
             }
 
-            _addMessage(botResponse.responseMessage);
+            if (!isApprove) _addMessage(botResponse.responseMessage);
             await getToken();
             await updateContracts(address);
 
