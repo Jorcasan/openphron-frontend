@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useRef } from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
@@ -10,6 +10,8 @@ import "./index.scss";
 
 const ContentViewer = ({ content }: { content: any }) => {
   const [copySuccess, setCopySuccess] = useState<boolean>(false);
+
+  const outputRef = useRef<HTMLDivElement>(null);
 
   const parseContent = parseMessage(content);
 
@@ -24,6 +26,7 @@ const ContentViewer = ({ content }: { content: any }) => {
         .writeText(codeString)
         .then(() => {
           setCopySuccess(true);
+          setTimeout(() => { setCopySuccess(false) }, 3000)
         })
         .catch((error: Error) => {
           console.error("Error copying to clipboard:", error);
@@ -33,14 +36,6 @@ const ContentViewer = ({ content }: { content: any }) => {
       console.error("Error:", error);
     }
   };
-
-  useEffect(() => {
-    if (copySuccess) {
-      setTimeout(() => {
-        setCopySuccess(false);
-      }, 5000);
-    }
-  }, [copySuccess]);
 
   return (
     <div className="max-h-[360px] overflow-auto">
@@ -63,7 +58,7 @@ const ContentViewer = ({ content }: { content: any }) => {
                   <span>Copied!</span>
                 </div>
               )}
-              <div key={index} style={{ margin: "0.5rem 0" }}>
+              <div key={index} style={{ margin: "0.5rem 0" }} ref={outputRef} >
                 <SyntaxHighlighter language="javascript" style={vscDarkPlus}>
                   {part.content}
                 </SyntaxHighlighter>

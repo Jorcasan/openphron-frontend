@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Contract } from "ethers";
-import { useEthersSigner } from "../../../../../utils/useSigner";
+import { useChainId, useEthersSigner } from "../../../../../utils/useSigner";
 import { Deploy } from "../../../../utils/deploy";
 import { Button } from "../../../../../components/ui/button";
 import ConstructorInputs from "./constructorInputs";
@@ -11,10 +11,13 @@ import ErrorModal from "./errors/errorModal";
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setContract } = props;
   const { testContract } = useContract();
-  const [isLoading, setIsLoading] = useState(false);
 
+
+  const [isLoading, setIsLoading] = useState(false);
   const [contractAddress, setContractAddress] = useState("");
   const signer = useEthersSigner();
+  const chainId = useChainId();
+
   const { saveToLocalStorage } = useToDeployContract();
   const [constructorValues, setConstructorValues] = useState(
     Array(constructorInfo.length).fill("")
@@ -30,9 +33,11 @@ function DeployContract(props: any) {
 
   const deploy = async () => {
     try {
+      console.log({ chainId });
       const address = await Deploy(constructorValues, abi, bytecode, signer);
       const contract = new Contract(address, abi, signer);
-      saveToLocalStorage({ address, abi, constructorValues });
+      
+      saveToLocalStorage({ address, abi, chainId });
       setContractAddress(address);
       setContract(contract);
     } catch (error: any) {
@@ -44,7 +49,9 @@ function DeployContract(props: any) {
     try {
       setIsLoading(true);
       setIsModalOpen(true);
+      console.log("test1")
       const _result = await testContract();
+      if (!_result) return;
       setResult({
         form: 'test',
         message: _result.success ? _result.output : _result.error
@@ -58,7 +65,7 @@ function DeployContract(props: any) {
 
   return (
     <div className="deploy-contract">
-      <div className="deploy-panel">
+      <div className="deploy-panel" >
         {constructorInfo.length > 0 ? (
           <ConstructorInputs
             constructorInfo={constructorInfo}

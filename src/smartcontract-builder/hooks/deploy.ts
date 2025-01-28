@@ -9,12 +9,12 @@ const useToDeployContract = () => {
     const signer : any = useEthersSigner();
     const account = useAccount();
 
-    const saveToLocalStorage = ({ address, abi, constructorValues }: any) => {
+    const saveToLocalStorage = ({ address, abi, chainId }: any) => {
         const contractToDeploy = {
             userAddress: account.address,
-            address: address,
-            abi: abi,
-            constructorValues: constructorValues,
+            address,
+            abi,
+            chainId,
             timestamp: new Date().toISOString()
         }
         const _deployedContracts: any = localStorage.getItem(currentContract.id);
