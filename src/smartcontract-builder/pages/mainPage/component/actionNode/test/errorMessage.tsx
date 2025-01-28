@@ -3,16 +3,18 @@ import { AlertTriangle, CheckCircle, Code, ChevronDown, ChevronUp } from 'lucide
 import './errorMessage.scss';
 import AnsiToHtml from "ansi-to-html";
 import { Button } from 'components/ui/button';
+import LoadingButton from 'smartcontract-builder/components/buttons';
 
 interface ErrorMessageProps {
     errors: {
         form: 'compile' | 'test';
         message: string;
     };
-    handleModify: any
+    handleModify: any;
+    isModify: boolean;
 }
 
-const ErrorMessage = ({ errors, handleModify }: ErrorMessageProps) => {
+const ErrorMessage = ({ errors, handleModify, isModify = false }: ErrorMessageProps) => {
     const [isExpanded, setIsExpanded] = useState(false);
     const isCompileError = errors?.form === 'compile';
     const hasError = isCompileError ? errors.message : errors?.message?.includes('FAIL');
@@ -63,8 +65,8 @@ const ErrorMessage = ({ errors, handleModify }: ErrorMessageProps) => {
                     )}
                 </div>
             </div>
-            
-            <Button onClick={handleModify}>Modify    </Button>
+
+            <LoadingButton onClick={handleModify} disabled={isModify}>Modify</LoadingButton>
         </div>
     );
 };

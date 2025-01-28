@@ -59,7 +59,7 @@ const ChatInput = () => {
             disabled={state.isLoading || userInput.trim() === ""}
             onClick={handleSendMessage}
           >
-            <Send className="w-4 h-4 mr-2" />
+            {!state.isLoading && <Send className="w-4 h-4 mr-2" />}
             Send
           </LoadingButton>
         </div>

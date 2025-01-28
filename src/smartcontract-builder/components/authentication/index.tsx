@@ -2,10 +2,12 @@ import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './index.scss';
 import useAuth from 'smartcontract-builder/hooks/auth';
+import { useEthersSigner } from 'utils/useSigner';
 
 const Signature: React.FC = () => {
     const navigate = useNavigate();
     const { isAuth, sign } = useAuth()
+    const signer: any = useEthersSigner();
 
     useEffect(() => {
         if (isAuth)
@@ -20,13 +22,13 @@ const Signature: React.FC = () => {
     return (
         <div className="dashboard-container">
             <h2>Welcome to OpenPhron</h2>
-            {!isAuth && (
+            {!isAuth && signer ? (
                 <>
                     <button className='signButton' onClick={signAndMove}>
                         Sign Message
                     </button>
                 </>
-            )}
+            ) : <p className='wallet_connect_message'>Please connect to MetaMask!</p>}
         </div>
     );
 };

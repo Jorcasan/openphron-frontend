@@ -136,4 +136,15 @@
       font-size: 1.1rem;
     }
   }
+
+  .wallet_connect_message {
+    font-size: 20px;
+    user-select: none;
+
+    &:hover {
+      text-decoration: underline;
+      cursor: pointer;
+      color: #4488f0;
+    }
+  }
 }

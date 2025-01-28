@@ -99,7 +99,7 @@ function ErrorModal({ errors, isModalOpen, setIsModalOpen, isLoading }: ErrorMod
                 </DialogContent>
             </Dialog>
             {!isModalOpen && errors.message && (
-                <ErrorMessage errors={errors} handleModify={handleModify}/>
+                <ErrorMessage errors={errors} handleModify={handleModify} isModify={isModify} />
             )}
         </>
     );
