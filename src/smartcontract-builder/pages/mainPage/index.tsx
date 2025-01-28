@@ -9,7 +9,6 @@ import Steps from "./component/steps";
 import Chat from "./component/chat";
 import "./index.scss";
 import UpgradeModal from "./component/upgrade";
-import { Button } from "@mui/material";
 import useCost from "../../hooks/cost";
 
 const MainPage = () => {
