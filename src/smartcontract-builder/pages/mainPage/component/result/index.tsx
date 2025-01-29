@@ -17,7 +17,7 @@ const ResultPage = ({ results }) => {
   };
 
   return (
-    <ScrollArea className="h-[calc(100vh-190px)] overflow-auto">
+    <>
       <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {results.map((result, index) => (
           <ResultCard
@@ -33,16 +33,15 @@ const ResultPage = ({ results }) => {
           </Modal>
         )}
       </div>
-    </ScrollArea>
+    </>
   );
 };
 
 const ResultCard = ({ result, onClick }) => {
   return (
     <>
-      {
-        result.content &&
-        < div
+      {result.content && (
+        <div
           className="w-full overflow-hidden cursor-pointer bg-white px-4 py-4 rounded-[8px]"
           onClick={onClick}
         >
@@ -53,8 +52,8 @@ const ResultCard = ({ result, onClick }) => {
 
             <ContentViewer content={result.content} />
           </div>
-        </div >
-      }
+        </div>
+      )}
     </>
   );
 };

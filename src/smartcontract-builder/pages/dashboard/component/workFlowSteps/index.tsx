@@ -28,11 +28,13 @@ const WorkflowSteps: React.FC = () => {
     if (IsTokenError(result)) {
       alert(result);
       return;
-    };
+    }
     navigate(`/agent`);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement | HTMLInputElement>) => {
+  const handleKeyDown = (
+    e: React.KeyboardEvent<HTMLTextAreaElement | HTMLInputElement>
+  ) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault(); // Prevents a new line from being added
       console.log("Enter key pressed");
@@ -41,7 +43,7 @@ const WorkflowSteps: React.FC = () => {
   };
 
   return (
-    <div className="container mt-10 w-full bg-white p-6 rounded-md">
+    <div className="container mt-10 w-full shadow-md bg-white p-6 rounded-md">
       <div className="bg-white rounded-lg">
         <Textarea
           value={idea}
@@ -51,12 +53,13 @@ const WorkflowSteps: React.FC = () => {
           onKeyDown={handleKeyDown}
         />
       </div>
-      <span className="sub-icon" onClick={openUpgradeModal}>🚀</span>
+      {/* <span className="sub-icon" onClick={openUpgradeModal}>
+        🚀
+      </span> */}
       <div className="text-center mt-4">
         <LoadingButton onClick={createIdea} className="w-full create-button">
           Create
         </LoadingButton>
-
       </div>
     </div>
   );

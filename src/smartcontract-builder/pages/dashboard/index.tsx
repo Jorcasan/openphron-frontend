@@ -16,17 +16,16 @@ const Dashboard = () => {
     if (!isAuth) {
       navigator("/");
     }
-  }, [isAuth])
+  }, [isAuth]);
 
   return (
     <div className="w-full">
-      {
-        upgradeModalVisible && <UpgradeModal visible={true} onClose={closeUpgradeModal} />
-      }
+      {upgradeModalVisible && (
+        <UpgradeModal visible={true} onClose={closeUpgradeModal} />
+      )}
       <section className="p-4 md:p-6 mt-4">
         <AILibraryGrid />
-        <div className='subscribeButton'>
-        </div>
+        <div className="subscribeButton"></div>
         <WorkflowSteps />
       </section>
     </div>

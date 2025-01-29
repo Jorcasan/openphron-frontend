@@ -14,6 +14,7 @@ import Signature from "./smartcontract-builder/components/authentication";
 import "@rainbow-me/rainbowkit/styles.css";
 import "./App.css";
 import UpgradeModal from "./smartcontract-builder/pages/mainPage/component/upgrade";
+import DashboardLayout from "./components/shared/CustomLayout";
 
 const App: React.FC = () => {
   return (
@@ -25,65 +26,65 @@ const App: React.FC = () => {
               <Route
                 path="/oracle/detail/:id"
                 element={
-                  <Layout>
+                  <DashboardLayout>
                     <DetailOracle />
-                  </Layout>
+                  </DashboardLayout>
                 }
               />
               <Route
                 path="/create-oracle"
                 element={
-                  <Layout>
+                  <DashboardLayout>
                     <CreateOracle />
-                  </Layout>
+                  </DashboardLayout>
                 }
               />
               <Route
                 path="/oracle"
                 element={
-                  <Layout>
+                  <DashboardLayout>
                     <OracleList />
-                  </Layout>
+                  </DashboardLayout>
                 }
               />
               <Route
                 path="/dashboard"
                 element={
-                  <Layout>
+                  <DashboardLayout>
                     <Dashboard />
-                  </Layout>
+                  </DashboardLayout>
                 }
               />
               <Route
-                path='/'
+                path="/"
                 element={
-                  <Layout>
+                  <DashboardLayout>
                     <Signature />
-                  </Layout>
+                  </DashboardLayout>
                 }
               />
               <Route
                 path="/agent"
                 element={
-                  <Layout>
+                  <DashboardLayout>
                     <MainPage />
-                  </Layout>
+                  </DashboardLayout>
                 }
               />
               <Route
                 path="/subscriptions"
                 element={
-                  <Layout>
+                  <DashboardLayout>
                     <Subscriptions />
-                  </Layout>
+                  </DashboardLayout>
                 }
               />
               <Route
                 path="/upgrade"
                 element={
-                  <Layout>
+                  <DashboardLayout>
                     <UpgradeModal />
-                  </Layout>
+                  </DashboardLayout>
                 }
               />
             </Routes>
@@ -96,11 +97,11 @@ const App: React.FC = () => {
 
 export default App;
 
-const Layout = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <>
-      <Header />
-      <>{children}</>
-    </>
-  );
-};
+// const Layout = ({ children }: { children: React.ReactNode }) => {
+//   return (
+//     <>
+//       {/* <Header /> */}
+//       <>{children}</>
+//     </>
+//   );
+// };
