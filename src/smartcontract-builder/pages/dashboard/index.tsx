@@ -24,7 +24,7 @@ const Dashboard = () => {
         <UpgradeModal visible={true} onClose={closeUpgradeModal} />
       )}
       <section className="p-4 md:p-6 mt-4">
-        <AILibraryGrid />
+        {/* <AILibraryGrid /> */}
         <div className="subscribeButton"></div>
         <WorkflowSteps />
       </section>

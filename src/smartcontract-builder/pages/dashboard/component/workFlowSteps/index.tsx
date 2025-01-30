@@ -15,6 +15,8 @@ const WorkflowSteps: React.FC = () => {
   const { createContract } = useContract();
   const { subscribeToken, openUpgradeModal } = useCost();
 
+  console.log("address", address);
+
   const createIdea = async () => {
     if (!idea.trim()) {
       return;

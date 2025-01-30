@@ -21,74 +21,18 @@ const App: React.FC = () => {
     <OracleContextProvider>
       <ContractContextProvider>
         <Router>
-          <>
+          <DashboardLayout>
             <Routes>
-              <Route
-                path="/oracle/detail/:id"
-                element={
-                  <DashboardLayout>
-                    <DetailOracle />
-                  </DashboardLayout>
-                }
-              />
-              <Route
-                path="/create-oracle"
-                element={
-                  <DashboardLayout>
-                    <CreateOracle />
-                  </DashboardLayout>
-                }
-              />
-              <Route
-                path="/oracle"
-                element={
-                  <DashboardLayout>
-                    <OracleList />
-                  </DashboardLayout>
-                }
-              />
-              <Route
-                path="/dashboard"
-                element={
-                  <DashboardLayout>
-                    <Dashboard />
-                  </DashboardLayout>
-                }
-              />
-              <Route
-                path="/"
-                element={
-                  <DashboardLayout>
-                    <Signature />
-                  </DashboardLayout>
-                }
-              />
-              <Route
-                path="/agent"
-                element={
-                  <DashboardLayout>
-                    <MainPage />
-                  </DashboardLayout>
-                }
-              />
-              <Route
-                path="/subscriptions"
-                element={
-                  <DashboardLayout>
-                    <Subscriptions />
-                  </DashboardLayout>
-                }
-              />
-              <Route
-                path="/upgrade"
-                element={
-                  <DashboardLayout>
-                    <UpgradeModal />
-                  </DashboardLayout>
-                }
-              />
+              <Route path="/oracle/detail/:id" element={<DetailOracle />} />
+              <Route path="/create-oracle" element={<CreateOracle />} />
+              <Route path="/oracle" element={<OracleList />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/" element={<Signature />} />
+              <Route path="/agent" element={<MainPage />} />
+              <Route path="/subscriptions" element={<Subscriptions />} />
+              <Route path="/upgrade" element={<UpgradeModal />} />
             </Routes>
-          </>
+          </DashboardLayout>
         </Router>
       </ContractContextProvider>
     </OracleContextProvider>

@@ -76,15 +76,15 @@ export default function DashboardLayout({
   const [isMobile, setIsMobile] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // const { address } = useAccount();
-  // const [isOpen, setIsOpen] = useState(false);
-  // const { updateContracts } = useContracts();
-  // const { updateOracles, updateSomeOracle } = useOracles();
-  // const { updateQuestions } = useQuestions();
-  // const { updateWorkflow } = useWorkflow();
-  // const { getToken } = useCost();
-  // const { getSignature } = useAuth();
-  // const { timer } = useTimer(10);
+  const { address } = useAccount();
+  const [isOpen, setIsOpen] = useState(false);
+  const { updateContracts } = useContracts();
+  const { updateOracles, updateSomeOracle } = useOracles();
+  const { updateQuestions } = useQuestions();
+  const { updateWorkflow } = useWorkflow();
+  const { getToken } = useCost();
+  const { getSignature } = useAuth();
+  const { timer } = useTimer(10);
   const { pathname } = useLocation();
 
   const mainRef = useRef<HTMLDivElement>(null);
@@ -92,24 +92,24 @@ export default function DashboardLayout({
   const { contractId, contracts, changeContract } = useContracts();
   const { deleteContract } = useContract();
 
-  // useEffect(() => {
-  //   if (address) {
-  //     saveAddress(address);
-  //     getToken();
-  //     getSignature();
-  //   }
-  // }, [address]);
+  useEffect(() => {
+    if (address) {
+      saveAddress(address);
+      getToken();
+      getSignature();
+    }
+  }, [address]);
 
-  // useEffect(() => {
-  //   if (address) {
-  //     updateOracles();
-  //     updateSomeOracle();
-  //     updateQuestions();
-  //     updateContracts(address);
-  //     updateWorkflow();
-  //     console.log("All data updated!");
-  //   }
-  // }, [timer, address]);
+  useEffect(() => {
+    if (address) {
+      updateOracles();
+      updateSomeOracle();
+      updateQuestions();
+      updateContracts(address);
+      updateWorkflow();
+      console.log("All data updated!");
+    }
+  }, [timer, address]);
 
   // const toggleSidebar = () => {
   //   const chatInputContainer = document.getElementById("chat-input-container");
@@ -317,7 +317,7 @@ export default function DashboardLayout({
             <hr />
             <div
               id="agent-sidebar"
-              className="hidden p-5 bg-white rounded-2xl lg:flex flex-col justify-center"
+              className="p-5 bg-white rounded-2xl lg:flex flex-col justify-center"
             >
               <div>
                 <div className="flex items-center gap-2 mb-4">

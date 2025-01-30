@@ -24,8 +24,6 @@ const MainPage = () => {
 
   const content = useRef<HTMLDivElement>(null);
 
-  console.log("contracts", contracts);
-
   useEffect(() => {
     const updateMargin = () => {
       const sidebar = document.getElementById("agent-sidebar");
