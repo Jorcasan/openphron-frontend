@@ -15,8 +15,6 @@ const WorkflowSteps: React.FC = () => {
   const { createContract } = useContract();
   const { subscribeToken, openUpgradeModal } = useCost();
 
-  console.log("address", address);
-
   const createIdea = async () => {
     if (!idea.trim()) {
       return;
@@ -45,23 +43,31 @@ const WorkflowSteps: React.FC = () => {
   };
 
   return (
-    <div className="container mt-10 w-full shadow-md bg-white p-6 rounded-md">
-      <div className="bg-white rounded-lg">
-        <Textarea
-          value={idea}
-          onChange={(e) => setIdea(e.target.value)}
-          placeholder="Input new idea..."
-          className="placeholder:text-black/20 min-h-[100px]"
-          onKeyDown={handleKeyDown}
-        />
-      </div>
-      {/* <span className="sub-icon" onClick={openUpgradeModal}>
+    <div>
+      <h2 className="text-center text-2xl font-bold mb-4">
+        What can I do for you?
+      </h2>
+      <div className="max-w-[700px] rounded-[50px] mx-auto w-full shadow-md bg-gray-50 p-6">
+        <div className="bg-white rounded-lg">
+          <Textarea
+            value={idea}
+            onChange={(e) => setIdea(e.target.value)}
+            placeholder="Input new idea..."
+            className="placeholder:text-black/70 p-5 rounded-[40px] border-0 focus:ring-0 focus:outline-none  bg-gray-50 min-h-[100px]"
+            onKeyDown={handleKeyDown}
+          />
+        </div>
+        {/* <span className="sub-icon" onClick={openUpgradeModal}>
         🚀
       </span> */}
-      <div className="text-center mt-4">
-        <LoadingButton onClick={createIdea} className="w-full create-button">
-          Create
-        </LoadingButton>
+        <div className="text-center flex justify-end mt-4">
+          <LoadingButton
+            onClick={createIdea}
+            className="rounded-full p-4 create-button"
+          >
+            Create
+          </LoadingButton>
+        </div>
       </div>
     </div>
   );
