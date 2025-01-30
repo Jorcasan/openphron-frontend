@@ -6,7 +6,9 @@ import LoadingButton from "../../../../components/buttons";
 import { Textarea } from "../../../../../components/ui/textarea";
 import { IsTokenError } from "../../../../utils";
 import useCost from "../../../../hooks/cost";
+import { Button } from "../../../../../components/ui/button";
 import "./index.scss";
+import { MessageCircleMore } from "lucide-react";
 
 const WorkflowSteps: React.FC = () => {
   const { address } = useAccount();
@@ -43,30 +45,35 @@ const WorkflowSteps: React.FC = () => {
   };
 
   return (
-    <div>
-      <h2 className="text-center text-2xl font-bold mb-4">
-        What can I do for you?
+    <div className="w-full max-w-[700px] mx-auto p-4">
+      <h2 className="text-center text-2xl md:text-3xl font-bold mb-4">
+        Need a smart contract? <br />
+        <span className="text-xl font-normal">
+          Let AI handle the heavy lifting!
+        </span>
       </h2>
-      <div className="max-w-[700px] rounded-[50px] mx-auto w-full shadow-md bg-gray-50 p-6">
-        <div className="bg-white rounded-lg">
+      <div className="rounded-xl sm:rounded-[30px] w-full bg-gray-200/20 border p-3 sm:p-6">
+        <div className="bg-white border border-input rounded-3xl">
           <Textarea
             value={idea}
             onChange={(e) => setIdea(e.target.value)}
-            placeholder="Input new idea..."
-            className="placeholder:text-black/70 p-5 rounded-[40px] border-0 focus:ring-0 focus:outline-none  bg-gray-50 min-h-[100px]"
+            placeholder="Share your idea!"
+            className="placeholder:text-black/20 rounded-t-3xl p-5 border-0 focus:ring-0 focus:outline-none bg-gray-50 min-h-[100px] w-full resize-none"
             onKeyDown={handleKeyDown}
           />
+          <p className="text-sm text-black/60 p-4">
+            openPhron can make mistakes. Check important info.
+          </p>
         </div>
-        {/* <span className="sub-icon" onClick={openUpgradeModal}>
-        🚀
-      </span> */}
         <div className="text-center flex justify-end mt-4">
-          <LoadingButton
+          <Button
+            size="lg"
             onClick={createIdea}
-            className="rounded-full p-4 create-button"
+            className="px-5 py-3 rounded-full text-base tracking-wide"
           >
+            <MessageCircleMore />
             Create
-          </LoadingButton>
+          </Button>
         </div>
       </div>
     </div>

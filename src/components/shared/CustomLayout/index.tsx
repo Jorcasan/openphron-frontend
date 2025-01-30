@@ -499,7 +499,13 @@ export default function DashboardLayout({
             {/* <Avatar /> */}
           </div>
         </div>
-        <div className="px-4 pb-4 md:px-8">
+        <div
+          className={`${
+            pathname === "/dashboard"
+              ? "h-[80vh] flex items-center justify-center"
+              : ""
+          } px-4 pb-4 md:px-8`}
+        >
           {/* <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 text-gray-800 dark:text-white">
             <p className="text-xl">Your main content goes here.</p>
           </div> */}
