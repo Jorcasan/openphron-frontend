@@ -153,7 +153,7 @@ export default function DashboardLayout({
   // Listen for window size changes -> sets isMobile
   useEffect(() => {
     const checkIsMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+      setIsMobile(window.innerWidth < 1024);
     };
     checkIsMobile();
     window.addEventListener("resize", checkIsMobile);
@@ -200,15 +200,15 @@ export default function DashboardLayout({
   }, [isMobile, isMobileMenuOpen, isExpanded]);
 
   // Toggle button
-  // const toggleSidebar = () => {
-  //   if (!isMobile) {
-  //     // Desktop -> toggle isExpanded
-  //     setIsExpanded((prev) => !prev);
-  //   } else {
-  //     // Mobile -> toggle isMobileMenuOpen
-  //     setIsMobileMenuOpen((prev) => !prev);
-  //   }
-  // };
+  const toggleSidebar = () => {
+    if (!isMobile) {
+      // Desktop -> toggle isExpanded
+      setIsExpanded((prev) => !prev);
+    } else {
+      // Mobile -> toggle isMobileMenuOpen
+      setIsMobileMenuOpen((prev) => !prev);
+    }
+  };
 
   const renderedItems = useMemo(() => {
     return navItems.map((item) => (
@@ -296,7 +296,7 @@ export default function DashboardLayout({
           </div>
         )}
 
-        {/* {!isMobile && (
+        {!isMobile && (
           <button
             onClick={toggleSidebar}
             className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 flex-shrink-0 transition-colors duration-200"
@@ -307,12 +307,12 @@ export default function DashboardLayout({
               <ChevronRight size={20} />
             )}
           </button>
-        )} */}
+        )}
       </div>
       <nav id="sidebar" className="flex-1 py-4">
         {renderedItems}
 
-        {pathname === "/agent" ? (
+        {isExpanded === true && pathname === "/agent" ? (
           <>
             <hr />
             <div
@@ -463,20 +463,23 @@ export default function DashboardLayout({
           isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
         } flex-1 bg-gray-100 dark:bg-gray-900`}
       >
-        <div className="sticky top-0 z-10 bg-gray-100 dark:bg-gray-900 p-4 md:py-4 md:px-8 flex justify-between items-center">
-          {/* {isMobile && (
-            <button
-              onClick={toggleSidebar}
-              className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
-            >
-              <Menu size={24} className="text-gray-600 dark:text-gray-400" />
-            </button>
-          )} */}
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white">
-            {/* @ts-ignore */}
-            {titles[titleKey]}
-          </h2>
-          <div className="flex items-center space-x-4">
+        <div className="sticky top-0 z-10 bg-gray-50 dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-center">
+          <div className="flex gap-6 items-start">
+            {isMobile && (
+              <button
+                onClick={toggleSidebar}
+                className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
+              >
+                <Menu size={24} className="text-gray-600 dark:text-gray-400" />
+              </button>
+            )}
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white">
+              {/* @ts-ignore */}
+              {titles[titleKey]}
+            </h2>
+          </div>
+          <div className="flex items-center justify-end space-x-4">
+            <ConnectButton />
             {/* <button
               onClick={toggleDarkMode}
               className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
@@ -494,9 +497,6 @@ export default function DashboardLayout({
               />
             </button> */}
             {/* <Avatar /> */}
-            <div>
-              <ConnectButton />
-            </div>
           </div>
         </div>
         <div className="px-4 pb-4 md:px-8">
