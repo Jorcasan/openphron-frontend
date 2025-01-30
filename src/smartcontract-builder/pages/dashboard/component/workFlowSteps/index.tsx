@@ -70,9 +70,12 @@ const WorkflowSteps: React.FC = () => {
             size="lg"
             onClick={createIdea}
             className="px-5 py-3 rounded-full text-base tracking-wide"
+            asChild
           >
-            <MessageCircleMore />
-            Create
+            <LoadingButton>
+              <MessageCircleMore />
+              Create
+            </LoadingButton>
           </Button>
         </div>
       </div>
