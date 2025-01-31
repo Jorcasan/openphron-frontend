@@ -1,9 +1,10 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import "./index.scss";
+import { ConnectButton } from "@rainbow-me/rainbowkit";
 import useAuth from "smartcontract-builder/hooks/auth";
 import { useEthersSigner } from "utils/useSigner";
 import { Button } from "../../../components/ui/button";
+import "./index.scss";
 
 const Signature: React.FC = () => {
   const navigate = useNavigate();
@@ -21,7 +22,9 @@ const Signature: React.FC = () => {
 
   return (
     <div className="dashboard-container">
-      <h2>Welcome to OpenPhron</h2>
+      <h2>
+        Welcome to <span className="text-primary">OpenPhron</span>
+      </h2>
       {!isAuth && signer ? (
         <>
           <Button size="lg" className="p-7 text-xl" onClick={signAndMove}>
@@ -29,7 +32,8 @@ const Signature: React.FC = () => {
           </Button>
         </>
       ) : (
-        <p className="wallet_connect_message">Please connect to MetaMask!</p>
+        // <p className="wallet_connect_message">Please connect to MetaMask!</p>
+        <ConnectButton />
       )}
     </div>
   );
