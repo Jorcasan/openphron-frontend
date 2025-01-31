@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
-
 import useContract from "../../../../hooks/contract";
 import { getConstructorInfo } from "../../../../utils/deploy";
 import DeployedContracts from "./contractFunctions";
 import DeployContract from "./deploy";
-import ErrorModal from "./errors/errorModal";
-import useContracts from "../../../../hooks/contracts";
+import ErrorPanel from "./errors";
 import "./index.scss";
 
 function ActionNode() {
@@ -52,7 +50,7 @@ function ActionNode() {
 
   return (
     <div className="flex flex-col action-node">
-      <ErrorModal errors={error} isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} isLoading={isLoading} />
+      <ErrorPanel errors={error} isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} isLoading={isLoading} />
       {bytecode && (
         <DeployContract
           constructorInfo={constructorInfo}
@@ -61,11 +59,11 @@ function ActionNode() {
           setContract={setContract}
         />
       )}
-      {
-        contract && (
+      {/* {
+        contract && ( */}
           <DeployedContracts contract={contract} />
-        )
-      }
+        {/* )
+      } */}
     </div>
   );
 }

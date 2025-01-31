@@ -14,7 +14,7 @@ import { Textarea } from "../../../components/ui/textarea";
 import "./index.scss";
 
 const QuestionAnswer = ({ question, questionId, oracle }: any) => {
-  const signer = useEthersSigner();
+  const { signer } = useEthersSigner();
 
   const [openPanel, setOpenPanel] = useState<number | null>(null);
   const [isDisabled, setIsDisabled] = useState(true);

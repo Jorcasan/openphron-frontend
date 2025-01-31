@@ -6,7 +6,7 @@ import useContract from "./contract";
 
 const useToDeployContract = () => {
     const { currentContract } = useContract();
-    const {signer}: any = useEthersSigner();
+    const { signer } = useEthersSigner();
     const account = useAccount();
 
     const saveToLocalStorage = ({ address, abi, chainId }: any) => {

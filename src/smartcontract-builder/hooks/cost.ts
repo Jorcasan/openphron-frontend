@@ -8,7 +8,7 @@ import { priceValue } from '../utils';
 
 const useCost = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
-    const { signer }: any = useEthersSigner();
+    const signer: any = useEthersSigner();
 
     const reduceTokens = async (token) => {
         try {

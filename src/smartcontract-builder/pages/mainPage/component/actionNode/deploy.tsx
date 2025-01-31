@@ -6,7 +6,7 @@ import { Button } from "../../../../../components/ui/button";
 import ConstructorInputs from "./constructorInputs";
 import useToDeployContract from "../../../../hooks/deploy";
 import useContract from "../../../../hooks/contract";
-import ErrorModal from "./errors/errorModal";
+import ErrorPanel from "./errors";
 
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setContract } = props;
@@ -49,7 +49,10 @@ function DeployContract(props: any) {
       setIsModalOpen(true);
       console.log("test1")
       const _result = await testContract();
+      console.log("test2")
       if (!_result) return;
+      console.log("result", _result);
+      console.log("test3")
       setResult({
         form: 'test',
         message: _result.success ? _result.output : _result.error
@@ -83,7 +86,7 @@ function DeployContract(props: any) {
           </Button>
           <Button onClick={runTest}>Test</Button>
         </div>
-        <ErrorModal
+        <ErrorPanel
           errors={result}
           isModalOpen={isModalOpen}
           setIsModalOpen={setIsModalOpen}

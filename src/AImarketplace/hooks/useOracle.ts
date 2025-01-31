@@ -8,7 +8,7 @@ import { useEthersSigner } from "../../utils/useSigner";
 const useOracle = ({ id }): UseOracleReturn => {
     const { state } = useGlobalContext() as OracleContextValue;
     const { updateQuestions } = useQuestions() as UseQuestionsReturn;
-    const {signer} : any = useEthersSigner();
+    const { signer } = useEthersSigner();
 
     const oracle: any = useMemo(() => {
         const _oracle = state.oracles.find(oracle => oracle.id === id);

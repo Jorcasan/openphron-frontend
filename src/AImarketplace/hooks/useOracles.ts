@@ -6,7 +6,7 @@ import { useEthersSigner } from "../../utils/useSigner";
 
 const useOracles = () => {
     const { state, update } = useGlobalContext() as OracleContextValue;
-    const {signer}: any = useEthersSigner();
+    const { signer } = useEthersSigner();
 
     const updateOracles = async (): Promise<void> => {
         try {

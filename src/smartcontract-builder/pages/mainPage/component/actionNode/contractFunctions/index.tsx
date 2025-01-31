@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import "./index.scss";
-import ContractFunctions from "./contractFuctions";
+import ContractFunctions from "./functions";
 import useToDeployContract from "../../../../../hooks/deploy";
 import {
   Close,
