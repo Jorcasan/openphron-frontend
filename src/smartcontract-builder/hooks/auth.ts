@@ -9,7 +9,15 @@ const useAuth = () => {
   const { address } = useAccount();
 
   const getSignature = () => {
-    if (!address) return null;
+    if (!address) {
+      const userAddress = localStorage.getItem("userAddress");
+      if (userAddress) {
+        localStorage.removeItem("userAddress");
+        localStorage.removeItem(userAddress);
+      }
+      update({ isAuth: false });
+      return;
+    }
     const _signature = localStorage.getItem(address);
     if (!_signature) {
       update({ isAuth: false });

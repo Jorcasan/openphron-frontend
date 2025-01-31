@@ -25,7 +25,7 @@ const Signature: React.FC = () => {
       <h2>
         Welcome to <span className="text-primary">OpenPhron</span>
       </h2>
-      {!isAuth && signer ? (
+      {!isAuth ? (
         <>
           <Button size="lg" className="p-7 text-xl" onClick={signAndMove}>
             Sign Message

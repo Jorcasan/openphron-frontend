@@ -91,14 +91,23 @@ export default function DashboardLayout({
 
   const { contractId, contracts, changeContract } = useContracts();
   const { deleteContract } = useContract();
+  const { isAuth } = useAuth();
+  const navigator = useNavigate();
 
   useEffect(() => {
+    getSignature();
+
     if (address) {
       saveAddress(address);
       getToken();
-      getSignature();
     }
   }, [address]);
+
+  useEffect(() => {
+    if (!isAuth) {
+      navigator("/");
+    }
+  }, [isAuth]);
 
   useEffect(() => {
     if (address) {
@@ -259,9 +268,7 @@ export default function DashboardLayout({
 
   // useEffect(() => {
   //   scrollMainToBottom();
-  // }, []);
-
-  console.log("contracts", contracts);
+  // }, []);  
 
   const sidebarContent = (
     <>

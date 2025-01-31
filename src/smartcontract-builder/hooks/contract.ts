@@ -164,9 +164,25 @@ const useContract = () => {
     }
   };
 
+  const requestNotificationPermission = async () => {
+    if (Notification.permission !== "granted") {
+      await Notification.requestPermission();
+    }
+  };
+
+  const showNotification = (title: string, options?: NotificationOptions) => {
+    if (Notification.permission === "granted") {
+      new Notification(title, options);
+    }
+  };
+
+  requestNotificationPermission();
+
   const changeStepId = (id: number) => {
     if (id < 0 || currentContract.steps[id].history.length === 0) {
-      alert("No message");
+      showNotification("No message", {
+        body: "There are no messages in this step.",
+      });
       return;
     }
     update({
@@ -178,7 +194,9 @@ const useContract = () => {
 
   const changeToFinalStep = () => {
     if (!results[results.length - 2].content) {
-      alert("No result");
+      showNotification("No result", {
+        body: "There is no result available.",
+      });
       return;
     }
     update({ isFinalStep: true });
