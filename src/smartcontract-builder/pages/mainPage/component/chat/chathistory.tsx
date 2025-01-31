@@ -34,7 +34,7 @@ const ChatHistory: React.FC = () => {
       top: document.documentElement.scrollHeight,
       behavior: "smooth",
     });
-  }, [currentMessages, stepId]);
+  }, [currentMessages.history.length, stepId]);
 
   // useEffect(() => {
   //   // Log to see which element's scrollHeight changes

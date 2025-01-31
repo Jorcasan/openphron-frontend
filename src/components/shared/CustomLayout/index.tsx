@@ -214,13 +214,11 @@ export default function DashboardLayout({
     return navItems.map((item) => (
       <Link key={item.id} to={item.href}>
         <motion.div
-          className={`flex items-center space-x-3 mx-3 my-1 px-3 py-2 rounded-md text-sm transition-colors duration-200 ${
-            isExpanded || isMobile ? "" : "justify-center"
-          } ${
-            pathname === item.href
+          className={`flex items-center space-x-3 mx-3 my-1 px-3 py-2 rounded-md text-sm transition-colors duration-200 ${isExpanded || isMobile ? "" : "justify-center"
+            } ${pathname === item.href
               ? "bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300"
               : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-          }`}
+            }`}
           onClick={() => {
             setActiveLink(item.label);
             if (isMobile) setIsMobileMenuOpen(false);
@@ -268,9 +266,8 @@ export default function DashboardLayout({
   const sidebarContent = (
     <>
       <div
-        className={`flex items-center justify-between p-4 ${
-          isExpanded ? "flex-row" : "flex-col"
-        } `}
+        className={`flex items-center justify-between p-4 ${isExpanded ? "flex-row" : "flex-col"
+          } `}
       >
         {/* <motion.h1
           className="text-xl font-bold text-orange-500 whitespace-nowrap overflow-hidden"
@@ -459,9 +456,8 @@ export default function DashboardLayout({
       )}
       <main
         ref={mainRef}
-        className={`${
-          isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
-        } flex-1 bg-gray-100 dark:bg-gray-900`}
+        className={`${isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
+          } flex-1 bg-gray-100 dark:bg-gray-900`}
       >
         <div className="sticky top-0 z-10 bg-gray-50 dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-center">
           <div className="flex gap-6 items-start">
@@ -500,11 +496,10 @@ export default function DashboardLayout({
           </div>
         </div>
         <div
-          className={`${
-            pathname === "/dashboard"
-              ? "h-[80vh] flex items-center justify-center"
-              : ""
-          } px-4 pb-4 md:px-8`}
+          className={`${pathname === "/dashboard"
+            ? "h-[80vh] flex items-center justify-center"
+            : ""
+            } px-4 pb-4 md:px-8`}
         >
           {/* <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 text-gray-800 dark:text-white">
             <p className="text-xl">Your main content goes here.</p>
