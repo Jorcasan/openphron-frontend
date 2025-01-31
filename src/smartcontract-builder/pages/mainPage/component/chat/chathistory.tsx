@@ -34,7 +34,7 @@ const ChatHistory: React.FC = () => {
       top: document.documentElement.scrollHeight,
       behavior: "smooth",
     });
-  }, [currentMessages, stepId]);
+  }, [currentMessages.history.length, stepId]);
 
   // useEffect(() => {
   //   // Log to see which element's scrollHeight changes
@@ -61,11 +61,10 @@ const ChatHistory: React.FC = () => {
 const ChatMessage = ({ message }: { message: Message }) => {
   return (
     <div
-      className={`chat-message ${
-        message?.role === "user"
+      className={`chat-message ${message?.role === "user"
           ? "user-message"
           : "glassy-background other-message"
-      }`}
+        }`}
     >
       <div className="message-content px-4 py-1">
         <ContentViewer content={message?.content} />
