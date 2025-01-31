@@ -13,7 +13,7 @@ import { WorkspacePremium, Rocket, Star } from '@mui/icons-material';
 import './index.scss';
 import useCost from '../../../../hooks/cost';
 
-const Plan = ({ title, price, features, icon, recommended }: any) => {
+const Plan = ({ title, price, features, icon, recommended,id }: any) => {
     const { subscribeToken } = useCost();
     return (
         <Card 
@@ -42,7 +42,7 @@ const Plan = ({ title, price, features, icon, recommended }: any) => {
                 </ul>
                 <Button 
                     variant={recommended ? 'contained' : 'outlined'}
-                    onClick={subscribeToken}
+                    onClick={() => subscribeToken(id)}
                     fullWidth
                 >
                     Choose Plan
@@ -63,7 +63,8 @@ const UpgradeModal = ({ visible, onClose }: any) => {
                 'Basic templates',
                 'Email support',
                 'Basic analytics'
-            ]
+            ],
+            id:1
         },
         {
             title: 'Pro',
@@ -76,7 +77,8 @@ const UpgradeModal = ({ visible, onClose }: any) => {
                 'Priority support',
                 'Advanced analytics',
                 'Custom branding'
-            ]
+            ],
+            id:2
         },
         {
             title: 'Enterprise',
@@ -88,7 +90,8 @@ const UpgradeModal = ({ visible, onClose }: any) => {
                 'Custom development',
                 'SLA guarantee',
                 'Team collaboration'
-            ]
+            ],
+            id:3
         }
     ];
 

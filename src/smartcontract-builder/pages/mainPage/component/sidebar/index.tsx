@@ -32,7 +32,7 @@ const SideBar = () => {
       <div className="relative">
         <div
           id="agent-sidebar"
-          className="hidden fixed h-[calc(100vh-94px)] p-5 bg-white rounded-2xl lg:flex flex-col justify-center w-[250px]"
+          className="hidden h-[500px] p-5 bg-white rounded-2xl lg:flex flex-col justify-center w-[250px]"
         >
           <div>
             <div className="flex items-center gap-2 mb-4">
@@ -46,7 +46,7 @@ const SideBar = () => {
               <h2 className="text-lg font-semibold">Contracts</h2>
             </div>
 
-            <div className="space-y-3 scrollbar-hide overflow-y-auto h-[calc(100vh-232px)]">
+            <div className="space-y-3 scrollbar-hide">
               {contracts.map((contract, index) => (
                 <div key={index}>
                   {/* <Button
@@ -78,7 +78,11 @@ const SideBar = () => {
                     onClick={() => changeContract(index)}
                     className="w-full justify-between"
                   >
-                    <span dangerouslySetInnerHTML={{ __html: formatText(contract.name) }} />
+                    <span
+                      dangerouslySetInnerHTML={{
+                        __html: formatText(contract.name),
+                      }}
+                    />
                     <TooltipProvider>
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -99,7 +103,6 @@ const SideBar = () => {
                       </Tooltip>
                     </TooltipProvider>
                   </Button>
-
                 </div>
               ))}
             </div>
@@ -141,7 +144,7 @@ const SideBar = () => {
                 <p>Your Contracts</p>
                 <div>
                   <ScrollArea className="h-full overflow-auto">
-                    <div className="scrollbar-hide overflow-y-auto h-[calc(100vh-232px)]">
+                    <div className="scrollbar-hide h-[calc(100vh-232px)]">
                       {contracts.map((contract, index) => (
                         <div key={index}>
                           {/* <Button
@@ -172,11 +175,17 @@ const SideBar = () => {
                             </TooltipProvider>
                           </Button> */}
                           <Button
-                            variant={contractId === index ? "default" : "outline"}
+                            variant={
+                              contractId === index ? "default" : "outline"
+                            }
                             onClick={() => changeContract(index)}
                             className="w-full justify-between"
                           >
-                            <span dangerouslySetInnerHTML={{ __html: formatText(contract.name) }} />
+                            <span
+                              dangerouslySetInnerHTML={{
+                                __html: formatText(contract.name),
+                              }}
+                            />
                             <TooltipProvider>
                               <Tooltip>
                                 <TooltipTrigger asChild>

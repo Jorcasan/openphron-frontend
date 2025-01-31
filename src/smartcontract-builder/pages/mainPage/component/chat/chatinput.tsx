@@ -10,7 +10,6 @@ import LoadingButton from "../../../../components/buttons";
 import useContracts from "smartcontract-builder/hooks/contracts";
 
 const ChatInput = () => {
-
   const { state, update } = useContext(ContractContext) as ContractContextValue;
   const { sendMessage } = useContract() as UseContractReturn;
   const { currentContract }: { currentContract: any } = useContract();
@@ -25,7 +24,7 @@ const ChatInput = () => {
     if (!currentContract) return;
     setUserInput("");
     await sendMessage(currentContract._id, userInput);
-  }
+  };
 
   const handleKeyDown = (
     e: React.KeyboardEvent<HTMLTextAreaElement | HTMLInputElement>
@@ -38,13 +37,12 @@ const ChatInput = () => {
   };
 
   const changeInput = (value) => {
-    if (!state.isUserActive)
-      setIsUserActive(true);
+    if (!state.isUserActive) setIsUserActive(true);
     setUserInput(value);
   };
 
   return (
-    <div className="bg-white rounded-[16px] w-full p-4 shadow-md">
+    <div id="chat-input-container" className="chat-input-container">
       <div className="flex flex-wrap items-end gap-2">
         <div className="flex-grow">
           <Textarea
@@ -55,7 +53,7 @@ const ChatInput = () => {
             onKeyDown={handleKeyDown}
           />
         </div>
-        <div className="" >
+        <div className="">
           {/* <h5>{state.total_token}</h5> */}
           <LoadingButton
             className="rounded-[6px] h-10 px-4"

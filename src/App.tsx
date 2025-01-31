@@ -14,80 +14,25 @@ import Signature from "./smartcontract-builder/components/authentication";
 import "@rainbow-me/rainbowkit/styles.css";
 import "./App.css";
 import UpgradeModal from "./smartcontract-builder/pages/mainPage/component/upgrade";
+import DashboardLayout from "./components/shared/CustomLayout";
 
 const App: React.FC = () => {
   return (
     <OracleContextProvider>
       <ContractContextProvider>
         <Router>
-          <>
+          <DashboardLayout>
             <Routes>
-              <Route
-                path="/oracle/detail/:id"
-                element={
-                  <Layout>
-                    <DetailOracle />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/create-oracle"
-                element={
-                  <Layout>
-                    <CreateOracle />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/oracle"
-                element={
-                  <Layout>
-                    <OracleList />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/dashboard"
-                element={
-                  <Layout>
-                    <Dashboard />
-                  </Layout>
-                }
-              />
-              <Route
-                path='/'
-                element={
-                  <Layout>
-                    <Signature />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/agent"
-                element={
-                  <Layout>
-                    <MainPage />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/subscriptions"
-                element={
-                  <Layout>
-                    <Subscriptions />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/upgrade"
-                element={
-                  <Layout>
-                    <UpgradeModal />
-                  </Layout>
-                }
-              />
+              <Route path="/oracle/detail/:id" element={<DetailOracle />} />
+              <Route path="/create-oracle" element={<CreateOracle />} />
+              <Route path="/oracle" element={<OracleList />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/" element={<Signature />} />
+              <Route path="/agent" element={<MainPage />} />
+              <Route path="/subscriptions" element={<Subscriptions />} />
+              <Route path="/upgrade" element={<UpgradeModal />} />
             </Routes>
-          </>
+          </DashboardLayout>
         </Router>
       </ContractContextProvider>
     </OracleContextProvider>
@@ -96,11 +41,11 @@ const App: React.FC = () => {
 
 export default App;
 
-const Layout = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <>
-      <Header />
-      <>{children}</>
-    </>
-  );
-};
+// const Layout = ({ children }: { children: React.ReactNode }) => {
+//   return (
+//     <>
+//       {/* <Header /> */}
+//       <>{children}</>
+//     </>
+//   );
+// };

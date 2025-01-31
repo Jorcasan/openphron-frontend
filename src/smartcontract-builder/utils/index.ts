@@ -90,5 +90,15 @@ export const IsTokenError = (error: any) => {
     return false;
 }
 
+export const priceValue = (id) => {
+    if(id==1){
+        return 9.99;
+    }
+    if(id==2){
+        return 24.99;
+    }
+    return 99.99
+}
+
 
 

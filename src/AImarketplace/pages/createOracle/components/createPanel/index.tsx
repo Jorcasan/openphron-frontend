@@ -27,7 +27,7 @@ const CreatePanel = () => {
   };
 
   return (
-    <div className="bg-white w-full p-6 rounded-[25px] space-y-4 max-w-md mx-auto">
+    <div className="bg-white w-full shadow-md p-6 min-h-[430px] rounded-lg space-y-4 max-w-lg">
       <div className="grid place-content-center rounded-xl mx-auto w-14 h-14 bg-gradient-to-br from-[#8b8ede] to-[#e4adf0]">
         <img
           src={phronEyeSrc}
@@ -42,21 +42,21 @@ const CreatePanel = () => {
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder={"Name:"}
-        className="placeholder:text-black/20 rounded-full"
+        className="placeholder:text-black/20 "
       />
       <Textarea
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         placeholder={"Description:"}
-        className="placeholder:text-black/20 rounded-[20px] min-h-[100px]"
+        className="placeholder:text-black/20 min-h-[100px]"
       />
       <Input
         value={price}
         onChange={(e) => setPrice(e.target.value)}
         placeholder={"Price:"}
-        className="placeholder:text-black/20 rounded-full"
+        className="placeholder:text-black/20 "
       />
-      <Button onClick={handleCreate} className="w-full rounded-full">
+      <Button onClick={handleCreate} className="w-full ">
         Create
       </Button>
     </div>

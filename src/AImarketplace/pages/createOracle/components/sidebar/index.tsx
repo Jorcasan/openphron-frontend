@@ -33,8 +33,8 @@ const CSidebar = ({ setOracleId }) => {
   }, [userOracles, flag, setOracleId]);
 
   return (
-    <div className="relative">
-      <div className="hidden p-5 bg-white rounded-2xl md:flex flex-col justify-center w-full max-w-[320px] h-[calc(100vh-95px)]">
+    <div className="relative w-full ">
+      <div className="p-5 bg-white min-h-[230px] shadow-md rounded-lg md:flex flex-col justify-center w-full">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <img
@@ -71,7 +71,7 @@ const CSidebar = ({ setOracleId }) => {
       </div>
 
       {/* Mobile Navigation */}
-      <div className="md:hidden">
+      {/* <div className="md:hidden">
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
             <Button
@@ -116,7 +116,7 @@ const CSidebar = ({ setOracleId }) => {
             </div>
           </SheetContent>
         </Sheet>
-      </div>
+      </div> */}
     </div>
   );
 };

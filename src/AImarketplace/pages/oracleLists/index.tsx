@@ -16,7 +16,7 @@ const OracleList: React.FC = () => {
 
   return (
     <div className="w-full">
-      <main className="max-w-[1390px] mx-auto px-4 xl:px-0 pt-10">
+      <main className="max-w-[1390px] mx-auto px-4 xl:px-0 pt-6">
         <OracleHeader />
         <div
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 mt-6 gap-4"

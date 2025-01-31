@@ -36,10 +36,15 @@ import {
   zksync,
   zksyncSepoliaTestnet,
 } from "viem/chains";
-import { binanceSmartChain, hyperledgerBesu, phronAI, starknet } from "../AImarketplace/blockchain/thirdweb-networks";
+import {
+  binanceSmartChain,
+  hyperledgerBesu,
+  phronAI,
+  starknet,
+} from "../AImarketplace/blockchain/thirdweb-networks";
 
 export const config = {
-  server: process.env.REACT_APP_SERVER_URL || "REACT_APP_SERVER_URLREACT_APP_SERVER_URLREACT_APP_SERVER_URL",
+  server: process.env.REACT_APP_SERVER_URL,
   deploy: process.env.REACT_APP_DEPLOY_URL,
 };
 
@@ -81,8 +86,8 @@ export const wagmiConfig = getDefaultConfig({
     syscoin,
     telos,
     telosTestnet,
-    zksync,  
-    zksyncSepoliaTestnet  
+    zksync,
+    zksyncSepoliaTestnet,
   ],
   // ssr: true, // If your dApp uses server side rendering (SSR)
 });

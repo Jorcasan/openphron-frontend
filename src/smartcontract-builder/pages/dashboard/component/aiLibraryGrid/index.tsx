@@ -10,7 +10,7 @@ const AILibrary = () => {
   const { someOracles } = useOracles();
 
   return (
-    <div className="container">
+    <div className="container shadow-lg">
       <div className="bg-white py-5 px-8 rounded-md">
         <h1 className="text-center font-bold text-3xl mb-6">
           <Link to="/oracle">AI Library</Link>
@@ -24,7 +24,7 @@ const AILibrary = () => {
             <h3 className="font-light">StarryAI</h3>
           </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 ">
           {someOracles.map((oracle, i) => (
             <OracleCard oracleId={oracle.id} name={oracle.name} />
           ))}
