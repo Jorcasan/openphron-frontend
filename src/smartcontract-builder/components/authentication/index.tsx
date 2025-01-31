@@ -7,7 +7,7 @@ import { useEthersSigner } from 'utils/useSigner';
 const Signature: React.FC = () => {
     const navigate = useNavigate();
     const { isAuth, sign } = useAuth()
-    const signer: any = useEthersSigner();
+    const {signer}: any = useEthersSigner();
 
     useEffect(() => {
         if (isAuth)
