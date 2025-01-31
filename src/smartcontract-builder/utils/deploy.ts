@@ -1,5 +1,5 @@
 import { ethers } from "ethers";
-import { validateParameters } from ".";
+import { validateParameters } from "./index";
 
 export const Deploy = async (constructorValues, abi, bytecode, signer): Promise<any> => {
     console.log("depolystart!")
@@ -73,8 +73,19 @@ export const getAllFunctionsInfo = (abi) => {
     return functionInfo;
 }
 
-export const cleanErrorMessage = (errorMessage: any): string => {
-    if (errorMessage.form === 'compile') return errorMessage.message;
-    const lines = errorMessage?.message?.split("\n");
-    return lines?.slice(3, -3)?.join("\n");
+export const cleanErrorMessage = (error: any): string => {
+    if (error.form === 'compile') return error.message;
+    const lines = error?.message?.split("\n") || [];
+    if (lines.length === 0) return "";
+    let i = 0;
+    while (!lines[0].startsWith("PASS") && !lines[0].startsWith("FAIL") && !lines[lines.length - 1].startsWith("Time:")) {
+        if (!lines[lines.length - 1].startsWith("Time:")) {
+            lines.pop();
+        }
+        if (!lines[0].startsWith("PASS") && !lines[0].startsWith("FAIL")) {
+            lines.shift();
+            i++;
+        }
+    }
+    return lines.join("\n");
 };
