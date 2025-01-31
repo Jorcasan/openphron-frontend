@@ -11,11 +11,11 @@ import {
 } from "@mui/icons-material";
 import { Button } from "../../../../../../components/ui/button";
 
-function DeployedContracts({ contract }) {
+function DeployedContracts({ isDeployed }) {
   const { getDeployedContracts } = useToDeployContract();
   const deployedContracts: DeployedContract[] | any = useMemo(() => {
     return getDeployedContracts();
-  }, [contract]);
+  }, [isDeployed]);
 
   return (
     <div className="max-w-[500px] mx-auto deployed-contracts">

@@ -6,7 +6,6 @@ import { MenuIcon } from "lucide-react";
 import { useAccount } from "wagmi";
 
 import "./index.scss";
-import "./index.scss";
 
 import {
   Sheet,
@@ -27,6 +26,8 @@ import useAuth from "smartcontract-builder/hooks/auth";
 
 const Header: React.FC = () => {
   const { address } = useAccount();
+  const navigate = useNavigate();
+
   const [isOpen, setIsOpen] = useState(false);
   const { updateContracts } = useContracts();
   const { updateOracles, updateSomeOracle } = useOracles();
@@ -38,11 +39,15 @@ const Header: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    getSignature();
+
     if (address) {
       saveAddress(address);
       getToken();
-      getSignature();
+    } else {
+      navigate('/');
     }
+
   }, [address]);
 
   useEffect(() => {

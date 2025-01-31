@@ -32,6 +32,7 @@ const useContracts = () => {
     return {
         contractId: state.contractId,
         contracts: state.contracts,
+        isLoading: state.isLoading,
         updateContracts,
         changeContract,
         setIsUserActive,

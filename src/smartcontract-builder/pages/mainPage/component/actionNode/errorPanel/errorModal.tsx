@@ -1,8 +1,9 @@
 import React from "react";
+import { XCircle } from 'lucide-react';
 import { Dialog, DialogContent } from "@mui/material";
 import { ErrorOutline, CheckCircleOutline, Code } from '@mui/icons-material';
-import { XCircle } from 'lucide-react';
 import AnsiErrorDisplay from "./ansiErrorDisplay";
+import "./errorModal.scss";
 
 interface ErrorModalProps {
     errors: {
@@ -13,17 +14,14 @@ interface ErrorModalProps {
     setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
     isLoading: boolean;
     handleModify: any;
+    isModifyLoading: boolean;
 }
 
 const ErrorModal = (props: ErrorModalProps) => {
-    const { errors, isModalOpen, setIsModalOpen, handleModify, isLoading } = props;
+    const { errors, isModalOpen, setIsModalOpen, handleModify, isLoading, isModifyLoading } = props;
 
-    const isCompileError = props.errors?.form === 'compile';
+    const isCompileError = errors?.form === 'compile';
     const modalTitle = isCompileError ? 'Compilation Results' : 'Test Results';
-    const loadingText = isCompileError ? 'Compiling' : 'Running Tests';
-    const loadingMessage = isCompileError
-        ? 'Please wait while we compile your contract...'
-        : 'Please wait while we verify your contract...';
 
     return (
         <Dialog
@@ -38,18 +36,9 @@ const ErrorModal = (props: ErrorModalProps) => {
             disableRestoreFocus={false}
             tabIndex={-1}
         >
-            <DialogContent
-                className="error-content"
-                tabIndex={-1}
-            >
+            <DialogContent className="error-content" tabIndex={-1} >
                 {isLoading ? (
-                    <div className="loading-container" role="status" aria-live="polite">
-                        <div className="loading-text">{loadingText}</div>
-                        <div className="loading-progress">
-                            <div className="loading-bar" />
-                        </div>
-                        <div className="loading-message">{loadingMessage}</div>
-                    </div>
+                    <ModalLoading isCompileError={isCompileError} isModifyLoading={isModifyLoading} />
                 ) : (
                     <>
                         <div className={`modal-header ${isCompileError ? 'compile-header' : 'test-header'}`}>
@@ -75,11 +64,33 @@ const ErrorModal = (props: ErrorModalProps) => {
                             errors={errors}
                             className={isCompileError ? 'compile-content' : 'test-content'}
                             handleModify={handleModify}
+                            isLoading={isLoading}
+                            isModifyLoading={isModifyLoading}
                         />
                     </>
                 )}
             </DialogContent>
         </Dialog>
+    );
+}
+
+const ModalLoading = ({ isCompileError, isModifyLoading }: { isCompileError: boolean, isModifyLoading: boolean }) => {
+
+    const loadingText = isModifyLoading ? 'Modifying' : isCompileError ? 'Compiling' : 'Running Tests';
+    const loadingMessage = isModifyLoading
+        ? 'Please wait while we modify your contract...'
+        : isCompileError
+            ? 'Please wait while we compile your contract...'
+            : 'Please wait while we verify your contract...';
+
+    return (
+        <div className="loading-container" role="status" aria-live="polite">
+            <div className="loading-text">{loadingText}</div>
+            <div className="loading-progress">
+                <div className="loading-bar" />
+            </div>
+            <div className="loading-message">{loadingMessage}</div>
+        </div>
     );
 }
 

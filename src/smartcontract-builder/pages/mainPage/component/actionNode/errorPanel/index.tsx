@@ -12,19 +12,19 @@ interface ErrorPanelProps {
     };
     isModalOpen: boolean;
     setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
-    isLoading: boolean;
 }
 
 function ErrorPanel(props: ErrorPanelProps) {
-    const { errors, isModalOpen, setIsModalOpen, isLoading } = props;
-
+    const { errors, isModalOpen, setIsModalOpen } = props;
     const { currentContract, sendMessage, changeStepId } = useContract();
-    const { setIsUserActive } = useContracts();
-    const [isModify, setIsModify] = useState(false);
+    const { setIsUserActive, isLoading } = useContracts();
+
+    const [isModifyLoading, setIsModifyLoading] = useState(false);
 
     const handleModify = async () => {
         try {
-            if (!currentContract || isModify) return;
+            if (!currentContract || isLoading) return;
+            setIsModifyLoading(true);
             const stepId = errors.form === 'compile' ? 2 : 3; //if compile error, go to step 2(reviewer), if test error, go to step 3(tester)
             await sendMessage(currentContract._id, cleanErrorMessage(errors), stepId);
             changeStepId(stepId);
@@ -32,6 +32,8 @@ function ErrorPanel(props: ErrorPanelProps) {
             console.log("Modify");
         } catch (error) {
             console.error("Error modifying contract:", error);
+        } finally {
+            setIsModifyLoading(false);
         }
     };
 
@@ -43,9 +45,15 @@ function ErrorPanel(props: ErrorPanelProps) {
                 setIsModalOpen={setIsModalOpen}
                 isLoading={isLoading}
                 handleModify={handleModify}
+                isModifyLoading={isModifyLoading}
             />
-            {!isModalOpen && errors.message && (
-                <ErrorMessage errors={errors} handleModify={handleModify} />
+            {!isLoading && errors.message && (
+                <ErrorMessage
+                    errors={errors}
+                    handleModify={handleModify}
+                    setIsModalOpen={setIsModalOpen}
+                    isLoading={isLoading}
+                />
             )}
         </>
     );

@@ -3,17 +3,18 @@ import useContract from "../../../../hooks/contract";
 import { getConstructorInfo } from "../../../../utils/deploy";
 import DeployedContracts from "./contractFunctions";
 import DeployContract from "./deploy";
-import ErrorPanel from "./errors";
+import ErrorPanel from "./errorPanel";
 import "./index.scss";
+import useContracts from "smartcontract-builder/hooks/contracts";
 
 function ActionNode() {
   const { contractCode, compileContract } = useContract();
-  const [isLoading, setIsLoading] = useState(false);
+  const { setIsLoading } = useContracts();
 
   const [abi, setAbi] = useState<any>(null);
   const [bytecode, setBytecode] = useState<string>("");
   const [constructorInfo, setConstructorInfo] = useState<any[]>([]);
-  const [contract, setContract] = useState<any>(null);
+  const [isDeployed, setIsDeployed] = useState<boolean>(false);
   const [error, setError] = useState<any>({ form: 'compile', message: '' });
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
@@ -50,20 +51,20 @@ function ActionNode() {
 
   return (
     <div className="flex flex-col action-node">
-      <ErrorPanel errors={error} isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} isLoading={isLoading} />
+      <ErrorPanel errors={error} isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
       {bytecode && (
         <DeployContract
           constructorInfo={constructorInfo}
           abi={abi}
           bytecode={bytecode}
-          setContract={setContract}
+          setIsDeployed={setIsDeployed}
         />
       )}
-      {/* {
-        contract && ( */}
-          <DeployedContracts contract={contract} />
-        {/* )
-      } */}
+      {
+        isDeployed && (
+          <DeployedContracts isDeployed={isDeployed} />
+        )
+      }
     </div>
   );
 }

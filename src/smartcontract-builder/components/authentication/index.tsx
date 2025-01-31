@@ -10,8 +10,9 @@ const Signature: React.FC = () => {
     const { signer } = useEthersSigner();
 
     useEffect(() => {
+        console.log("isAuth: ", isAuth);
         if (isAuth)
-            navigate("/dashboard")
+            navigate("/dashboard");
     }, [isAuth])
 
     const signAndMove = async () => {
