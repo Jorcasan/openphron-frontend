@@ -1,8 +1,7 @@
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import { AlertTriangle, CheckCircle, Code, ChevronDown, ChevronUp } from 'lucide-react';
 import LoadingButton from 'smartcontract-builder/components/buttons';
 import AnsiToHtml from "ansi-to-html";
-import { ContractContext } from 'smartcontract-builder/context';
 import './errorMessage.scss';
 
 interface ErrorMessageProps {
@@ -11,11 +10,12 @@ interface ErrorMessageProps {
         message: string;
     };
     handleModify: any;
+    setIsModalOpen: any;
+    isLoading: boolean;
 }
 
 const ErrorMessage = (props: ErrorMessageProps) => {
-    const { errors, handleModify } = props;
-    const { state } = useContext(ContractContext) as ContractContextValue;
+    const { errors, handleModify, setIsModalOpen, isLoading } = props;
 
     const [isExpanded, setIsExpanded] = useState(false);
     const isCompileError = errors?.form === 'compile';
@@ -57,6 +57,7 @@ const ErrorMessage = (props: ErrorMessageProps) => {
                     </div>
                     {isExpanded && (
                         <div
+                            onClick={() => setIsModalOpen(true)}
                             className="error-details"
                             dangerouslySetInnerHTML={{
                                 __html: ansiToHtml.toHtml(errors?.message || '')
@@ -65,7 +66,7 @@ const ErrorMessage = (props: ErrorMessageProps) => {
                     )}
                 </div>
             </div>
-            {hasError && <LoadingButton onClick={handleModify} disabled={state.isLoading} className="modify" >Modify</LoadingButton>}
+            {hasError && <LoadingButton onClick={handleModify} disabled={isLoading} className="modify" >Modify</LoadingButton>}
         </div>
     );
 };

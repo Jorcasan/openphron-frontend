@@ -21,7 +21,10 @@ export const useEthersSigner = ({ chainId }: { chainId?: number } = {}): any => 
 }
 
 export const saveAddress = (address: string | undefined) => {
-    if (!address) return;
+    if (!address) {
+        localStorage.removeItem("userAddress");
+        return;
+    }
     localStorage.setItem("userAddress", address);
     console.log("User Address is successly changed!")
 }

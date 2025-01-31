@@ -116,6 +116,17 @@
                 color: #f8f8f2;
                 max-height: 400px;
                 overflow-y: auto;
+                cursor: pointer;
+                animation: typing 0.3s steps(60, end) forwards;
+
+                @keyframes typing {
+                    from {
+                        height: 0;
+                    }
+                    to {
+                        height: 100%;
+                    }
+                }
 
                 &::-webkit-scrollbar {
                     width: 8px;

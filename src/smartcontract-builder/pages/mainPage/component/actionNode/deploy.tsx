@@ -1,19 +1,19 @@
-import { useState } from "react";
-import { Contract } from "ethers";
+import React, { useState } from "react";
+import { Loader } from 'lucide-react';
 import { useEthersSigner } from "../../../../../utils/useSigner";
-import { Deploy } from "../../../../utils/deploy";
 import { Button } from "../../../../../components/ui/button";
-import ConstructorInputs from "./constructorInputs";
 import useToDeployContract from "../../../../hooks/deploy";
+import useContracts from "../../../../hooks/contracts";
 import useContract from "../../../../hooks/contract";
-import ErrorPanel from "./errors";
+import ConstructorInputs from "./constructorInputs";
+import { Deploy } from "../../../../utils/deploy";
+import ErrorPanel from "./errorPanel";
 
 function DeployContract(props: any) {
-  const { constructorInfo, abi, bytecode, setContract } = props;
+  const { constructorInfo, abi, bytecode, setIsDeployed } = props;
   const { testContract } = useContract();
+  const { isLoading, setIsLoading } = useContracts(); 
 
-  const [isLoading, setIsLoading] = useState(false);
-  const [contractAddress, setContractAddress] = useState("");
   const { signer, chainId } = useEthersSigner();
 
   const { saveToLocalStorage } = useToDeployContract();
@@ -31,15 +31,12 @@ function DeployContract(props: any) {
 
   const deploy = async () => {
     try {
-      console.log({ chainId });
       const address = await Deploy(constructorValues, abi, bytecode, signer);
-      const contract = new Contract(address, abi, signer);
-
       saveToLocalStorage({ address, abi, chainId });
-      setContractAddress(address);
-      setContract(contract);
+      setIsDeployed(true);
     } catch (error: any) {
       console.log("Deploy Error: ", error.message);
+      setIsDeployed(false);
     }
   };
 
@@ -47,18 +44,22 @@ function DeployContract(props: any) {
     try {
       setIsLoading(true);
       setIsModalOpen(true);
-      console.log("test1")
+
       const _result = await testContract();
-      console.log("test2")
       if (!_result) return;
-      console.log("result", _result);
-      console.log("test3")
       setResult({
         form: 'test',
         message: _result.success ? _result.output : _result.error
       });
     } catch (error: any) {
-      console.log("Test Error: ", error.message);
+      if (error.name === 'AbortError') {
+        setResult({
+          form: 'test',
+          message: 'Operation cancelled by user'
+        });
+      } else {
+        console.log("Test Error: ", error.message);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -66,31 +67,45 @@ function DeployContract(props: any) {
 
   return (
     <div className="deploy-contract">
-      <div className="deploy-panel" >
-        {constructorInfo.length > 0 ? (
+      <div className="deploy-panel">
+        <h2 className="deploy-title">Contract Ready to Deploy</h2>
+        <div className="deploy-content">
           <ConstructorInputs
             constructorInfo={constructorInfo}
             onInputChange={handleInputChange}
           />
-        ) : (
-          <p>Constructor</p>
-        )}
-        <div className="button-group">
-          <Button
-            className="deploy-button"
-            onClick={deploy}
-            variant="outline"
-            color="error"
-          >
-            Deploy
-          </Button>
-          <Button onClick={runTest}>Test</Button>
+          <div className="button-group">
+            <Button
+              className="deploy-button"
+              onClick={deploy}
+              variant="outline"
+            >
+              <span className="button-icon">🚀</span>
+              Deploy Contract
+            </Button>
+            {isLoading ? (
+              <Button 
+                className="testing-button"
+                disabled
+              >
+                <Loader className="button-icon animate-spin" size={18} />
+                Testing...
+              </Button>
+            ) : (
+              <Button 
+                onClick={runTest}
+                className="test-button"
+              >
+                <span className="button-icon">🧪</span>
+                Test Contract
+              </Button>
+            )}
+          </div>
         </div>
         <ErrorPanel
           errors={result}
           isModalOpen={isModalOpen}
           setIsModalOpen={setIsModalOpen}
-          isLoading={isLoading}
         />
       </div>
     </div>

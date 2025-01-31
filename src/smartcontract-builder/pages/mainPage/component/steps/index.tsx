@@ -86,7 +86,7 @@ const FinalStep = ({ stepId }: { stepId: number }) => {
       >
         {stepNumber}
       </div>
-      <span className="text-[11px] sm:text-sm">Result</span>
+      <span className="text-[11px] sm:text-sm">RESULT</span>
     </div>
   );
 };
