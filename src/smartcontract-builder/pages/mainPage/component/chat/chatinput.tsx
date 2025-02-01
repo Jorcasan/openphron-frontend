@@ -1,19 +1,21 @@
 import { useContext, useState } from "react";
 import { Send } from "lucide-react";
 
+import useContracts from "smartcontract-builder/hooks/contracts";
 import { Textarea } from "../../../../../components/ui/textarea";
 import { Button } from "../../../../../components/ui/button";
+import LoadingButton from "../../../../components/buttons";
 import { ContractContext } from "../../../../context";
 import useContract from "../../../../hooks/contract";
+import useCost from "../../../../hooks/cost";
 import "./chatinput.scss";
-import LoadingButton from "../../../../components/buttons";
-import useContracts from "smartcontract-builder/hooks/contracts";
 
 const ChatInput = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;
   const { sendMessage } = useContract() as UseContractReturn;
   const { currentContract }: { currentContract: any } = useContract();
   const { setIsUserActive, setIsLoading } = useContracts();
+  const { openUpgradeModal } = useCost();
 
   const [userInput, setUserInput] = useState("");
   const [available, setAvailable] = useState(true);
@@ -53,7 +55,7 @@ const ChatInput = () => {
             onKeyDown={handleKeyDown}
           />
         </div>
-        <div className="">
+        <div className="input-actions">
           {/* <h5>{state.total_token}</h5> */}
           <LoadingButton
             className="rounded-[6px] h-10 px-4"

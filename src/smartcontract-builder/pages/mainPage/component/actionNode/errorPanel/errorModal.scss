@@ -23,8 +23,7 @@
 
     .error-content {
         padding: 0 !important;
-        max-height: 85vh;
-        overflow: hidden;
+        overflow: auto;
 
         // Different header styles for compile and test
         .modal-header {

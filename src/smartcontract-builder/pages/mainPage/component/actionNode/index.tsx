@@ -20,6 +20,7 @@ function ActionNode() {
 
   const compile = async () => {
     try {
+      setError({ message: '' });
       setIsModalOpen(true);
       setIsLoading(true);
       const result = await compileContract(contractCode);

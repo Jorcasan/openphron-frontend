@@ -1,16 +1,19 @@
 import { useContext, useMemo } from "react";
 import { ContractContext } from "../context";
 import serverProvider from "../service/server";
+import { checkError } from "utils";
 
 const useWorkflow = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
 
-    const updateWorkflow = async () => {
+    const updateWorkflow = async (address?: string | undefined) => {
         try {
+            if (!address) throw new Error("Address cannot be empty");
             const workflows: Workflow[] | any = await serverProvider.getWorkflows();
-            if (workflows.verifyError) throw new Error(workflows.verifyError);
+            checkError(workflows);
             update({ workflows });
         } catch (error: any) {
+            update({ workflows: [] });
             console.log("updateWorkflowError: ", error.message);
         }
     };

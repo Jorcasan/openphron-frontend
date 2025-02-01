@@ -72,7 +72,7 @@ interface UseContractReturn {
     stepId: number;
     isFinalStep: boolean;
     createContract: (idea: string) => Promise<Contract>;
-    sendMessage: (_id: string, message: string, stepId?: number) => Promise<void>;
+    sendMessage: (_id: string, message: string, stepId?: number) => Promise<any>;
     approve: () => Promise<void>;
     changeStepId: (id: number) => void;
     changeToFinalStep: () => void;

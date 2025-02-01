@@ -1,5 +1,6 @@
 import { useAccount } from "wagmi";
 import serverProvider from "../service/serverProvider";
+import { checkError } from "utils";
 
 const useSubscription = () => {
     const { address } = useAccount();
@@ -7,7 +8,7 @@ const useSubscription = () => {
     const getSubscriptionForOracle = async (oracle_id: String): Promise<SubScription[] | any> => {
         try{
             const subscriptions = await serverProvider.getSubscriptionForOracle(oracle_id);
-            if(subscriptions.verifyError)  throw new  Error(subscriptions.verifyError);
+            checkError(subscriptions);
             return subscriptions;
         }catch(error: any){
             console.log("getSubscriptionForOracleError: ", error.message);
@@ -20,7 +21,7 @@ const useSubscription = () => {
             let userAddress: any = address;
             if (!userAddress) return;
             const subscriptions = await serverProvider.getSubscriptionForUser(userAddress);
-            if(subscriptions.verifyError)  throw new  Error(subscriptions.verifyError);
+            checkError(subscriptions);
             return subscriptions;
         } catch (error: any) {
             console.log("getSubscriptionForUserError: ", error.message);

@@ -3,15 +3,17 @@ import { useGlobalContext } from "../context";
 import { marketplaceContract } from "../blockchain";
 import serverProvider from "../service/serverProvider";
 import { useEthersSigner } from "../../utils/useSigner";
+import { checkError } from "utils";
 
 const useOracles = () => {
     const { state, update } = useGlobalContext() as OracleContextValue;
     const { signer } = useEthersSigner();
 
-    const updateOracles = async (): Promise<void> => {
+    const updateOracles = async (address?: string | undefined): Promise<void> => {
         try {
+            if (!address) throw new Error("No address found");
             const oracles = await serverProvider.getOracleList();
-            if (oracles.verifyError) throw new Error(oracles.verifyError);
+            checkError(oracles);
             update({ oracles });
             return oracles;
         } catch (error: any) {
@@ -20,11 +22,12 @@ const useOracles = () => {
         }
     };
 
-    const updateSomeOracle = async () => {
+    const updateSomeOracle = async (address?: string | undefined): Promise<void> => {
         try {
+            if(!address) throw new Error("No address found");
             const len = 10;
             const oracles = await serverProvider.getOracleList();
-            if (oracles.verifyError) throw new Error(oracles.verifyError);
+            checkError(oracles);
             if (oracles.length <= len) {
                 update({ someOracles: oracles });
                 return;
@@ -33,6 +36,7 @@ const useOracles = () => {
             update({ someOracles });
             return;
         } catch (error: any) {
+            update({ someOracles: [] });
             console.log("Update some oracle error", error.message);
         }
     }
@@ -56,7 +60,7 @@ const useOracles = () => {
     const getOracleById = async (oracleId: string) => {
         try {
             const oracle = await serverProvider.getOracleById(oracleId);
-            if (oracle.verifyError) throw new Error(oracle.verifyError);
+            checkError(oracle);
             return oracle;
         } catch (error: any) {
             console.log("getOracleById: ", error.message);

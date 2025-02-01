@@ -84,7 +84,7 @@ const FinalStep = ({ stepId }: { stepId: number }) => {
           } w-7 h-7 text-xs sm:text-base sm:w-10 sm:h-10 grid cursor-pointer place-content-center mx-auto rounded-full mb-3 `}
         data-state={isFinalStep}
       >
-        {stepNumber}
+        0{stepNumber}
       </div>
       <span className="text-[11px] sm:text-sm">RESULT</span>
     </div>

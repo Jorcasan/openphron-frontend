@@ -37,13 +37,12 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
 
     useEffect(() => {
         if (!errors?.message) return;
-
         const cleanedError = cleanErrorMessage(errors);
         let currentIndex = 0;
 
         const typeWriter = () => {
-            if (currentIndex < cleanedError.length) {
-                const chunkSize = 10;
+            if (currentIndex < cleanedError.length && isTyping) {
+                const chunkSize = 50;
                 const nextIndex = Math.min(currentIndex + chunkSize, cleanedError.length);
                 setDisplayText(cleanedError.slice(0, nextIndex));
                 currentIndex = nextIndex;
@@ -79,12 +78,12 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
                                 {errors?.message?.match(/Time:\s*([\d.]+)\s*s/)?.[1] || '0.00'}s
                             </span>
                             <span className="badge time modify" onClick={handleModify}>
-                                {isLoading ? <Loader className="w-4 h-4 animate-spin" /> : 'Modify'}
+                                {isModifyLoading ? <Loader className="w-4 h-4 animate-spin" /> : 'Modify'}
                             </span>
                         </>
                     ) : (
                         <span className="badge time modify" onClick={handleModify}>
-                            {isLoading ? <Loader className="w-4 h-4 animate-spin" /> : 'Modify'}
+                            {isModifyLoading ? <Loader className="w-4 h-4 animate-spin" /> : 'Modify'}
                         </span>
                     )}
                 </div>

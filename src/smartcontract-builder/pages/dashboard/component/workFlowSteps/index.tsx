@@ -4,7 +4,6 @@ import { useAccount } from "wagmi";
 import useContract from "../../../../hooks/contract";
 import LoadingButton from "../../../../components/buttons";
 import { Textarea } from "../../../../../components/ui/textarea";
-import { IsTokenError } from "../../../../utils";
 import useCost from "../../../../hooks/cost";
 import { Button } from "../../../../../components/ui/button";
 import "./index.scss";
@@ -26,9 +25,7 @@ const WorkflowSteps: React.FC = () => {
       return;
     }
     const result = await createContract(idea);
-    console.log("result: ", result);
-    if (IsTokenError(result)) {
-      alert(result);
+    if (!result) {
       return;
     }
     navigate(`/agent`);
