@@ -1,4 +1,4 @@
-import {
+import React, {
   useCallback,
   useContext,
   useEffect,
@@ -96,19 +96,17 @@ export default function DashboardLayout({
 
   useEffect(() => {
     getSignature();
-
+    
     if (address) {
       saveAddress(address);
       getToken();
     }
-  }, [address]);
-
-  useEffect(() => {
     if (!isAuth) {
       navigator("/");
+    } else {
     }
   }, [isAuth, address]);
-
+  
   useEffect(() => {
     updateContracts(address);
     updateOracles(address);
@@ -117,6 +115,7 @@ export default function DashboardLayout({
     updateWorkflow(address);
     console.log("All data updated!");
   }, [timer, address]);
+
 
   // const toggleSidebar = () => {
   //   const chatInputContainer = document.getElementById("chat-input-container");
@@ -520,7 +519,7 @@ export default function DashboardLayout({
           {children}
         </div>
       </main>
-      <AnimatePresence>
+      {/* <AnimatePresence>
         {isMobile && isMobileMenuOpen && (
           <motion.div
             initial={{ x: "-100%" }}
@@ -532,7 +531,7 @@ export default function DashboardLayout({
             {sidebarContent}
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence> */}
       {isMobile && isMobileMenuOpen && (
         <div
           className="fixed inset-0 bg-black bg-opacity-50 z-10"

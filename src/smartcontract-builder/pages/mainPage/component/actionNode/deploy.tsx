@@ -84,12 +84,17 @@ function DeployContract(props: any) {
               Deploy Contract
             </Button>
             {isLoading ? (
-              <Button className="testing-button" disabled>
+              <Button
+                className="testing-button"
+                disabled
+              >
                 <Loader className="button-icon animate-spin" size={18} />
-                Testing...
               </Button>
             ) : (
-              <Button onClick={runTest} className="test-button">
+              <Button
+                onClick={runTest}
+                className="test-button"
+              >
                 <span className="button-icon">🧪</span>
                 Test Contract
               </Button>
