@@ -79,26 +79,17 @@ export const displayData = (data) => {
     return String(data);
 };
 
-export const tokenize = (message:string) => {
+export const tokenize = (message: string) => {
     const averageTokenLength = 4;
-    return Math.ceil(message.length/averageTokenLength);
-  }
-
-export const IsTokenError = (error: any) => {
-    if(typeof error !== 'string') return false;
-    if (error === "You must subscribe tokens!" || error === "Not enough tokens!" || error === "Subscribe already finished!") return true;
-    return false;
+    return Math.ceil(message.length / averageTokenLength);
 }
 
 export const priceValue = (id) => {
-    if(id==1){
+    if (id == 1) {
         return 9.99;
     }
-    if(id==2){
+    if (id == 2) {
         return 24.99;
     }
     return 99.99
 }
-
-
-

@@ -82,10 +82,12 @@ export const cleanErrorMessage = (error: any): string => {
         if (!lines[lines.length - 1].startsWith("Time:")) {
             lines.pop();
         }
+        if (lines.length === 0) return "";
         if (!lines[0].startsWith("PASS") && !lines[0].startsWith("FAIL")) {
             lines.shift();
             i++;
         }
+        if (lines.length === 0) return "";
     }
     return lines.join("\n");
 };

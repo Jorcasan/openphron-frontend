@@ -1,15 +1,13 @@
 import React, { useContext } from 'react';
-import { ethers } from 'ethers';
 
 import { ContractContext } from '../context';
 import { useEthersSigner } from '../../utils/useSigner';
 import serverProvider from '../service/server';
-import { priceValue } from '../utils';
+import { showNotification } from 'utils';
 
 const useCost = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
     const signer: any = useEthersSigner();
-
     const reduceTokens = async (token) => {
         try {
             const respose = await serverProvider.reduceTokens(token);
@@ -34,7 +32,7 @@ const useCost = () => {
         try {
             await transferEther(id);
             const response = await serverProvider.subscribeToken(id);
-            if (response.success == true) alert("Subscribe Success");
+            if (response.success == true) showNotification("Subscribe Success", response.message);
             await getToken();
         } catch (error: any) {
             console.log("subscribe-Error:", error.message)
@@ -66,7 +64,7 @@ const useCost = () => {
 
             // await transactionResponse.wait();
 
-            alert('Transaction successful!');
+            showNotification('Transaction successful!');
         } catch (error: any) {
             console.error('Transaction failed:' + error.message);
             throw new Error(error.message);

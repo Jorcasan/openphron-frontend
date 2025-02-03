@@ -1,4 +1,5 @@
 .error-message {
+    max-height: 80%;
     align-items: flex-start;
     padding: 16px;
     border-radius: 12px;
@@ -57,7 +58,8 @@
 
         .message-text {
             flex: 1;
-            width: 90%;
+            width: 80%;
+            height: 90%;
 
             h4 {
                 margin: 0;
@@ -102,8 +104,9 @@
 
             .error-details {
                 width: 95%;
-                max-width: 550px;
-                margin-top: 16px;
+                max-width: 100%;
+                max-height: 500px;
+                margin: 10px;
                 padding: 16px;
                 background: #272727;
                 border-radius: 8px;
@@ -114,7 +117,6 @@
                 white-space: pre-wrap;
                 overflow-x: auto;
                 color: #f8f8f2;
-                max-height: 400px;
                 overflow-y: auto;
                 cursor: pointer;
                 animation: typing 0.3s steps(60, end) forwards;

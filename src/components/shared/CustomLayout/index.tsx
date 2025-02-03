@@ -87,17 +87,15 @@ export default function DashboardLayout({
     if (!isAuth) {
       navigator("/");
     }
-  }, [isAuth]);
+  }, [isAuth, address]);
 
   useEffect(() => {
-    if (address) {
-      updateOracles();
-      updateSomeOracle();
-      updateQuestions();
-      updateContracts(address);
-      updateWorkflow();
-      console.log("All data updated!");
-    }
+    updateContracts(address);
+    updateOracles(address);
+    updateSomeOracle(address);
+    updateQuestions(address);
+    updateWorkflow(address);
+    console.log("All data updated!");
   }, [timer, address]);
 
   // Listen for window size changes -> sets isMobile
@@ -114,7 +112,7 @@ export default function DashboardLayout({
   useEffect(() => {
     const chatInputContainer = document.getElementById("chat-input-container");
 
-    console.log("chatInputContainer", chatInputContainer);
+    // console.log("chatInputContainer", chatInputContainer);
 
     if (chatInputContainer) {
       if (isMobile) {
@@ -131,7 +129,7 @@ export default function DashboardLayout({
         "chat-input-container"
       );
 
-      console.log("chatInputContainer", chatInputContainer);
+      // console.log("chatInputContainer", chatInputContainer);
 
       if (chatInputContainer) {
         if (isMobile) {

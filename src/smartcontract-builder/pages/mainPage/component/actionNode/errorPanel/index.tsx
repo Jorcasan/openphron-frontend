@@ -4,6 +4,7 @@ import useContracts from 'smartcontract-builder/hooks/contracts';
 import useContract from 'smartcontract-builder/hooks/contract';
 import ErrorMessage from './errorMessage';
 import ErrorModal from './errorModal';
+import { checkError } from 'utils';
 
 interface ErrorPanelProps {
     errors: {
@@ -29,11 +30,11 @@ function ErrorPanel(props: ErrorPanelProps) {
             await sendMessage(currentContract._id, cleanErrorMessage(errors), stepId);
             changeStepId(stepId);
             setIsUserActive(false);
-            console.log("Modify");
-        } catch (error) {
-            console.error("Error modifying contract:", error);
-        } finally {
             setIsModifyLoading(false);
+            console.log("Modify");
+        } catch (error: any) {
+            console.error("Error modifying contract:", error.message);
+        } finally {
         }
     };
 
@@ -47,7 +48,7 @@ function ErrorPanel(props: ErrorPanelProps) {
                 handleModify={handleModify}
                 isModifyLoading={isModifyLoading}
             />
-            {!isLoading && errors.message && (
+            {errors.message && (
                 <ErrorMessage
                     errors={errors}
                     handleModify={handleModify}

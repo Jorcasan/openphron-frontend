@@ -6,7 +6,8 @@ import serverProvider from "../service/server";
 import useContracts from "./contracts";
 import useWorkflow from "./workflow";
 import useCost from "./cost";
-import { IsTokenError, tokenize } from "../utils";
+import { tokenize } from "../utils";
+import { checkError, showNotification } from "utils";
 
 const useContract = () => {
   const { address } = useAccount();
@@ -53,14 +54,14 @@ const useContract = () => {
         initMessage: idea,
       };
       let contract = await serverProvider.createContract(data);
-      if (contract.verifyError) throw new Error(contract.verifyError);
+      checkError(contract);
       _addContract(contract);
       await getToken();
       update({ contractId: state.contracts.length, stepId: 0 });
       update({ isLoading: false });
       return contract;
     } catch (error: any) {
-      update({ isLoading: false });
+      update({ isLoading: false, isUserActive: true });
       console.log("createContractError: ", error.message);
     }
   };
@@ -68,7 +69,7 @@ const useContract = () => {
   const sendMessage = async (
     _id: string,
     message: string,
-    _stepId: number,
+    _stepId?: number,
     isApprove: boolean = false
   ) => {
     try {
@@ -83,13 +84,7 @@ const useContract = () => {
       await reduceToken(tokenize(message));
       if (!isApprove) _addMessage({ role: "user", content: message });
       const botResponse = await serverProvider.sendMessage(data);
-
-      if (botResponse.verifyError) throw new Error(botResponse.verifyError);
-      if (IsTokenError(botResponse)) {
-        update({ isUpgradeModalVisible: true });
-        update({ isLoading: false });
-        return false;
-      }
+      checkError(botResponse)
 
       if (!isApprove) _addMessage(botResponse.responseMessage);
       await getToken();
@@ -98,7 +93,7 @@ const useContract = () => {
       update({ isLoading: false });
       return botResponse.responseMessage ? true : false;
     } catch (error: any) {
-      update({ isLoading: false });
+      update({ isLoading: false, isUserActive: true });
       console.log("sendMessageError: ", error.message);
     }
   };
@@ -119,13 +114,7 @@ const useContract = () => {
     try {
       update({ isLoading: true });
       const result = await _saveResult();
-
-      if (result.verifyError) throw new Error(result.verifyError);
-      if (IsTokenError(result)) {
-        alert(result);
-        update({ isLoading: false });
-        return;
-      }
+      checkError(result);
 
       if (state.stepId === currentContract.steps.length - 1) {
         update({ isFinalStep: true });
@@ -145,7 +134,7 @@ const useContract = () => {
       }
       update({ isLoading: false, isUserActive: !response });
     } catch (error: any) {
-      update({ isLoading: false });
+      update({ isLoading: false, isUserActive: true });
       console.log("approveError: ", error.message);
     }
   };
@@ -164,25 +153,10 @@ const useContract = () => {
     }
   };
 
-  const requestNotificationPermission = async () => {
-    if (Notification.permission !== "granted") {
-      await Notification.requestPermission();
-    }
-  };
-
-  const showNotification = (title: string, options?: NotificationOptions) => {
-    if (Notification.permission === "granted") {
-      new Notification(title, options);
-    }
-  };
-
-  requestNotificationPermission();
 
   const changeStepId = (id: number) => {
     if (id < 0 || currentContract.steps[id].history.length === 0) {
-      showNotification("No message", {
-        body: "There are no messages in this step.",
-      });
+      showNotification("No message", "There are no messages in this step.");
       return;
     }
     update({
@@ -194,9 +168,7 @@ const useContract = () => {
 
   const changeToFinalStep = () => {
     if (!results[results.length - 2].content) {
-      showNotification("No result", {
-        body: "There is no result available.",
-      });
+      showNotification("No result", "There is no result available.");
       return;
     }
     update({ isFinalStep: true });
@@ -207,7 +179,7 @@ const useContract = () => {
       if (!window.confirm("Are sure you want to delete?")) return;
       let _id = state.contracts[id]._id;
       const result = await serverProvider.deleteContract(_id);
-      if (result.verifyError) throw new Error(result.verifyError);
+      checkError(result);
 
       update({ contractId: id > 0 ? id - 1 : 0 });
       await updateContracts(address);
@@ -220,7 +192,7 @@ const useContract = () => {
     try {
       if (!contractCode) return null;
       let reply = await serverProvider.compileContract(contractCode);
-      if (reply.verifyError) throw new Error(reply.verifyError);
+      checkError(reply);
       return reply;
     } catch (error: any) {
       console.log("compile-contract-error: ", error.message);
@@ -234,7 +206,7 @@ const useContract = () => {
         testCode,
         contractCode
       );
-      if (reply.verifyError) throw new Error(reply.verifyError);
+      checkError(reply);
       return reply;
     } catch (error: any) {
       console.log("test-error: ", error.message);

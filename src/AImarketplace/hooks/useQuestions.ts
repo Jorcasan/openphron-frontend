@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useGlobalContext } from "../context";
 import serverProvider from "../service/serverProvider";
+import { checkError } from "utils";
 
 const useQuestions = () => {
     const { state, update } = useGlobalContext() as OracleContextValue;
@@ -8,13 +9,14 @@ const useQuestions = () => {
         return state.questions
     }, [state.questions])
 
-    const updateQuestions = async (): Promise<void> => {
+    const updateQuestions = async (address?: string | undefined): Promise<void> => {
         try {
+            if (!address) throw new Error("Address cannot be empty");
             const questions = await serverProvider.getQuestions();
-            if(questions.verifyError)  throw new  Error(questions.verifyError);
+            checkError(questions);
             update({ questions });
         } catch (error: any) {
-            update({ questions: [] }); 
+            update({ questions: [] });
             console.error("updateQuestionsError: ", error.message);
         }
     };

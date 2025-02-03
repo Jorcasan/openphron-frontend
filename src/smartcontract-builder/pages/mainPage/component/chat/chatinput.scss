@@ -48,14 +48,38 @@
             background-color: #ccc;
             cursor: not-allowed;
         }
+
+
+    }
+}
+
+.upgrade-icon {
+    font-size: 24px;
+    /* Adjust size as needed */
+    color: #ff7e5f;
+    /* Initial color */
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+
+    &:hover {
+        color: #feb47b;
+        /* Change color on hover */
+        transform: scale(1.2);
+        /* Enlarge on hover */
+    }
+
+    &:active {
+        transform: scale(1);
+        /* Reset scale on click */
     }
 }
 
 .chat-input-container {
     position: fixed;
     bottom: 0;
-    width: 100%;  /* subtract sidebar width */
-    left: 240px;  // TODO: get left value dynamic according to sidebar width
+    width: 100%;
+    /* subtract sidebar width */
+    left: 240px; // TODO: get left value dynamic according to sidebar width
     width: calc(100% - 242px);
     margin: 0 auto;
     right: 0;
@@ -70,6 +94,19 @@
     width: 100%;
 }
 
+@keyframes sparkle {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.5) rotate(180deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(360deg);
+    }
+}
 
 @media (max-width: 760px) {
     .chat-input-container {
