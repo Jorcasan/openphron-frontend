@@ -1,9 +1,10 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState, useCallback } from "react";
 import { CheckIcon } from "lucide-react";
 
 import useContract from "../../../../hooks/contract";
 import useWorkflow from "../../../../hooks/workflow";
 import "./index.scss";
+import { createNotification } from "utils";
 
 const Steps = () => {
   const { isFinalStep } = useContract() as UseContractReturn;
@@ -44,17 +45,27 @@ const Step = ({
   index: number;
 }) => {
   const { stepId, isFinalStep, changeStepId } = useContract();
+
+  const changeStep = useCallback(() => {
+    if (changeStepId(index)) {
+      createNotification("info", "Step changed");
+    } else {
+      createNotification("error", "There are no messages in this step");
+    } 
+  }, [changeStepId, index]);
+
   const isActive = useMemo(
     () => stepId === index && !isFinalStep,
     [stepId, isFinalStep, index]
   );
+
   const isCompleted = isFinalStep || stepId > index;
   const stepNumber = index + 1;
 
   return (
     <div
       className="text-center flex flex-col items-center h-full w-full max-w-[160px]"
-      onClick={() => changeStepId(index)}
+      onClick={changeStep}
     >
       <div
         className={`${isCompleted || isActive ? "bg-purple-600 text-white" : "bg-white"

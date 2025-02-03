@@ -39,7 +39,7 @@
     }
 
     .message-content {
-        word-wrap: break-word; // Wraps long words within the bubble
+        word-break: break-all; // Wraps long words within the bubble
         white-space: pre-wrap;
     }
 }

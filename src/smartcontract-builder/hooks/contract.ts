@@ -156,22 +156,25 @@ const useContract = () => {
 
   const changeStepId = (id: number) => {
     if (id < 0 || currentContract.steps[id].history.length === 0) {
-      showNotification("No message", "There are no messages in this step.");
-      return;
+      // showNotification("No message", "There are no messages in this step.");
+      return false;
     }
     update({
       stepId: id,
       isFinalStep: false,
       isUserActive: true,
     });
+    return true;
   };
 
   const changeToFinalStep = () => {
     if (!results[results.length - 2].content) {
-      showNotification("No result", "There is no result available.");
-      return;
+      // showNotification("No result", "There is no result available.");
+      return false;
     }
     update({ isFinalStep: true });
+    return true;
+
   };
 
   const deleteContract = async (id) => {
