@@ -75,7 +75,6 @@ const ErrorModal = (props: ErrorModalProps) => {
 }
 
 const ModalLoading = ({ isCompileError, isModifyLoading }: { isCompileError: boolean, isModifyLoading: boolean }) => {
-
     const loadingText = isModifyLoading ? 'Modifying' : isCompileError ? 'Compiling' : 'Running Tests';
     const loadingMessage = isModifyLoading
         ? 'Please wait while we modify your contract...'

@@ -12,7 +12,7 @@ import ErrorPanel from "./errorPanel";
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setIsDeployed } = props;
   const { testContract } = useContract();
-  const { isLoading, setIsLoading } = useContracts(); 
+  const { isLoading, setIsLoading } = useContracts();
 
   const { signer, chainId } = useEthersSigner();
 
@@ -84,15 +84,14 @@ function DeployContract(props: any) {
               Deploy Contract
             </Button>
             {isLoading ? (
-              <Button 
+              <Button
                 className="testing-button"
                 disabled
               >
                 <Loader className="button-icon animate-spin" size={18} />
-                Testing...
               </Button>
             ) : (
-              <Button 
+              <Button
                 onClick={runTest}
                 className="test-button"
               >

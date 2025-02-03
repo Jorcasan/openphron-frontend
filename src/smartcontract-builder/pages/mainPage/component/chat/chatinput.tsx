@@ -12,8 +12,7 @@ import "./chatinput.scss";
 
 const ChatInput = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;
-  const { sendMessage } = useContract() as UseContractReturn;
-  const { currentContract }: { currentContract: any } = useContract();
+  const { currentContract, sendMessage } = useContract() as UseContractReturn;
   const { setIsUserActive, setIsLoading } = useContracts();
   const { openUpgradeModal } = useCost();
 
@@ -38,7 +37,7 @@ const ChatInput = () => {
     }
   };
 
-  const changeInput = (value) => {
+  const changeInput = (value: string) => {
     if (!state.isUserActive) setIsUserActive(true);
     setUserInput(value);
   };
