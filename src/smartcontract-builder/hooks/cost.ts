@@ -4,10 +4,11 @@ import { ethers } from 'ethers';
 import { ContractContext } from '../context';
 import { useEthersSigner } from '../../utils/useSigner';
 import serverProvider from '../service/server';
+import { priceValue } from '../utils';
 
 const useCost = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
-    const { signer } = useEthersSigner();
+    const signer: any = useEthersSigner();
 
     const reduceTokens = async (token) => {
         try {
@@ -29,10 +30,10 @@ const useCost = () => {
         }
     }
 
-    const subscribeToken = async () => {
+    const subscribeToken = async (id) => {
         try {
-            await transferEther();
-            const response = await serverProvider.subscribeToken();
+            await transferEther(id);
+            const response = await serverProvider.subscribeToken(id);
             if (response.success == true) alert("Subscribe Success");
             await getToken();
         } catch (error: any) {
@@ -40,7 +41,7 @@ const useCost = () => {
         }
     }
 
-    const transferEther = async () => {
+    const transferEther = async (id) => {
         try {
             console.log("transfer start!");
             // if (!process.env.REACT_APP_AMOUNT) return;
@@ -53,6 +54,18 @@ const useCost = () => {
             // const transactionResponse = await signer.sendTransaction(tx);
 
             // await transactionResponse.wait();
+
+
+            
+            // const tx = {
+            //     to: process.env.REACT_APP_RECIPIENT,
+            //     value: priceValue(id),
+            // }
+
+            // const transactionResponse = await signer.sendTransaction(tx);
+
+            // await transactionResponse.wait();
+
             alert('Transaction successful!');
         } catch (error: any) {
             console.error('Transaction failed:' + error.message);

@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { AlertTriangle, CheckCircle, Code, ChevronDown, ChevronUp } from 'lucide-react';
-import './errorMessage.scss';
-import AnsiToHtml from "ansi-to-html";
-import { Button } from 'components/ui/button';
 import LoadingButton from 'smartcontract-builder/components/buttons';
-import { cleanErrorMessage } from 'smartcontract-builder/utils/deploy';
+import AnsiToHtml from "ansi-to-html";
+import './errorMessage.scss';
 
 interface ErrorMessageProps {
     errors: {
@@ -12,16 +10,17 @@ interface ErrorMessageProps {
         message: string;
     };
     handleModify: any;
-    isModify: boolean;
+    setIsModalOpen: any;
+    isLoading: boolean;
 }
 
-const ErrorMessage = ({ errors, handleModify, isModify = false }: ErrorMessageProps) => {
+const ErrorMessage = (props: ErrorMessageProps) => {
+    const { errors, handleModify, setIsModalOpen, isLoading } = props;
+
     const [isExpanded, setIsExpanded] = useState(false);
     const isCompileError = errors?.form === 'compile';
     const hasError = isCompileError ? errors.message : errors?.message?.includes('FAIL');
     const ansiToHtml = new AnsiToHtml();
-
-
 
     const toggleDetails = () => {
         setIsExpanded(!isExpanded);
@@ -58,6 +57,7 @@ const ErrorMessage = ({ errors, handleModify, isModify = false }: ErrorMessagePr
                     </div>
                     {isExpanded && (
                         <div
+                            onClick={() => setIsModalOpen(true)}
                             className="error-details"
                             dangerouslySetInnerHTML={{
                                 __html: ansiToHtml.toHtml(errors?.message || '')
@@ -66,7 +66,7 @@ const ErrorMessage = ({ errors, handleModify, isModify = false }: ErrorMessagePr
                     )}
                 </div>
             </div>
-            {hasError && <LoadingButton onClick={handleModify} disabled={isModify} className="modify" >Modify</LoadingButton>}
+            {hasError && <LoadingButton onClick={handleModify} disabled={isLoading} className="modify" >Modify</LoadingButton>}
         </div>
     );
 };

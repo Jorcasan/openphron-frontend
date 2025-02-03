@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import "./index.scss";
-import ContractFunctions from "./contractFuctions";
+import ContractFunctions from "./functions";
 import useToDeployContract from "../../../../../hooks/deploy";
 import {
   Close,
@@ -11,11 +11,11 @@ import {
 } from "@mui/icons-material";
 import { Button } from "../../../../../../components/ui/button";
 
-function DeployedContracts({ contract }) {
+function DeployedContracts({ isDeployed }) {
   const { getDeployedContracts } = useToDeployContract();
   const deployedContracts: DeployedContract[] | any = useMemo(() => {
     return getDeployedContracts();
-  }, [contract]);
+  }, [isDeployed]);
 
   return (
     <div className="max-w-[500px] mx-auto deployed-contracts">

@@ -74,9 +74,9 @@ const serverProvider = {
         const response = await axios.get(serverProvider.serverUrl + "/token");
         return response.data;
     },
-    subscribeToken: async () => {
+    subscribeToken: async (id) => {
         serverProvider.setAuthentication();
-        const response = await axios.post(serverProvider.serverUrl + "/token/subscribe");
+        const response = await axios.post(serverProvider.serverUrl + "/token/subscribe", {id});
         return response.data;
     }
 }

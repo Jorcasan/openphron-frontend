@@ -29,14 +29,15 @@ const useContracts = () => {
     update({ isLoading: bool });
   };
 
-  return {
-    contractId: state.contractId,
-    contracts: state.contracts,
-    updateContracts,
-    changeContract,
-    setIsUserActive,
-    setIsLoading,
-  };
-};
+    return {
+        contractId: state.contractId,
+        contracts: state.contracts,
+        isLoading: state.isLoading,
+        updateContracts,
+        changeContract,
+        setIsUserActive,
+        setIsLoading 
+    };
+}
 
 export default useContracts;

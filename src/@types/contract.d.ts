@@ -16,17 +16,17 @@ interface ContractState {
 }
 
 interface DeployedContract {
+    userAddress: string;
     address: string;
-    contract: any;
+    chainId: number;
     abi: any;
-    constructorValues: any;
     timestamp: string;
 }
 
 // Define the shape of the context value
 interface ContractContextValue {
     state: ContractState;
-    update: (newState: Partial<isUserActive>) => void;
+    update: (newState: Partial<ContractState>) => void;
 }
 
 interface Workflow {

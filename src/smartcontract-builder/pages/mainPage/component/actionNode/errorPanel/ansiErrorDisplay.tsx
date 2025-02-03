@@ -1,22 +1,32 @@
 import React, { useEffect, useState, useRef } from "react";
 import AnsiToHtml from "ansi-to-html";
-import { Copy, Loader, X } from "lucide-react";
+import { Copy, Loader, StopCircle } from "lucide-react";
+import { Button } from "@mui/material";
 import { Done } from "@mui/icons-material";
+import { cleanErrorMessage } from "smartcontract-builder/utils/deploy";
 import "./ansiErrorDisplay.scss";
 
-const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { errors: any; className?: string, handleModify?: any, isModify: boolean }) => {
+interface AnsiErrorDisplayProps {
+    errors: any;
+    className?: string;
+    handleModify?: any;
+    isLoading?: boolean;
+    isModifyLoading: boolean;
+}
 
+const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
+    const { errors, className, handleModify, isLoading, isModifyLoading } = props;
+    const outputRef = useRef<HTMLDivElement>(null);
+    const ansiToHtml = new AnsiToHtml();
 
     const [copied, setCopied] = useState(false);
     const [displayText, setDisplayText] = useState("");
     const [isComplete, setIsComplete] = useState(false);
-    const outputRef = useRef<HTMLDivElement>(null);
-    const ansiToHtml = new AnsiToHtml();
-
+    const [isTyping, setIsTyping] = useState(true);
 
     const copyErrorToClipboard = (): void => {
         try {
-            const cleanedError = errors.message;
+            const cleanedError = cleanErrorMessage(errors);
             navigator.clipboard.writeText(cleanedError);
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
@@ -26,24 +36,26 @@ const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { error
     };
 
     useEffect(() => {
-        const cleanedError = errors.message;
-        const sentences = cleanedError.split(/\n/).filter(line => line.trim());
+        if (!errors?.message) return;
+
+        const cleanedError = cleanErrorMessage(errors);
         let currentIndex = 0;
-        setIsComplete(false);
 
         const typeWriter = () => {
-            if (currentIndex < sentences.length) {
-                const displayedSentences = sentences.slice(0, currentIndex + 1);
-                setDisplayText(displayedSentences.join('\n'));
-                currentIndex++;
-                setTimeout(typeWriter, 50);  // Faster typing
+            if (currentIndex < cleanedError.length) {
+                const chunkSize = 10;
+                const nextIndex = Math.min(currentIndex + chunkSize, cleanedError.length);
+                setDisplayText(cleanedError.slice(0, nextIndex));
+                currentIndex = nextIndex;
+                setTimeout(typeWriter, 5);
             } else {
                 setIsComplete(true);
+                setIsTyping(false);
             }
         };
-
         setDisplayText("");
         typeWriter();
+
     }, [errors]);
 
     useEffect(() => {
@@ -67,17 +79,26 @@ const AnsiErrorDisplay = ({ errors, className, handleModify, isModify }: { error
                                 {errors?.message?.match(/Time:\s*([\d.]+)\s*s/)?.[1] || '0.00'}s
                             </span>
                             <span className="badge time modify" onClick={handleModify}>
-                                {isModify ? <Loader className="w-4 h-4 animate-spin" /> : 'Modify'}
+                                {isLoading ? <Loader className="w-4 h-4 animate-spin" /> : 'Modify'}
                             </span>
                         </>
                     ) : (
                         <span className="badge time modify" onClick={handleModify}>
-                            {isModify ? <Loader className="w-4 h-4 animate-spin" /> : 'Modify'}
+                            {isLoading ? <Loader className="w-4 h-4 animate-spin" /> : 'Modify'}
                         </span>
                     )}
                 </div>
                 <div className="actions">
-                    {copied ? (
+                    {isTyping ? (
+                        <Button
+                            onClick={() => setIsTyping(false)}
+                            className="stop-typing-button"
+                            size="small"
+                        >
+                            <StopCircle size={14} />
+                            Stop
+                        </Button>
+                    ) : copied ? (
                         <Done className="copy-icon success" />
                     ) : (
                         <Copy className="copy-icon" onClick={copyErrorToClipboard} />
