@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Loader } from 'lucide-react';
+import { Loader } from "lucide-react";
 import { useEthersSigner } from "../../../../../utils/useSigner";
 import { Button } from "../../../../../components/ui/button";
 import useToDeployContract from "../../../../hooks/deploy";
@@ -20,7 +20,7 @@ function DeployContract(props: any) {
   const [constructorValues, setConstructorValues] = useState(
     Array(constructorInfo.length).fill("")
   );
-  const [result, setResult] = useState<any>({ form: 'test', message: '' });
+  const [result, setResult] = useState<any>({ form: "test", message: "" });
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleInputChange = (index: number, value: string) => {
@@ -48,14 +48,14 @@ function DeployContract(props: any) {
       const _result = await testContract();
       if (!_result) return;
       setResult({
-        form: 'test',
-        message: _result.success ? _result.output : _result.error
+        form: "test",
+        message: _result.success ? _result.output : _result.error,
       });
     } catch (error: any) {
-      if (error.name === 'AbortError') {
+      if (error.name === "AbortError") {
         setResult({
-          form: 'test',
-          message: 'Operation cancelled by user'
+          form: "test",
+          message: "Operation cancelled by user",
         });
       } else {
         console.log("Test Error: ", error.message);
@@ -66,8 +66,8 @@ function DeployContract(props: any) {
   };
 
   return (
-    <div className="deploy-contract">
-      <div className="deploy-panel">
+    <div className="deploy-contract bg-white text-black">
+      <div className="deploy-panel !bg-gray-200">
         <h2 className="deploy-title">Contract Ready to Deploy</h2>
         <div className="deploy-content">
           <ConstructorInputs

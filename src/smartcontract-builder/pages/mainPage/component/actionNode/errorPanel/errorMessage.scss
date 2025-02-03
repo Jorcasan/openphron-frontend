@@ -38,6 +38,7 @@
         display: flex;
         gap: 16px;
         width: 100%;
+        word-break: break-all;
 
         .status-icon {
             padding-top: 2px;

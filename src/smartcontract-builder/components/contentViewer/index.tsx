@@ -26,7 +26,9 @@ const ContentViewer = ({ content }: { content: any }) => {
         .writeText(codeString)
         .then(() => {
           setCopySuccess(true);
-          setTimeout(() => { setCopySuccess(false) }, 3000)
+          setTimeout(() => {
+            setCopySuccess(false);
+          }, 3000);
         })
         .catch((error: Error) => {
           console.error("Error copying to clipboard:", error);
@@ -38,7 +40,8 @@ const ContentViewer = ({ content }: { content: any }) => {
   };
 
   return (
-    <div className="max-h-[360px] overflow-auto">
+    // max-h-[360px]
+    <div className="overflow-auto">
       {parseContent.map((part, index) => {
         if (part.type === "code") {
           return (
@@ -58,7 +61,7 @@ const ContentViewer = ({ content }: { content: any }) => {
                   <span>Copied!</span>
                 </div>
               )}
-              <div key={index} style={{ margin: "0.5rem 0" }} ref={outputRef} >
+              <div key={index} style={{ margin: "0.5rem 0" }} ref={outputRef}>
                 <SyntaxHighlighter language="javascript" style={vscDarkPlus}>
                   {part.content}
                 </SyntaxHighlighter>
@@ -71,9 +74,7 @@ const ContentViewer = ({ content }: { content: any }) => {
 
         return (
           <div key={index} style={{ margin: "0.5rem 0" }}>
-            <div
-              dangerouslySetInnerHTML={{ __html: htmlContent }}
-            />
+            <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
           </div>
         );
       })}
