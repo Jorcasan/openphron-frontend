@@ -24,9 +24,8 @@ const ChatInput = () => {
   const handleSendMessage = async () => {
     if (state.isLoading) return;
     if (!userInput.trim()) return;
-    if (!currentContract) return;
     setUserInput("");
-    await sendMessage(currentContract._id, userInput);
+    await sendMessage(currentContract?._id, userInput);
   };
 
   const handleKeyDown = (

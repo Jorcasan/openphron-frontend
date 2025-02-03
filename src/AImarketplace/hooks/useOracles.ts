@@ -12,7 +12,6 @@ const useOracles = () => {
     const updateOracles = async (): Promise<void> => {
         try {
             const oracles = await serverProvider.getOracleList();
-            checkError(oracles);
             update({ oracles });
             return oracles;
         } catch (error: any) {
@@ -25,7 +24,6 @@ const useOracles = () => {
         try {
             const len = 10;
             const oracles = await serverProvider.getOracleList();
-            checkError(oracles);
             if (oracles.length <= len) {
                 update({ someOracles: oracles });
                 return;
@@ -58,7 +56,6 @@ const useOracles = () => {
     const getOracleById = async (oracleId: string) => {
         try {
             const oracle = await serverProvider.getOracleById(oracleId);
-            checkError(oracle);
             return oracle;
         } catch (error: any) {
             console.log("getOracleById: ", error.message);

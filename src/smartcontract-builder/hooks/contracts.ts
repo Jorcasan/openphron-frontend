@@ -1,7 +1,6 @@
 import { useContext } from "react";
 import { ContractContext } from "../context";
 import serverProvider from "../service/server";
-import { checkError } from "utils";
 
 const useContracts = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;
@@ -10,7 +9,6 @@ const useContracts = () => {
     try {
       if (!state.isAuth) throw new Error("Please sign in!");
       const contracts = await serverProvider.getContracts();
-      checkError(contracts);
       update({ contracts: contracts });
 
     } catch (error: any) {

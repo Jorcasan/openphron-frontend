@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { ContractContext } from "../context";
 import { useEthersSigner } from "utils/useSigner";
 import { useAccount } from "wagmi";
+import { createNotification } from "utils";
 
 const useAuth = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;
@@ -10,16 +11,13 @@ const useAuth = () => {
 
   const getSignature = () => {
     if (!address) {
-      const userAddress = localStorage.getItem("userAddress");
-      // if (userAddress) {
-      //   localStorage.removeItem("userAddress");
-      //   localStorage.removeItem(userAddress);
-      // }
+      // createNotification("warning", "Please connect your wallet!");
       update({ isAuth: false });
       return;
     }
     const _signature = localStorage.getItem(address);
     if (!_signature) {
+      // createNotification("error", "Please sign in!");
       update({ isAuth: false });
       return;
     }
@@ -40,6 +38,7 @@ const useAuth = () => {
           message,
         })
       );
+      createNotification("success", "Signed in successfully!");
       update({ isAuth: true });
     } catch (error: any) {
       console.error("Error signing message:", error.message);

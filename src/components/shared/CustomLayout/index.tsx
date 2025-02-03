@@ -53,6 +53,7 @@ import {
 } from "../../../components/ui/tooltip";
 import phronEyeSrc from "../../../assets/phron-eye.png";
 import { formatText } from "../../../smartcontract-builder/utils";
+import { createNotification } from "utils";
 
 const titles = {
   "/dashboard": "Dashboard",
@@ -98,15 +99,17 @@ export default function DashboardLayout({
     getSignature();
 
     if (address) {
-      saveAddress(address);
       getToken();
     }
     if (!isAuth) {
       navigator("/");
     }
+
   }, [isAuth, address]);
 
   useEffect(() => {
+    saveAddress(address);
+    console.log("isAuth", isAuth);
     if (!isAuth) return;
     updateContracts();
     updateOracles();
@@ -114,8 +117,7 @@ export default function DashboardLayout({
     updateQuestions();
     updateWorkflow();
     console.log("All data updated!");
-
-  }, [timer, address]);
+  }, [isAuth, timer, address]);
 
   // const toggleSidebar = () => {
   //   const chatInputContainer = document.getElementById("chat-input-container");
@@ -511,7 +513,7 @@ export default function DashboardLayout({
           {children}
         </div>
       </main>
-      {/* <AnimatePresence>
+      <AnimatePresence>
         {isMobile && isMobileMenuOpen && (
           <motion.div
             initial={{ x: "-100%" }}
@@ -523,7 +525,7 @@ export default function DashboardLayout({
             {sidebarContent}
           </motion.div>
         )}
-      </AnimatePresence> */}
+      </AnimatePresence>
       {isMobile && isMobileMenuOpen && (
         <div
           className="fixed inset-0 bg-black bg-opacity-50 z-10"

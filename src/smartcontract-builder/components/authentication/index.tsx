@@ -6,13 +6,15 @@ import { useEthersSigner } from "utils/useSigner";
 import { Button } from "../../../components/ui/button";
 import "./index.scss";
 
+
 const Signature: React.FC = () => {
   const navigate = useNavigate();
   const { isAuth, sign } = useAuth();
   const { signer } = useEthersSigner();
 
   useEffect(() => {
-    if (isAuth) navigate("/dashboard");
+    if (!isAuth) return;
+    navigate("/dashboard");
   }, [isAuth]);
 
   const signAndMove = async () => {

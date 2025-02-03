@@ -73,7 +73,7 @@ const useContract = () => {
   };
 
   const sendMessage = async (
-    _id: string,
+    _id: string | undefined,
     message: string,
     _stepId?: number,
     isApprove: boolean = false
@@ -83,9 +83,13 @@ const useContract = () => {
         createNotification("error", "Please sign in!");
         return;
       }
-
+      if (!_id) {
+        createNotification("error", "No contract found.");
+        return;
+      }
       const stepId = !_stepId ? state.stepId : _stepId;
       const data = { _id, stepId, content: message };
+
 
 
       if (state.total_token < tokenize(message)) {
@@ -166,10 +170,15 @@ const useContract = () => {
 
 
   const changeStepId = (id: number) => {
+    if (!currentContract) {
+      createNotification("error", "No contract found.");
+      return;
+    }
     if (id < 0 || currentContract.steps[id].history.length === 0) {
       createNotification("error", "There are no messages in this step.");
       return;
     }
+
     update({
       stepId: id,
       isFinalStep: false,
@@ -178,7 +187,7 @@ const useContract = () => {
   };
 
   const changeToFinalStep = () => {
-    if (!results[results.length - 2].content) {
+    if (!results[results.length - 2]?.content) {
       createNotification("error", "There is no result available.");
       return;
 
