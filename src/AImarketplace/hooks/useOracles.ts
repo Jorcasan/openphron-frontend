@@ -9,9 +9,8 @@ const useOracles = () => {
     const { state, update } = useGlobalContext() as OracleContextValue;
     const { signer } = useEthersSigner();
 
-    const updateOracles = async (address?: string | undefined): Promise<void> => {
+    const updateOracles = async (): Promise<void> => {
         try {
-            if (!address) throw new Error("No address found");
             const oracles = await serverProvider.getOracleList();
             checkError(oracles);
             update({ oracles });
@@ -22,9 +21,8 @@ const useOracles = () => {
         }
     };
 
-    const updateSomeOracle = async (address?: string | undefined): Promise<void> => {
+    const updateSomeOracle = async (): Promise<void> => {
         try {
-            if(!address) throw new Error("No address found");
             const len = 10;
             const oracles = await serverProvider.getOracleList();
             checkError(oracles);

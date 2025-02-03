@@ -7,7 +7,7 @@ import useContracts from "./contracts";
 import useWorkflow from "./workflow";
 import useCost from "./cost";
 import { tokenize } from "../utils";
-import { checkError, showNotification } from "utils";
+import { checkError, createNotification, showNotification } from "utils";
 
 const useContract = () => {
   const { address } = useAccount();
@@ -48,9 +48,15 @@ const useContract = () => {
 
   const createContract = async (idea: string) => {
     try {
+      if (!state.isAuth) {
+        createNotification("error", "Please sign in!");
+        return;
+      }
+
       update({ isLoading: true });
       let data = {
         userAddress: address,
+
         initMessage: idea,
       };
       let contract = await serverProvider.createContract(data);
@@ -73,8 +79,14 @@ const useContract = () => {
     isApprove: boolean = false
   ) => {
     try {
+      if (!state.isAuth) {
+        createNotification("error", "Please sign in!");
+        return;
+      }
+
       const stepId = !_stepId ? state.stepId : _stepId;
       const data = { _id, stepId, content: message };
+
 
       if (state.total_token < tokenize(message)) {
         update({ isUpgradeModalVisible: true });
@@ -115,7 +127,6 @@ const useContract = () => {
       update({ isLoading: true });
       const result = await _saveResult();
       checkError(result);
-
       if (state.stepId === currentContract.steps.length - 1) {
         update({ isFinalStep: true });
         await updateContracts(address);
@@ -156,25 +167,23 @@ const useContract = () => {
 
   const changeStepId = (id: number) => {
     if (id < 0 || currentContract.steps[id].history.length === 0) {
-      // showNotification("No message", "There are no messages in this step.");
-      return false;
+      createNotification("error", "There are no messages in this step.");
+      return;
     }
     update({
       stepId: id,
       isFinalStep: false,
       isUserActive: true,
     });
-    return true;
   };
 
   const changeToFinalStep = () => {
     if (!results[results.length - 2].content) {
-      // showNotification("No result", "There is no result available.");
-      return false;
+      createNotification("error", "There is no result available.");
+      return;
+
     }
     update({ isFinalStep: true });
-    return true;
-
   };
 
   const deleteContract = async (id) => {
@@ -182,6 +191,7 @@ const useContract = () => {
       if (!window.confirm("Are sure you want to delete?")) return;
       let _id = state.contracts[id]._id;
       const result = await serverProvider.deleteContract(_id);
+
       checkError(result);
 
       update({ contractId: id > 0 ? id - 1 : 0 });

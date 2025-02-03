@@ -96,26 +96,26 @@ export default function DashboardLayout({
 
   useEffect(() => {
     getSignature();
-    
+
     if (address) {
       saveAddress(address);
       getToken();
     }
     if (!isAuth) {
       navigator("/");
-    } else {
     }
   }, [isAuth, address]);
-  
-  useEffect(() => {
-    updateContracts(address);
-    updateOracles(address);
-    updateSomeOracle(address);
-    updateQuestions(address);
-    updateWorkflow(address);
-    console.log("All data updated!");
-  }, [timer, address]);
 
+  useEffect(() => {
+    if (!isAuth) return;
+    updateContracts();
+    updateOracles();
+    updateSomeOracle();
+    updateQuestions();
+    updateWorkflow();
+    console.log("All data updated!");
+
+  }, [timer, address]);
 
   // const toggleSidebar = () => {
   //   const chatInputContainer = document.getElementById("chat-input-container");

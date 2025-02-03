@@ -6,12 +6,13 @@ import { checkError } from "utils";
 const useContracts = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;
 
-  const updateContracts = async (address?: string | undefined) => {
+  const updateContracts = async () => {
     try {
-      if (!address) throw new Error("Address is required!");
+      if (!state.isAuth) throw new Error("Please sign in!");
       const contracts = await serverProvider.getContracts();
       checkError(contracts);
       update({ contracts: contracts });
+
     } catch (error: any) {
       update({ contracts: [] });
       console.log("updateContractsError: ", error.message);

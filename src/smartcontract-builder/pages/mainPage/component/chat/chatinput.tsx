@@ -1,5 +1,6 @@
 import { useContext, useState } from "react";
 import { Send } from "lucide-react";
+import { useAccount } from "wagmi";
 
 import useContracts from "smartcontract-builder/hooks/contracts";
 import { Textarea } from "../../../../../components/ui/textarea";
@@ -15,6 +16,7 @@ const ChatInput = () => {
   const { currentContract, sendMessage } = useContract() as UseContractReturn;
   const { setIsUserActive, setIsLoading } = useContracts();
   const { openUpgradeModal } = useCost();
+  const { address } = useAccount();
 
   const [userInput, setUserInput] = useState("");
   const [available, setAvailable] = useState(true);

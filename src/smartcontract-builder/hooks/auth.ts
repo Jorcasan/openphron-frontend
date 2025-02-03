@@ -11,10 +11,10 @@ const useAuth = () => {
   const getSignature = () => {
     if (!address) {
       const userAddress = localStorage.getItem("userAddress");
-      if (userAddress) {
-        localStorage.removeItem("userAddress");
-        localStorage.removeItem(userAddress);
-      }
+      // if (userAddress) {
+      //   localStorage.removeItem("userAddress");
+      //   localStorage.removeItem(userAddress);
+      // }
       update({ isAuth: false });
       return;
     }
