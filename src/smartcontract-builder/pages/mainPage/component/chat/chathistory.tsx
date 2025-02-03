@@ -1,33 +1,16 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { ScrollArea } from "../../../../../components/ui/scroll-area";
 import ApprovePanel from "./approvePanel";
 import useContract from "../../../../hooks/contract";
 import ContentViewer from "../../../../components/contentViewer";
 import "./chathistory.scss";
+import useTypeWriterEffect from "smartcontract-builder/hooks/typewriter";
 
 const ChatHistory: React.FC = () => {
-  const { currentMessages, stepId } = useContract();
+  const { currentContract, currentMessages, stepId } = useContract();
+  const { newTypingMessage } = useTypeWriterEffect();
 
   const contentRef = useRef<any>(null);
-
-  // const scrollToBottom = () => {
-  //   console.log(
-  //     "contentRef.current.scrollHeight",
-  //     contentRef.current.scrollHeight
-  //   );
-  //   if (contentRef.current) {
-  //     window.scrollTo({
-  //       top: contentRef.current.scrollHeight,
-  //       behavior: "smooth",
-  //     });
-  //   }
-  //   window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
-  // };
-
-  // useEffect(() => {
-  //   scrollToBottom();
-  // }, [currentMessages.history.length, stepId]);
 
   useEffect(() => {
     window.scrollTo({
@@ -36,38 +19,48 @@ const ChatHistory: React.FC = () => {
     });
   }, [currentMessages.history.length, stepId]);
 
-  // useEffect(() => {
-  //   // Log to see which element's scrollHeight changes
-  //   console.log("Body:", document.body.scrollHeight);
-  //   console.log("DocElem:", document.documentElement.scrollHeight);
-
-  //   // Use the larger one (often document.documentElement.scrollHeight)
-  //   window.scrollTo({
-  //     top: document.documentElement.scrollHeight,
-  //     behavior: "smooth",
-  //   });
-  // }, [currentMessages, stepId]);
+  const newMessageId = useMemo(() => {
+    if (!newTypingMessage) return;
+    if (!currentContract) return;
+    if (newTypingMessage.contractId !== currentContract._id) return;
+    if (newTypingMessage.stepId !== stepId) return
+    return newTypingMessage.index;
+  }, [currentMessages, newTypingMessage, currentContract, stepId])
 
   return (
     <div ref={contentRef} className="chat-history">
       {currentMessages.history.map((msg: Message, index: number) => (
-        <ChatMessage key={index} message={msg} />
+        <ChatMessage key={index} message={msg} isNewMessage={index == newMessageId} />
       ))}
       <ApprovePanel />
     </div>
   );
 };
 
-const ChatMessage = ({ message }: { message: Message }) => {
+const ChatMessage = ({ message, isNewMessage }: { message: Message, isNewMessage: boolean }) => {
+  const { cleanTypingMessage } = useTypeWriterEffect();
+  const [isTyping, setIsTyping] = useState(false);
+  useEffect(() => {
+    if (isNewMessage) {
+      setIsTyping(true);
+      cleanTypingMessage();
+      setTimeout(() => {
+        setIsTyping(false)
+      }, 5000);
+    }
+  }, [isNewMessage]);
+
   return (
     <div
       className={`chat-message ${message?.role === "user"
-          ? "user-message"
-          : "glassy-background other-message"
+        ? "user-message"
+        : "glassy-background other-message"
         }`}
     >
       <div className="message-content px-4 py-1">
-        <ContentViewer content={message?.content} />
+        {isTyping ? (<div>isThinking...</div>) : (
+          <ContentViewer content={message?.content} />
+        )}
       </div>
     </div>
   );

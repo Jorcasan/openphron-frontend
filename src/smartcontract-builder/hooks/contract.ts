@@ -8,6 +8,7 @@ import useWorkflow from "./workflow";
 import useCost from "./cost";
 import { tokenize } from "../utils";
 import { checkError, createNotification, showNotification } from "utils";
+import useTypeWriterEffect from "./typewriter";
 
 const useContract = () => {
   const { address } = useAccount();
@@ -15,6 +16,7 @@ const useContract = () => {
   const { updateContracts }: any = useContracts();
   const { workflow } = useWorkflow();
   const { getToken, reduceToken } = useCost();
+  const { updateTypingMessage } = useTypeWriterEffect();
 
   const currentContract: any = useMemo(() => {
     if (state.contracts.length === 0) return null;
@@ -61,6 +63,9 @@ const useContract = () => {
       };
       let contract = await serverProvider.createContract(data);
       checkError(contract);
+      // typeWriteEffect
+      updateTypingMessage(contract._id, 0, 1);
+
       _addContract(contract);
       await getToken();
       update({ contractId: state.contracts.length, stepId: 0 });
@@ -87,22 +92,24 @@ const useContract = () => {
         createNotification("error", "No contract found.");
         return;
       }
-      const stepId = !_stepId ? state.stepId : _stepId;
-      const data = { _id, stepId, content: message };
-
-
-
+      // cost management
       if (state.total_token < tokenize(message)) {
         update({ isUpgradeModalVisible: true });
         return false;
       }
-      update({ isLoading: true });
       await reduceToken(tokenize(message));
-      if (!isApprove) _addMessage({ role: "user", content: message });
+
+      update({ isLoading: true });
+
+      const stepId = !_stepId ? state.stepId : _stepId;
+      _addMessage(stepId, { role: "user", content: message });
+      const data = { _id, stepId, content: message };
       const botResponse = await serverProvider.sendMessage(data);
       checkError(botResponse)
+      // typeWriteEffect
+      updateTypingMessage(_id, stepId, isApprove ? 1 : currentMessages?.history.length);
 
-      if (!isApprove) _addMessage(botResponse.responseMessage);
+      _addMessage(stepId, botResponse.responseMessage);
       await getToken();
       await updateContracts(address);
 
@@ -114,10 +121,10 @@ const useContract = () => {
     }
   };
 
-  const _addMessage = (message: any) => {
+  const _addMessage = (stepId: number, message: any) => {
     if (typeof message == "string") return;
     const contracts = [...state.contracts];
-    contracts[state.contractId].steps[state.stepId].history.push(message);
+    contracts[state.contractId].steps[stepId].history.push(message);
     update({ contracts: contracts });
   };
 
@@ -144,9 +151,8 @@ const useContract = () => {
         state.stepId + 1,
         true
       );
-      if (response) {
-        update({ stepId: state.stepId + 1 });
-      }
+      
+      update({ stepId: state.stepId + 1 });
       update({ isLoading: false, isUserActive: !response });
     } catch (error: any) {
       update({ isLoading: false, isUserActive: true });
