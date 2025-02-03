@@ -23,8 +23,11 @@ const Signature: React.FC = () => {
   return (
     <div className="dashboard-container">
       <h2>
-        Welcome to <span className="text-primary">OpenPhron</span>
+        Welcome to <span className="text-primary font-black">OpenPhron</span>
       </h2>
+      <p className="mb-4 text-xl">
+        Explore all the features AI has to offer to you!
+      </p>
       {!isAuth && signer ? (
         <>
           <Button size="lg" className="p-7 text-xl" onClick={signAndMove}>

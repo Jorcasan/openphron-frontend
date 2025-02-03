@@ -58,7 +58,7 @@ const titles = {
   "/dashboard": "Dashboard",
   "/oracle": "AI Libraries",
   "/create-oracle": "Contribute",
-  "/agent": "Agent",
+  "/agent": "My Contracts",
   "/subscriptions": "Subscriptions",
 };
 
@@ -218,7 +218,7 @@ export default function DashboardLayout({
             isExpanded || isMobile ? "" : "justify-center"
           } ${
             pathname === item.href
-              ? "bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300"
+              ? "bg-[#e5e5ff] text-primary"
               : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
           }`}
           onClick={() => {
@@ -231,7 +231,7 @@ export default function DashboardLayout({
           <span className="flex-shrink-0">
             <item.icon
               size={18}
-              className={activeLink === item.label ? "text-purple-500" : ""}
+              className={activeLink === item.label ? "text-primary" : ""}
             />
           </span>
           {(isExpanded || isMobile) && (
@@ -461,10 +461,15 @@ export default function DashboardLayout({
         ref={mainRef}
         className={`${
           isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
-        } flex-1 bg-gray-100 dark:bg-gray-900`}
+        } flex-1 bg-[#E5E5FF] dark:bg-gray-900`}
       >
-        <div className="sticky top-0 z-10 bg-gray-50 dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-center">
-          <div className="flex gap-6 items-start">
+        <div
+          className="sticky top-0 z-10 bg-[#E5E5FF] dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-center"
+          style={{
+            borderBottom: "1px solid rgb(67 32 141 / 14%)",
+          }}
+        >
+          <div className="flex gap-6 items-center">
             {isMobile && (
               <button
                 onClick={toggleSidebar}
@@ -473,7 +478,7 @@ export default function DashboardLayout({
                 <Menu size={24} className="text-gray-600 dark:text-gray-400" />
               </button>
             )}
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white">
+            <h2 className="text-base text-primary font-light uppercase tracking-[10px] dark:text-white">
               {/* @ts-ignore */}
               {titles[titleKey]}
             </h2>

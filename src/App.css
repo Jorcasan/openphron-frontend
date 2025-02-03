@@ -18,7 +18,8 @@ body {
   background-size: cover;
   background-repeat: no-repeat;
   min-height: 100vh;
-  @apply !bg-gray-100;
+  /* @apply !bg-gray-100; */
+  background: #e5e5ff !important;
 }
 
 ::-webkit-scrollbar {
