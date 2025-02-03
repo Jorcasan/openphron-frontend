@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import ApprovePanel from "./approvePanel";
 import useContract from "../../../../hooks/contract";
 import ContentViewer from "../../../../components/contentViewer";
 import "./chathistory.scss";
 import useTypeWriterEffect from "smartcontract-builder/hooks/typewriter";
+import { ContractContext } from "smartcontract-builder/context";
 
 const ChatHistory: React.FC = () => {
   const { currentContract, currentMessages, stepId } = useContract();
@@ -19,7 +20,7 @@ const ChatHistory: React.FC = () => {
     });
   }, [currentMessages.history.length, stepId]);
 
-  const newMessageId = useMemo(() => {
+  const newTypingMessageId = useMemo(() => {
     if (!newTypingMessage) return;
     if (!currentContract) return;
     if (newTypingMessage.contractId !== currentContract._id) return;
@@ -30,26 +31,30 @@ const ChatHistory: React.FC = () => {
   return (
     <div ref={contentRef} className="chat-history">
       {currentMessages.history.map((msg: Message, index: number) => (
-        <ChatMessage key={index} message={msg} isNewMessage={index == newMessageId} />
+        <ChatMessage key={index} message={msg} isTypingMessage={index == newTypingMessageId} />
       ))}
       <ApprovePanel />
     </div>
   );
 };
 
-const ChatMessage = ({ message, isNewMessage }: { message: Message, isNewMessage: boolean }) => {
+const ChatMessage = ({ message, isTypingMessage }: { message: Message, isTypingMessage: boolean }) => {
   const { cleanTypingMessage } = useTypeWriterEffect();
+  const { state, update } = useContext(ContractContext) as ContractContextValue;
   const [isTyping, setIsTyping] = useState(false);
+
   useEffect(() => {
-    if (isNewMessage) {
+    if (isTypingMessage) {
+      update({ isLoading: true });
       setIsTyping(true);
       cleanTypingMessage();
+
       setTimeout(() => {
         setIsTyping(false)
+        update({ isLoading: false });
       }, 5000);
     }
-  }, [isNewMessage]);
-
+  }, [isTypingMessage]);
   return (
     <div
       className={`chat-message ${message?.role === "user"

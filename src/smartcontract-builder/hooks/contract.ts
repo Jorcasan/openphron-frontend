@@ -112,8 +112,7 @@ const useContract = () => {
       _addMessage(stepId, botResponse.responseMessage);
       await getToken();
       await updateContracts(address);
-
-      update({ isLoading: false });
+      
       return botResponse.responseMessage ? true : false;
     } catch (error: any) {
       update({ isLoading: false, isUserActive: true });
