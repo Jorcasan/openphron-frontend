@@ -40,7 +40,7 @@ const ChatHistory: React.FC = () => {
 
 const ChatMessage = ({ message, isTypingMessage }: { message: Message, isTypingMessage: boolean }) => {
   const { cleanTypingMessage } = useTypeWriterEffect();
-  const { state, update } = useContext(ContractContext) as ContractContextValue;
+  const { update } = useContext(ContractContext) as ContractContextValue;
   const [isTyping, setIsTyping] = useState(false);
 
   useEffect(() => {
@@ -55,6 +55,7 @@ const ChatMessage = ({ message, isTypingMessage }: { message: Message, isTypingM
       }, 5000);
     }
   }, [isTypingMessage]);
+  
   return (
     <div
       className={`chat-message ${message?.role === "user"

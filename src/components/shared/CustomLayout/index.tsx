@@ -1,6 +1,4 @@
 import React, {
-  useCallback,
-  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -10,14 +8,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
-  Home,
-  Layers,
-  Users,
-  BarChart2,
-  Settings,
-  HelpCircle,
-  Moon,
-  Sun,
   Menu,
   Plus,
   Trash2,
@@ -26,14 +16,7 @@ import { navItems } from "../../../constants/navItems";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
-import { MenuIcon } from "lucide-react";
 import { useAccount } from "wagmi";
-import {
-  Sheet,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from "../../../components/ui/sheet";
 import { Logo } from "../../../components/ui/logo";
 import { Button } from "../../../components/ui/button";
 import useWorkflow from "../../../smartcontract-builder/hooks/workflow";
@@ -53,7 +36,6 @@ import {
 } from "../../../components/ui/tooltip";
 import phronEyeSrc from "../../../assets/phron-eye.png";
 import { formatText } from "../../../smartcontract-builder/utils";
-import { createNotification } from "utils";
 
 const titles = {
   "/dashboard": "Dashboard",
@@ -70,15 +52,9 @@ export default function DashboardLayout({
   title?: string;
   children: React.ReactNode;
 }) {
-  const [isExpanded, setIsExpanded] = useState(true);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const [activeLink, setActiveLink] = useState("Overview");
-
-  const [isMobile, setIsMobile] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const { address } = useAccount();
-  const { updateContracts } = useContracts();
+  const { isLoading, updateContracts } = useContracts();
   const { updateOracles, updateSomeOracle } = useOracles();
   const { updateQuestions } = useQuestions();
   const { updateWorkflow } = useWorkflow();
@@ -88,6 +64,12 @@ export default function DashboardLayout({
   const { pathname } = useLocation();
 
   const mainRef = useRef<HTMLDivElement>(null);
+  const [isExpanded, setIsExpanded] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [activeLink, setActiveLink] = useState("Overview");
+
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const { contractId, contracts, changeContract } = useContracts();
   const { deleteContract } = useContract();
@@ -100,7 +82,8 @@ export default function DashboardLayout({
     if (address) {
       getToken();
     }
-    if (!isAuth) {
+
+    if (!isLoading&&!isAuth) {
       navigator("/");
     }
 
@@ -116,46 +99,6 @@ export default function DashboardLayout({
     updateWorkflow();
   }, [isAuth, timer, address]);
 
-  // const toggleSidebar = () => {
-  //   const chatInputContainer = document.getElementById("chat-input-container");
-  //   if (!isMobile) {
-  //     setIsExpanded(!isExpanded);
-
-  //     if (chatInputContainer) {
-  //       chatInputContainer.style.left = isExpanded ? "80px" : "240px";
-  //     }
-  //   } else {
-  //     setIsMobileMenuOpen(!isMobileMenuOpen);
-
-  //     if (chatInputContainer) {
-  //       chatInputContainer.style.left = "0px";
-  //     }
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   const chatInputContainer = document.getElementById("chat-input-container");
-  //   const checkIsMobile = () => {
-  //     setIsMobile(window.innerWidth < 768);
-
-  //     if (window.innerWidth < 768) {
-  //       setIsExpanded(false);
-  //       if (chatInputContainer) {
-  //         chatInputContainer.style.left = isExpanded ? "80px" : "240px";
-  //       }
-  //     }
-  //   };
-
-  //   if (chatInputContainer) {
-  //     chatInputContainer.style.left = isExpanded ? "80px" : "240px";
-  //   }
-
-  //   checkIsMobile();
-  //   window.addEventListener("resize", checkIsMobile);
-  //   return () => window.removeEventListener("resize", checkIsMobile);
-  // }, []);
-
-  // Listen for window size changes -> sets isMobile
   useEffect(() => {
     const checkIsMobile = () => {
       setIsMobile(window.innerWidth < 1024);
@@ -165,11 +108,8 @@ export default function DashboardLayout({
     return () => window.removeEventListener("resize", checkIsMobile);
   }, []);
 
-  // Whenever isMobile / isMobileMenuOpen / isExpanded changes, fix the chat input 'left' style
   useEffect(() => {
     const chatInputContainer = document.getElementById("chat-input-container");
-
-    // console.log("chatInputContainer", chatInputContainer);
 
     if (chatInputContainer) {
       if (isMobile) {
@@ -252,35 +192,12 @@ export default function DashboardLayout({
     ));
   }, [pathname, isExpanded, isMobile]);
 
-  // const mainRef = useRef<HTMLDivElement>(null);
-
-  // const scrollMainToBottom = () => {
-  //   if (!mainRef.current) return;
-  //   mainRef.current.scrollTo({
-  //     top: mainRef.current.scrollHeight,
-  //     behavior: "smooth",
-  //   });
-  // };
-
-  // useEffect(() => {
-  //   scrollMainToBottom();
-  // }, []);  
-
   const sidebarContent = (
     <>
       <div
         className={`flex items-center justify-between p-4 ${isExpanded ? "flex-row" : "flex-col"
           } `}
       >
-        {/* <motion.h1
-          className="text-xl font-bold text-orange-500 whitespace-nowrap overflow-hidden"
-          // animate={{
-          //   opacity: isExpanded ? 1 : 0,
-          //   width: isExpanded ? "auto" : 0,
-          // }}
-          transition={{ duration: 0.2 }}
-        >
-        </motion.h1> */}
 
         {isExpanded ? (
           <div className="max-w-[150px]">
@@ -334,30 +251,6 @@ export default function DashboardLayout({
                 <div className="overflow-auto max-h-[41vh] space-y-3 scrollbar-hide">
                   {contracts.map((contract, index) => (
                     <div key={index}>
-                      {/* <Button
-                     variant={contractId === index ? "default" : "outline"}
-                     onClick={() => changeContract(index)}
-                     className="w-full justify-between"
-                   >
-                     {contract.name}
-                     <TooltipProvider>
-                       <Tooltip>
-                         <TooltipTrigger asChild>
-                           <Button
-                             className="h-6 w-2 text-muted-foreground hover:text-destructive"
-                             onClick={(e) => {
-                               e.stopPropagation();
-                               deleteContract(index);
-                             }}
-                             variant="ghost"
-                           >
-                             <Trash2 className="h-4 w-4 text-red-600" />
-                           </Button>
-                         </TooltipTrigger>
-                         <TooltipContent>Delete Contract</TooltipContent>
-                       </Tooltip>
-                     </TooltipProvider>
-                   </Button> */}
                       <Button
                         variant={contractId === index ? "default" : "outline"}
                         onClick={() => changeContract(index)}
@@ -406,32 +299,6 @@ export default function DashboardLayout({
           </>
         ) : null}
       </nav>
-      {/* <div className="p-4 border-t border-gray-200 dark:border-gray-700">
-        <motion.div
-          className={`flex items-center ${
-            isExpanded || isMobile ? "space-x-3" : "justify-center"
-          }`}
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.2 }}
-        >
-          {(isExpanded || isMobile) && (
-            <motion.div
-              initial={{ opacity: 0, width: 0 }}
-              animate={{ opacity: 1, width: "auto" }}
-              transition={{ duration: 0.2 }}
-              className="overflow-hidden"
-            >
-              <p className="font-semibold text-sm whitespace-nowrap">
-                {currentUser?.name}
-              </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                {currentUser?.email}
-              </p>
-            </motion.div>
-          )}
-        </motion.div>
-      </div> */}
     </>
   );
 
@@ -484,23 +351,6 @@ export default function DashboardLayout({
           </div>
           <div className="flex items-center justify-end space-x-4">
             <ConnectButton />
-            {/* <button
-              onClick={toggleDarkMode}
-              className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
-            >
-              {isDarkMode ? (
-                <Sun size={20} className="text-yellow-400" />
-              ) : (
-                <Moon size={20} className="text-gray-600" />
-              )}
-            </button>
-            <button className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200">
-              <HelpCircle
-                size={20}
-                className="text-gray-600 dark:text-gray-400"
-              />
-            </button> */}
-            {/* <Avatar /> */}
           </div>
         </div>
         <div
@@ -509,9 +359,6 @@ export default function DashboardLayout({
             : ""
             } px-4 pb-4 md:px-8`}
         >
-          {/* <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 text-gray-800 dark:text-white">
-            <p className="text-xl">Your main content goes here.</p>
-          </div> */}
           {children}
         </div>
       </main>

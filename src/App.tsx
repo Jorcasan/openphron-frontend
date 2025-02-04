@@ -1,7 +1,6 @@
 import React from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
-import Header from "./smartcontract-builder/components/header";
 import Dashboard from "./smartcontract-builder/pages/dashboard";
 import OracleList from "./AImarketplace/pages/oracleLists";
 import MainPage from "./smartcontract-builder/pages/mainPage";
@@ -40,12 +39,3 @@ const App: React.FC = () => {
 };
 
 export default App;
-
-// const Layout = ({ children }: { children: React.ReactNode }) => {
-//   return (
-//     <>
-//       {/* <Header /> */}
-//       <>{children}</>
-//     </>
-//   );
-// };
