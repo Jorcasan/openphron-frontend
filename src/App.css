@@ -38,3 +38,26 @@ body {
 :hover::-webkit-scrollbar-thumb {
   background-color: rgba(0, 0, 0, 0.3);
 }
+
+.typewriter-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  display: flex;
+}
+
+.typewriter-text::after {
+  content: "|";
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
