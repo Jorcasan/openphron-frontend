@@ -58,7 +58,6 @@ const useContract = () => {
       update({ isLoading: true });
       let data = {
         userAddress: address,
-
         initMessage: idea,
       };
       let contract = await serverProvider.createContract(data);
@@ -200,16 +199,15 @@ const useContract = () => {
     update({ isFinalStep: true });
   };
 
-  const deleteContract = async (id) => {
+  const deleteContract = async (id: number = state.contractId) => {
     try {
-      if (!window.confirm("Are sure you want to delete?")) return;
+      console.log("id: ", id);
       let _id = state.contracts[id]._id;
       const result = await serverProvider.deleteContract(_id);
-
       checkError(result);
-
       update({ contractId: id > 0 ? id - 1 : 0 });
       await updateContracts(address);
+
     } catch (error: any) {
       console.log("deleteContractError: ", error.message);
     }

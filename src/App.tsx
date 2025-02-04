@@ -1,5 +1,6 @@
 import React from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import "@rainbow-me/rainbowkit/styles.css";
 
 import Header from "./smartcontract-builder/components/header";
 import Dashboard from "./smartcontract-builder/pages/dashboard";
@@ -11,10 +12,9 @@ import Subscriptions from "./AImarketplace/pages/subscriptions";
 import ContractContextProvider from "./smartcontract-builder/context";
 import OracleContextProvider from "./AImarketplace/context";
 import Signature from "./smartcontract-builder/components/authentication";
-import "@rainbow-me/rainbowkit/styles.css";
-import "./App.css";
 import UpgradeModal from "./smartcontract-builder/pages/mainPage/component/upgrade";
 import DashboardLayout from "./components/shared/CustomLayout";
+import "./App.css";
 
 const App: React.FC = () => {
   return (

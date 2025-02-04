@@ -21,6 +21,7 @@ const useContracts = () => {
     update({ contractId: id, stepId: 0, isFinalStep: false });
   };
 
+
   const setIsUserActive = (bool: boolean) => {
     update({ isUserActive: bool });
   };
