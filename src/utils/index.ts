@@ -1,18 +1,22 @@
 import { toast } from 'react-toastify';
 
-export const checkError = (error: any) => {
-    if (error.verifyError) {
+export const checkError = (message: any, isCatchError: boolean = false) => {
+    if (message.verifyError) {
         createNotification("error", "Signature Error!, please try to sign again!");
-        throw new Error(error.verifyError);
+        throw new Error(message.verifyError);
     }
-    if (typeof error !== 'string') return false;
-    if (error.startsWith("Request") || error.startsWith("Network")) {
-        createNotification("error", "Server error, please try again later!");
-        throw new Error(error);
+    if (message.success) {
+        !message.success && createNotification("error", message.error);
+        throw new Error(message.error);
     }
-    if (error === "You must subscribe tokens!" || error === "Not enough tokens!" || error === "Subscribe already finished!") {
-        createNotification("warning", error);
-        throw new Error(error);
+    if (typeof message !== 'string') return false;
+    if (message.startsWith("Request") || message.startsWith("Network")) {
+        createNotification("warning", "Server error, please try again later!");
+        if (!isCatchError) throw new Error(message);
+    }
+    if (message === "You must subscribe tokens!" || message === "Not enough tokens!" || message === "Subscribe already finished!") {
+        createNotification("warning", message);
+        throw new Error(message);
     }
     return false;
 }

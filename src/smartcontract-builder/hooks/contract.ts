@@ -54,7 +54,6 @@ const useContract = () => {
         createNotification("error", "Please sign in!");
         return;
       }
-
       update({ isLoading: true });
       let data = {
         userAddress: address,
@@ -72,6 +71,7 @@ const useContract = () => {
       return contract;
     } catch (error: any) {
       update({ isLoading: false, isUserActive: true });
+      checkError(error.message, true);
       console.log("createContractError: ", error.message);
     }
   };
@@ -111,10 +111,11 @@ const useContract = () => {
       _addMessage(stepId, botResponse.responseMessage);
       await getToken();
       await updateContracts(address);
-      
+
       return botResponse.responseMessage ? true : false;
     } catch (error: any) {
       update({ isLoading: false, isUserActive: true });
+      checkError(error.message, true);
       console.log("sendMessageError: ", error.message);
     }
   };
@@ -149,7 +150,7 @@ const useContract = () => {
         state.stepId + 1,
         true
       );
-      
+
       update({ stepId: state.stepId + 1 });
       update({ isLoading: false, isUserActive: !response });
     } catch (error: any) {
@@ -207,7 +208,6 @@ const useContract = () => {
       checkError(result);
       update({ contractId: id > 0 ? id - 1 : 0 });
       await updateContracts(address);
-
     } catch (error: any) {
       console.log("deleteContractError: ", error.message);
     }
@@ -217,10 +217,12 @@ const useContract = () => {
     try {
       if (!contractCode) return null;
       let reply = await serverProvider.compileContract(contractCode);
+      console.log("reply: ", reply);
       checkError(reply);
       return reply;
     } catch (error: any) {
       console.log("compile-contract-error: ", error.message);
+      checkError(error.message);
     }
   };
 
@@ -235,6 +237,7 @@ const useContract = () => {
       return reply;
     } catch (error: any) {
       console.log("test-error: ", error.message);
+      checkError(error.message);
     }
   };
 

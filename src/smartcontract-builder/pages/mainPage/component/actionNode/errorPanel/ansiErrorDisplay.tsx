@@ -42,7 +42,7 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
 
         const typeWriter = () => {
             if (currentIndex < cleanedError.length && isTyping) {
-                const chunkSize = 200;
+                const chunkSize = 50;
                 const nextIndex = Math.min(currentIndex + chunkSize, cleanedError.length);
                 setDisplayText(cleanedError.slice(0, nextIndex));
                 currentIndex = nextIndex;

@@ -50,11 +50,12 @@ const ChatMessage = ({ message, isTypingMessage }: { message: Message, isTypingM
       cleanTypingMessage();
 
       setTimeout(() => {
-        setIsTyping(false)
+        setIsTyping(false);
         update({ isLoading: false });
       }, 5000);
     }
   }, [isTypingMessage]);
+
   return (
     <div
       className={`chat-message ${message?.role === "user"
@@ -64,7 +65,7 @@ const ChatMessage = ({ message, isTypingMessage }: { message: Message, isTypingM
     >
       <div className="message-content px-4 py-1">
         {isTyping ? (<div>isThinking...</div>) : (
-          <ContentViewer content={message?.content} />
+          <ContentViewer content={message?.content} isTypingMessage={isTypingMessage} />
         )}
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
@@ -8,8 +8,14 @@ import AnsiToHtml from "ansi-to-html";
 import { formatText, generateChartCode, parseMessage } from "../../utils";
 import "./index.scss";
 
-const ContentViewer = ({ content }: { content: any }) => {
+interface ContentViewerProps {
+  content: any;
+  isTypingMessage?: boolean;
+}
+
+const ContentViewer = ({ content, isTypingMessage = false }: ContentViewerProps) => {
   const [copySuccess, setCopySuccess] = useState<boolean>(false);
+  const [displayText, setDisplayText] = useState("");
 
   const outputRef = useRef<HTMLDivElement>(null);
 
@@ -38,6 +44,25 @@ const ContentViewer = ({ content }: { content: any }) => {
       console.error("Error:", error);
     }
   };
+
+  useEffect(() => {
+    if (!isTypingMessage || !content) return;
+    let currentIndex = 0;
+
+    const typeWriter = () => {
+      if (currentIndex < parseContent.length) {
+        const chunkSize = 5;
+        const nextIndex = Math.min(currentIndex + chunkSize, parseContent.length);
+        setDisplayText(parseContent.slice(0, nextIndex));
+        currentIndex = nextIndex;
+        setTimeout(typeWriter, 5);
+      } else {
+
+      }
+    };
+    setDisplayText("");
+    typeWriter();
+  }, [content])
 
   return (
     // max-h-[360px]
