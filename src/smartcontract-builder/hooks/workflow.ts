@@ -6,11 +6,11 @@ import { checkError } from "utils";
 const useWorkflow = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
 
-    const updateWorkflow = async (address?: string | undefined) => {
+    const updateWorkflow = async () => {
         try {
-            if (!address) throw new Error("Address cannot be empty");
+            if (!state.isAuth) throw new Error("Please sign in!");
             const workflows: Workflow[] | any = await serverProvider.getWorkflows();
-            checkError(workflows);
+            // checkError(workflows);
             update({ workflows });
         } catch (error: any) {
             update({ workflows: [] });

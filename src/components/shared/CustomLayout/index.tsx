@@ -53,6 +53,7 @@ import {
 } from "../../../components/ui/tooltip";
 import phronEyeSrc from "../../../assets/phron-eye.png";
 import { formatText } from "../../../smartcontract-builder/utils";
+import { createNotification } from "utils";
 
 const titles = {
   "/dashboard": "Dashboard",
@@ -77,7 +78,6 @@ export default function DashboardLayout({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const { address } = useAccount();
-  const [isOpen, setIsOpen] = useState(false);
   const { updateContracts } = useContracts();
   const { updateOracles, updateSomeOracle } = useOracles();
   const { updateQuestions } = useQuestions();
@@ -96,26 +96,25 @@ export default function DashboardLayout({
 
   useEffect(() => {
     getSignature();
-    
+
     if (address) {
-      saveAddress(address);
       getToken();
     }
     if (!isAuth) {
       navigator("/");
-    } else {
     }
-  }, [isAuth, address]);
-  
-  useEffect(() => {
-    updateContracts(address);
-    updateOracles(address);
-    updateSomeOracle(address);
-    updateQuestions(address);
-    updateWorkflow(address);
-    console.log("All data updated!");
-  }, [timer, address]);
 
+  }, [isAuth, address]);
+
+  useEffect(() => {
+    saveAddress(address);
+    if (!isAuth) return;
+    updateContracts();
+    updateOracles();
+    updateSomeOracle();
+    updateQuestions();
+    updateWorkflow();
+  }, [isAuth, timer, address]);
 
   // const toggleSidebar = () => {
   //   const chatInputContainer = document.getElementById("chat-input-container");
@@ -220,10 +219,8 @@ export default function DashboardLayout({
     return navItems.map((item) => (
       <Link key={item.id} to={item.href}>
         <motion.div
-          className={`flex items-center space-x-3 mx-3 my-1 px-3 py-2 rounded-md text-sm transition-colors duration-200 ${
-            isExpanded || isMobile ? "" : "justify-center"
-          } ${
-            pathname === item.href
+          className={`flex items-center space-x-3 mx-3 my-1 px-3 py-2 rounded-md text-sm transition-colors duration-200 ${isExpanded || isMobile ? "" : "justify-center"
+            } ${pathname === item.href
               ? "bg-[#e5e5ff] text-primary"
               : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
             }`}
@@ -462,9 +459,8 @@ export default function DashboardLayout({
       )}
       <main
         ref={mainRef}
-        className={`${
-          isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
-        } flex-1 bg-[#E5E5FF] dark:bg-gray-900`}
+        className={`${isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
+          } flex-1 bg-[#E5E5FF] dark:bg-gray-900`}
       >
         <div
           className="sticky top-0 z-10 bg-[#E5E5FF] dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-center"
@@ -519,19 +515,19 @@ export default function DashboardLayout({
           {children}
         </div>
       </main>
-      {/* <AnimatePresence>
-        {isMobile && isMobileMenuOpen && (
-          <motion.div
-            initial={{ x: "-100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "-100%" }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed inset-y-0 left-0 w-64 bg-white dark:bg-gray-800 text-gray-800 dark:text-white border-r border-gray-200 dark:border-gray-700 flex flex-col z-20"
-          >
-            {sidebarContent}
-          </motion.div>
-        )}
-      </AnimatePresence> */}
+      {/* <AnimatePresence> */}
+      {isMobile && isMobileMenuOpen && (
+        <motion.div
+          initial={{ x: "-100%" }}
+          animate={{ x: 0 }}
+          exit={{ x: "-100%" }}
+          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          className="fixed inset-y-0 left-0 w-64 bg-white dark:bg-gray-800 text-gray-800 dark:text-white border-r border-gray-200 dark:border-gray-700 flex flex-col z-20"
+        >
+          {sidebarContent}
+        </motion.div>
+      )}
+      {/* </AnimatePresence> */}
       {isMobile && isMobileMenuOpen && (
         <div
           className="fixed inset-0 bg-black bg-opacity-50 z-10"
