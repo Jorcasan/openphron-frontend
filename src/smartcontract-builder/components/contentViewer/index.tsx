@@ -61,7 +61,7 @@ const ContentViewer = ({ content }: { content: any }) => {
                   <span>Copied!</span>
                 </div>
               )}
-              <div key={index} style={{ margin: "0.5rem 0" }} ref={outputRef}>
+              <div key={index} ref={outputRef}>
                 <SyntaxHighlighter language="javascript" style={vscDarkPlus}>
                   {part.content}
                 </SyntaxHighlighter>
@@ -73,7 +73,7 @@ const ContentViewer = ({ content }: { content: any }) => {
         const htmlContent = ansiToHtml.toHtml(formatText(part.content));
 
         return (
-          <div key={index} style={{ margin: "0.5rem 0" }}>
+          <div key={index}>
             <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
           </div>
         );
