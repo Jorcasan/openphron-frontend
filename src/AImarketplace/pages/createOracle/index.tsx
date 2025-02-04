@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 import useOracles from "../../hooks/useOracles";
 import Sidebar from "./components/sidebar";

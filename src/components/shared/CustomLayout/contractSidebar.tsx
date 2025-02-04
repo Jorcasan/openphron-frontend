@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { MoreVertical, Plus } from "lucide-react";
+import { Menu, MenuItem, IconButton } from "@mui/material";
+import { Edit, Delete } from "@mui/icons-material";
+
 import {
     Tooltip,
     TooltipContent,
     TooltipProvider,
     TooltipTrigger,
 } from "../../../components/ui/tooltip";
-import { MoreVertical, Plus } from "lucide-react";
-import { Menu, MenuItem, IconButton } from "@mui/material";
-import { Edit, Delete } from "@mui/icons-material";
-
 import { Button } from "../../../components/ui/button";
 import phronEyeSrc from "../../../assets/phron-eye.png";
 import { formatText } from "../../../smartcontract-builder/utils";
@@ -37,7 +37,6 @@ function ContractSidebar() {
     };
 
     const handleRenameContract = () => {
-        // Implement rename functionality here
         handleMenuClose();
     };
 

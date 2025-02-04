@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { useGlobalContext } from "../context";
 import serverProvider from "../service/serverProvider";
-import { checkError } from "utils";
 
 const useQuestions = () => {
     const { state, update } = useGlobalContext() as OracleContextValue;
@@ -12,7 +11,6 @@ const useQuestions = () => {
     const updateQuestions = async (): Promise<void> => {
         try {
             const questions = await serverProvider.getQuestions();
-            // checkError(questions);
             update({ questions });
         } catch (error: any) {
             update({ questions: [] });
@@ -24,7 +22,6 @@ const useQuestions = () => {
         if (!oracleId) {
             throw new Error("Oracle ID cannot be empty");
         }
-
         return state.questions.filter((question: Question) => question.oracleId === oracleId);
     };
 

@@ -1,6 +1,5 @@
 import "./index.scss"
 
-
 const TextField = ({ value, onChange, label, type, tagType }: any) => {
     const renderField = () => {
         switch (tagType) {

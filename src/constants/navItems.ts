@@ -1,4 +1,4 @@
-import { FileText, Home, Library, Plus, Send, Triangle } from "lucide-react";
+import { FileText, Home, Library, Send, Triangle } from "lucide-react";
 
 export const navItems = [
   {
