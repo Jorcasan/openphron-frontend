@@ -42,13 +42,12 @@ body {
 .typewriter-text {
   white-space: pre-wrap;
   word-break: break-word;
-  display: flex;
 }
 
-.typewriter-text::after {
+/* .typewriter-text::after {
   content: "|";
   animation: blink 0.7s infinite;
-}
+} */
 
 @keyframes blink {
   0% {
