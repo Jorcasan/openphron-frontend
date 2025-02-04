@@ -16,7 +16,7 @@ const Steps = () => {
   }, [workflow]);
 
   return (
-    <div className="container w-full pt-14 md:pt-0 pb-3 place-content-center flex overflow-auto ">
+    <div className="container w-full pt-14 md:pt-0 pb-3 place-content-center flex overflow-auto" id="steps">
       {steps.map((step: string, index: number) => (
         <div className="flex gap-3 items-center w-full" key={index}>
           <Step

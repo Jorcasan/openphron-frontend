@@ -1,5 +1,3 @@
-import React from "react";
-
 import ChatHistory from "./chathistory";
 import ChatInput from "./chatinput";
 import useContract from "../../../../hooks/contract";
