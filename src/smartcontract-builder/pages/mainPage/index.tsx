@@ -17,8 +17,7 @@ import useContracts from "../../hooks/contracts";
 const MainPage = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;
   const { isFinalStep, results } = useContract();
-  const { upgradeModalVisible, openUpgradeModal, closeUpgradeModal } =
-    useCost();
+  const { upgradeModalVisible, openUpgradeModal, closeUpgradeModal } = useCost();
 
   const { contracts } = useContracts();
 

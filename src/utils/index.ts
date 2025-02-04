@@ -6,7 +6,7 @@ export const checkError = (error: any) => {
         throw new Error(error.verifyError);
     }
     if (typeof error !== 'string') return false;
-    if (error.startsWith("Request")) {
+    if (error.startsWith("Request") || error.startsWith("Network")) {
         createNotification("error", "Server error, please try again later!");
         throw new Error(error);
     }
