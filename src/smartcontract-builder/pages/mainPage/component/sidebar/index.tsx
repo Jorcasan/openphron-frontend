@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Trash2, Plus, MenuIcon } from "lucide-react";
+
 import {
   Tooltip,
   TooltipContent,
@@ -20,11 +21,9 @@ import useContract from "../../../../hooks/contract";
 import useContracts from "../../../../hooks/contracts";
 import phronEyeSrc from "../../../../../assets/phron-eye.png";
 import { formatText } from "../../../../utils";
-import DeleteModal from "./deleteModal";
 
 const SideBar = () => {
   const { contractId, contracts, changeContract } = useContracts();
-  const { deleteContract } = useContract();
 
   const [isOpen, setIsOpen] = useState(false);
   const [isDeleteModalVisible, setDeleteModalVisible] = useState(false);
@@ -32,7 +31,6 @@ const SideBar = () => {
   const handleDeleteContract = async () => {
     console.log("isDeleteModalVisible", isDeleteModalVisible)
     setDeleteModalVisible(true);
-    // await deleteContract(id);
   };
 
   return (

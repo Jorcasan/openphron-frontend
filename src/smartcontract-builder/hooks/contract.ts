@@ -7,7 +7,7 @@ import useContracts from "./contracts";
 import useWorkflow from "./workflow";
 import useCost from "./cost";
 import { tokenize } from "../utils";
-import { checkError, createNotification, showNotification } from "utils";
+import { checkError, createNotification } from "utils";
 import useTypeWriterEffect from "./typewriter";
 
 const useContract = () => {
@@ -62,7 +62,6 @@ const useContract = () => {
       };
       let contract = await serverProvider.createContract(data);
       checkError(contract);
-      // typeWriteEffect
       updateTypingMessage(contract._id, 0, 1);
 
       _addContract(contract);
@@ -91,7 +90,6 @@ const useContract = () => {
         createNotification("error", "No contract found.");
         return;
       }
-      // cost management
       if (state.total_token < tokenize(message)) {
         update({ isUpgradeModalVisible: true });
         return false;
@@ -105,7 +103,6 @@ const useContract = () => {
       const data = { _id, stepId, content: message };
       const botResponse = await serverProvider.sendMessage(data);
       checkError(botResponse)
-      // typeWriteEffect
       updateTypingMessage(_id, stepId, isApprove ? 1 : currentMessages?.history.length);
 
       _addMessage(stepId, botResponse.responseMessage);
@@ -171,7 +168,6 @@ const useContract = () => {
       console.log("saveResultError: ", error.message);
     }
   };
-
 
   const changeStepId = (id: number) => {
     if (!currentContract) {
@@ -256,4 +252,5 @@ const useContract = () => {
     testContract,
   };
 };
+
 export default useContract;

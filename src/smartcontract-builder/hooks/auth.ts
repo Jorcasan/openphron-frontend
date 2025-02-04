@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { ContractContext } from "../context";
 import { useEthersSigner } from "utils/useSigner";
 import { useAccount } from "wagmi";
@@ -11,13 +11,11 @@ const useAuth = () => {
 
   const getSignature = () => {
     if (!address) {
-      // createNotification("warning", "Please connect your wallet!");
       update({ isAuth: false });
       return;
     }
     const _signature = localStorage.getItem(address);
     if (!_signature) {
-      // createNotification("error", "Please sign in!");
       update({ isAuth: false });
       return;
     }

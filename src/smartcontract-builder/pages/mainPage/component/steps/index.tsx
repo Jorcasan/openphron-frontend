@@ -1,13 +1,11 @@
-import React, { useMemo, useState, useCallback } from "react";
+import { useMemo } from "react";
 import { CheckIcon } from "lucide-react";
 
 import useContract from "../../../../hooks/contract";
 import useWorkflow from "../../../../hooks/workflow";
 import "./index.scss";
-import { createNotification } from "utils";
 
 const Steps = () => {
-  const { isFinalStep } = useContract() as UseContractReturn;
   const { workflow } = useWorkflow() as UseWorkflowReturn;
 
   const steps: any = useMemo(() => {

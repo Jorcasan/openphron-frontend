@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { AlertTriangle, CheckCircle, Code, ChevronDown, ChevronUp } from 'lucide-react';
 import LoadingButton from 'smartcontract-builder/components/buttons';
 import AnsiToHtml from "ansi-to-html";

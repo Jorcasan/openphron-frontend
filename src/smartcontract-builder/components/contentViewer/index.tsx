@@ -12,7 +12,6 @@ const ContentViewer = ({ content }: { content: any }) => {
   const [copySuccess, setCopySuccess] = useState<boolean>(false);
 
   const outputRef = useRef<HTMLDivElement>(null);
-
   const parseContent = parseMessage(content);
 
   const handleCopyCode = (chartData: string): void => {
@@ -40,7 +39,6 @@ const ContentViewer = ({ content }: { content: any }) => {
   };
 
   return (
-    // max-h-[360px]
     <div className="overflow-auto">
       {parseContent.map((part, index) => {
         if (part.type === "code") {
