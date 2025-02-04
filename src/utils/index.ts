@@ -5,10 +5,6 @@ export const checkError = (message: any, isCatchError: boolean = false) => {
         createNotification("error", "Signature Error!, please try to sign again!");
         throw new Error(message.verifyError);
     }
-    if (message.success) {
-        !message.success && createNotification("error", message.error);
-        throw new Error(message.error);
-    }
     if (typeof message !== 'string') return false;
     if (message.startsWith("Request") || message.startsWith("Network")) {
         createNotification("warning", "Server error, please try again later!");

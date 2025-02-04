@@ -213,12 +213,11 @@ const useContract = () => {
     try {
       if (!contractCode) return null;
       let reply = await serverProvider.compileContract(contractCode);
-      console.log("reply: ", reply);
       checkError(reply);
       return reply;
     } catch (error: any) {
       console.log("compile-contract-error: ", error.message);
-      checkError(error.message);
+      checkError(error.message, true);
     }
   };
 
@@ -229,11 +228,11 @@ const useContract = () => {
         testCode,
         contractCode
       );
-      checkError(reply);
+      // checkError(reply);
       return reply;
     } catch (error: any) {
       console.log("test-error: ", error.message);
-      checkError(error.message);
+      checkError(error.message, true);
     }
   };
 
