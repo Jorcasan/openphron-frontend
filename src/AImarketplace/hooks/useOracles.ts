@@ -3,7 +3,6 @@ import { useGlobalContext } from "../context";
 import { marketplaceContract } from "../blockchain";
 import serverProvider from "../service/serverProvider";
 import { useEthersSigner } from "../../utils/useSigner";
-import { checkError } from "utils";
 
 const useOracles = () => {
     const { state, update } = useGlobalContext() as OracleContextValue;

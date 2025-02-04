@@ -21,7 +21,6 @@ export const checkError = (message: any, isCatchError: boolean = false) => {
     return false;
 }
 
-
 export const requestNotificationPermission = async () => {
     if (Notification.permission !== "granted") {
         await Notification.requestPermission();
@@ -60,4 +59,3 @@ export const createNotification = (type: string, message: string) => {
             break;
     }
 };
-

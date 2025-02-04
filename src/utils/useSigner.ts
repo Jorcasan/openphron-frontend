@@ -1,5 +1,4 @@
 import { providers } from "ethers"
-import { useMemo } from "react"
 import { Config, useConnectorClient } from "wagmi"
 
 export const clientToSigner = (client: any): any => {

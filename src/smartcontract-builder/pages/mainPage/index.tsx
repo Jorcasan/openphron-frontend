@@ -1,17 +1,14 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef } from "react";
 
 import { ContractContext } from "../../context";
 import useContract from "../../hooks/contract";
-import Loader from "../../components/loader";
 import ResultPage from "./component/result";
-import SideBar from "./component/sidebar";
 import Steps from "./component/steps";
 import Chat from "./component/chat";
 import "./index.scss";
 import UpgradeModal from "./component/upgrade";
 import useCost from "../../hooks/cost";
-import { Button } from "../../../components/ui/button";
-import { FileText, PlusCircle } from "lucide-react";
+import { FileText } from "lucide-react";
 import useContracts from "../../hooks/contracts";
 
 const MainPage = () => {

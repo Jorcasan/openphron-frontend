@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import AnsiToHtml from "ansi-to-html";
 import { Copy, Loader, StopCircle } from "lucide-react";
 import { Button } from "@mui/material";

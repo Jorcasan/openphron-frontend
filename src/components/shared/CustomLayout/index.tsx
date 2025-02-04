@@ -1,43 +1,23 @@
 import React, {
-  useCallback,
-  useContext,
   useEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
-  Home,
-  Layers,
-  Users,
-  BarChart2,
-  Settings,
-  HelpCircle,
-  Moon,
-  Sun,
   Menu,
-  Plus,
-  Trash2,
 } from "lucide-react";
 import { navItems } from "../../../constants/navItems";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
-import { MenuIcon } from "lucide-react";
 import { useAccount } from "wagmi";
-import {
-  Sheet,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from "../../../components/ui/sheet";
 import { Logo } from "../../../components/ui/logo";
 import useWorkflow from "../../../smartcontract-builder/hooks/workflow";
 import useContracts from "../../../smartcontract-builder/hooks/contracts";
-import useContract from "../../../smartcontract-builder/hooks/contract";
 import useOracles from "../../../AImarketplace/hooks/useOracles";
 import useQuestions from "../../../AImarketplace/hooks/useQuestions";
 import useTimer from "../../../utils/useTimer";
@@ -80,8 +60,6 @@ export default function DashboardLayout({
 
   const mainRef = useRef<HTMLDivElement>(null);
 
-  const { contractId, contracts, changeContract } = useContracts();
-  const { deleteContract } = useContract();
   const { isAuth } = useAuth();
   const navigator = useNavigate();
 
@@ -160,8 +138,6 @@ export default function DashboardLayout({
   useEffect(() => {
     const chatInputContainer = document.getElementById("chat-input-container");
 
-    // console.log("chatInputContainer", chatInputContainer);
-
     if (chatInputContainer) {
       if (isMobile) {
         chatInputContainer.style.left = isMobileMenuOpen ? "0px" : "0px";
@@ -176,8 +152,6 @@ export default function DashboardLayout({
       const chatInputContainer = document.getElementById(
         "chat-input-container"
       );
-
-      // console.log("chatInputContainer", chatInputContainer);
 
       if (chatInputContainer) {
         if (isMobile) {

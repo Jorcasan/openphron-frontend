@@ -18,7 +18,6 @@ const ContentViewer = ({ content, isTypingMessage = false }: ContentViewerProps)
   const [displayText, setDisplayText] = useState("");
 
   const outputRef = useRef<HTMLDivElement>(null);
-
   const parseContent = parseMessage(content);
 
   const handleCopyCode = (chartData: string): void => {
@@ -65,7 +64,6 @@ const ContentViewer = ({ content, isTypingMessage = false }: ContentViewerProps)
   }, [content])
 
   return (
-    // max-h-[360px]
     <div className="overflow-auto">
       {parseContent.map((part, index) => {
         if (part.type === "code") {
@@ -86,7 +84,7 @@ const ContentViewer = ({ content, isTypingMessage = false }: ContentViewerProps)
                   <span>Copied!</span>
                 </div>
               )}
-              <div key={index} style={{ margin: "0.5rem 0" }} ref={outputRef}>
+              <div key={index} ref={outputRef}>
                 <SyntaxHighlighter language="javascript" style={vscDarkPlus}>
                   {part.content}
                 </SyntaxHighlighter>
@@ -98,7 +96,7 @@ const ContentViewer = ({ content, isTypingMessage = false }: ContentViewerProps)
         const htmlContent = ansiToHtml.toHtml(formatText(part.content));
 
         return (
-          <div key={index} style={{ margin: "0.5rem 0" }}>
+          <div key={index}>
             <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
           </div>
         );

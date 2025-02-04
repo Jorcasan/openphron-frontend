@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 
 import { ContractContext } from '../context';
 import { useEthersSigner } from '../../utils/useSigner';
@@ -8,7 +8,7 @@ import { showNotification } from 'utils';
 const useCost = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
     const signer: any = useEthersSigner();
-    const reduceTokens = async (token) => {
+    const reduceTokens = async (token: number) => {
         try {
             const respose = await serverProvider.reduceTokens(token);
             return respose.remainingTokens;
@@ -22,13 +22,12 @@ const useCost = () => {
             const response = await serverProvider.getToken();
             if (!response) return;
             let token = response.remainingTokens;
-            // update({ total_token: token });
         } catch (error: any) {
             console.log("getToken-Error:", error.message)
         }
     }
 
-    const subscribeToken = async (id) => {
+    const subscribeToken = async (id: string) => {
         try {
             await transferEther(id);
             const response = await serverProvider.subscribeToken(id);
@@ -39,7 +38,7 @@ const useCost = () => {
         }
     }
 
-    const transferEther = async (id) => {
+    const transferEther = async (id: string) => {
         try {
             console.log("transfer start!");
             // if (!process.env.REACT_APP_AMOUNT) return;
@@ -92,7 +91,6 @@ const useCost = () => {
         closeUpgradeModal,
         reduceToken
     }
-
 }
 
 export default useCost;

@@ -1,13 +1,11 @@
-import React, { useMemo, useState, useCallback } from "react";
+import { useMemo } from "react";
 import { CheckIcon } from "lucide-react";
 
 import useContract from "../../../../hooks/contract";
 import useWorkflow from "../../../../hooks/workflow";
 import "./index.scss";
-import { createNotification } from "utils";
 
 const Steps = () => {
-  const { isFinalStep } = useContract() as UseContractReturn;
   const { workflow } = useWorkflow() as UseWorkflowReturn;
 
   const steps: any = useMemo(() => {
@@ -16,7 +14,7 @@ const Steps = () => {
   }, [workflow]);
 
   return (
-    <div className="container w-full pt-14 md:pt-0 pb-3 place-content-center flex overflow-auto ">
+    <div className="container w-full pt-14 md:pt-0 pb-3 place-content-center flex overflow-auto" id="steps">
       {steps.map((step: string, index: number) => (
         <div className="flex gap-3 items-center w-full" key={index}>
           <Step
@@ -89,7 +87,7 @@ const FinalStep = ({ stepId }: { stepId: number }) => {
       >
         0{stepNumber}
       </div>
-      <span className="text-[11px] sm:text-sm">RESULT</span>
+      <span className="text-[10px] sm:text-xs uppercase tracking-wider">result</span>
     </div>
   );
 };

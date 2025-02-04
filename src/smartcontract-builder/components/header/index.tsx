@@ -47,7 +47,6 @@ const Header: React.FC = () => {
     } else {
       navigate('/');
     }
-
   }, [address]);
 
   useEffect(() => {
