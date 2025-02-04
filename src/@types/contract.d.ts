@@ -9,10 +9,15 @@ interface ContractState {
     workflowId: number;
     isLoading: boolean;
     isUserActive: boolean;
-    isUpgradeModalVisible: boolean; 
+    isUpgradeModalVisible: boolean;
     someOracles: Oracle[];
     total_token: number;
-    isAuth:boolean
+    isAuth: boolean,
+    newTypingMessage?: {
+        contractId: string,
+        stepId: number,
+        index: number
+    }
 }
 
 interface DeployedContract {
