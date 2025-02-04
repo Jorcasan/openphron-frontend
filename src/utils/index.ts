@@ -1,4 +1,5 @@
 export const checkError = (error: any) => {
+
     if (error.verifyError) {
         showNotification("Signature Error!", `${error.verifyError}\n please try to sign again!`);
         throw new Error(error.verifyError);

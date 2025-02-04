@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { ContractContext } from "../context";
 import { useEthersSigner } from "utils/useSigner";
 import { useAccount } from "wagmi";
+import { showNotification } from "./../../utils";
 
 const useAuth = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;
@@ -43,7 +44,7 @@ const useAuth = () => {
       update({ isAuth: true });
     } catch (error: any) {
       console.error("Error signing message:", error.message);
-      alert(error.message);
+      showNotification("signature",error.message);
     }
   };
 
