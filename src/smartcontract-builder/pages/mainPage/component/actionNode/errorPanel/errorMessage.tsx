@@ -40,7 +40,6 @@ const ErrorMessage = (props: ErrorMessageProps) => {
                 </div>
                 <div className="message-text">
                     <h4>{isCompileError ? 'Compilation' : 'Test'} {hasError ? 'Failed' : 'Passed'}</h4>
-
                     <div
                         className="details-toggle"
                         onClick={toggleDetails}

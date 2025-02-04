@@ -66,8 +66,8 @@ function DeployContract(props: any) {
   };
 
   return (
-    <div className="deploy-contract bg-white text-black">
-      <div className="deploy-panel !bg-gray-200">
+    <div className="deploy-contract text-black">
+      <div className="deploy-panel">
         <h2 className="deploy-title">Contract Ready to Deploy</h2>
         <div className="deploy-content">
           <ConstructorInputs
