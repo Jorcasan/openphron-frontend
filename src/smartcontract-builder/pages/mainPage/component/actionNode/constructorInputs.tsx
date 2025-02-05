@@ -7,9 +7,9 @@ const ConstructorInputs = ({ constructorInfo, onInputChange }) => {
     <div className="constructor-inputs">
       {constructorInfo.map((item, index) => (
         <div className="each-input" key={index}>
-          <Label>{item.name}</Label>
+          <Label className="pb-2 text-lg">{item.name}</Label>
           <Input
-            className="p-4"
+            className="p-4 bg-white"
             key={index}
             placeholder={`input ${item.type} info`}
             onChange={(e) => onInputChange(index, e.target.value)}
