@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { MoreVertical, Plus } from "lucide-react";
+import { MoreVertical, Plus, Trash2 } from "lucide-react";
 import { Menu, MenuItem, IconButton } from "@mui/material";
 import { Edit, Delete } from "@mui/icons-material";
 
@@ -15,9 +15,12 @@ import phronEyeSrc from "../../../assets/phron-eye.png";
 import { formatText } from "../../../smartcontract-builder/utils";
 import useContracts from "../../../smartcontract-builder/hooks/contracts";
 import DeleteModal from "../../../smartcontract-builder/pages/mainPage/component/sidebar/deleteModal";
+import useContract from "../../../smartcontract-builder/hooks/contract";
+
 
 function ContractSidebar() {
     const { contracts, contractId, changeContract } = useContracts();
+    const { deleteContract } = useContract();
 
     const [isDeleteModalVisible, setDeleteModalVisible] = useState(false);
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -45,7 +48,7 @@ function ContractSidebar() {
             id="agent-sidebar"
             className="p-5 bg-white rounded-2xl lg:flex flex-col justify-center"
         >
-            <DeleteModal isOpen={isDeleteModalVisible} onClose={() => setDeleteModalVisible(false)} />
+            {/* <DeleteModal isOpen={isDeleteModalVisible} onClose={() => setDeleteModalVisible(false)} /> */}
             <div>
                 <div className="flex items-center gap-2 mb-4">
                     <img
@@ -60,15 +63,12 @@ function ContractSidebar() {
 
                 <div className="overflow-auto max-h-[41vh] space-y-3 scrollbar-hide">
                     {contracts.map((contract, index) => (
-                        <div
-                            key={index}
-                            className={`w-full flex justify-between items-center py-1 px-2 rounded-lg transition-colors duration-200 ${contractId === index ? "bg-blue-100" : "hover:bg-gray-100"
-                                }`}
+                        <Button
+                            variant={contractId === index ? "default" : "outline"}
+                            onClick={() => changeContract(index)}
+                            className="w-full justify-between"
                         >
                             <span
-                                onClick={() => changeContract(index)}
-                                className={`flex-grow cursor-pointer text-sm ${contractId === index ? "font-bold" : ""
-                                    }`}
                                 dangerouslySetInnerHTML={{
                                     __html: formatText(contract.name),
                                 }}
@@ -76,32 +76,78 @@ function ContractSidebar() {
                             <TooltipProvider>
                                 <Tooltip>
                                     <TooltipTrigger asChild>
-                                        <IconButton
-                                            onClick={(e) => handleMenuClick(index, e)}
-                                            aria-label="More options"
-                                            className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                                        <div
+                                            role="button"
+                                            tabIndex={0}
+                                            className="h-6 w-2 text-muted-foreground hover:text-destructive flex items-center justify-center"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                deleteContract();
+                                            }}
+                                            aria-label="Delete Contract"
                                         >
-                                            <MoreVertical className="h-4 w-4" />
-                                        </IconButton>
+                                            <Trash2 className="h-4 w-4 text-red-600" />
+                                        </div>
                                     </TooltipTrigger>
-                                    <TooltipContent>More Options</TooltipContent>
+                                    <TooltipContent>Delete Contract</TooltipContent>
                                 </Tooltip>
                             </TooltipProvider>
-                            <Menu
-                                anchorEl={anchorEl}
-                                open={Boolean(anchorEl)}
-                                onClose={handleMenuClose}
-                            >
-                                <MenuItem onClick={handleRenameContract}>
-                                    <Edit fontSize="small" sx={{ mr: 1 }} />
-                                    Rename
-                                </MenuItem>
-                                <MenuItem onClick={handleDeleteContract}>
-                                    <Delete fontSize="small" sx={{ mr: 1 }} />
-                                    Delete
-                                </MenuItem>
-                            </Menu>
-                        </div>
+                        </Button>
+                        // <Button
+                        //     key={index}
+                        //     variant={contractId === index ? "default" : "outline"}
+                        //     size="sm"
+                        //     className={`w-full flex justify-between items-center py-1 px-2 rounded-lg transition-colors duration-200 ${contractId === index ? "bg-blue-100" : "hover:bg-gray-100"}`}
+                        // >
+                        //     <span
+                        //         onClick={() => changeContract(index)}
+                        //         className={`flex-grow cursor-pointer text-sm ${contractId === index ? "font-bold" : ""
+                        //             }`}
+                        //         dangerouslySetInnerHTML={{
+                        //             __html: formatText(contract.name),
+                        //         }}
+                        //     />
+                        //     <TooltipProvider>
+                        //         <Tooltip>
+                        //             <TooltipTrigger asChild>
+                        //                 <IconButton
+                        //                     onClick={(e) => handleMenuClick(index, e)}
+                        //                     aria-label="More options"
+                        //                     className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                        //                 >
+                        //                     <MoreVertical className="h-4 w-4" />
+                        //                 </IconButton>
+                        //             </TooltipTrigger>
+                        //             <TooltipContent>More Options</TooltipContent>
+                        //         </Tooltip>
+                        //     </TooltipProvider>
+                        //     <Menu
+                        //         anchorEl={anchorEl}
+                        //         open={Boolean(anchorEl)}
+                        //         onClose={handleMenuClose}
+                        //         sx={{
+                        //             '& .MuiPaper-root': {
+                        //                 backgroundColor: '#f0f0f0',
+                        //                 boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.1)',
+                        //                 borderRadius: '8px',
+                        //             },
+                        //             '& .MuiMenuItem-root': {
+                        //                 '&:hover': {
+                        //                     backgroundColor: '#e0e0e0',
+                        //                 },
+                        //             },
+                        //         }}
+                        //     >
+                        //         <MenuItem onClick={handleRenameContract}>
+                        //             <Edit fontSize="small" sx={{ mr: 1 }} />
+                        //             Rename
+                        //         </MenuItem>
+                        //         <MenuItem onClick={handleDeleteContract}>
+                        //             <Delete fontSize="small" sx={{ mr: 1, color: '#e53e3e' }} />
+                        //             Delete
+                        //         </MenuItem>
+                        //     </Menu>
+                        // </Button>
                     ))}
                 </div>
 

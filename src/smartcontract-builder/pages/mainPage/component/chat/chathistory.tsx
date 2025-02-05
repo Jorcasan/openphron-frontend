@@ -32,7 +32,7 @@ const ChatHistory: React.FC = () => {
 
   return (
     <div ref={contentRef} className="chat-history">
-      <ToTopButton />
+      {/* <ToTopButton /> */}
       {currentMessages.history.map((msg: Message, index: number) => (
         <ChatMessage
           key={index}
@@ -52,8 +52,8 @@ const ChatMessage = ({
   message: Message;
   isTypingMessage: boolean;
 }) => {
-  const { cleanTypingMessage, newTypingMessage } = useTypeWriterEffect();
-  const { state, update } = useContext(ContractContext) as ContractContextValue;
+  const { cleanTypingMessage } = useTypeWriterEffect();
+  const { update } = useContext(ContractContext) as ContractContextValue;
   const [isTyping, setIsTyping] = useState(false);
 
   useEffect(() => {
