@@ -10,6 +10,8 @@ import UpgradeModal from "./component/upgrade";
 import useCost from "../../hooks/cost";
 import { FileText } from "lucide-react";
 import useContracts from "../../hooks/contracts";
+import ToTopButton from "../../components/totop-button";
+
 
 const MainPage = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;
@@ -40,6 +42,7 @@ const MainPage = () => {
 
   return (
     <div className="w-full  ">
+      <ToTopButton />
       {/* {state.isLoading ? <Loader type={"normal"} /> : <></>} */}
       {upgradeModalVisible && (
         <UpgradeModal visible={true} onClose={closeUpgradeModal} />
@@ -73,7 +76,6 @@ const MainPage = () => {
             ) : null}
 
             <Steps />
-
             {isFinalStep ? <ResultPage results={results} /> : <Chat />}
           </div>
         </div>

@@ -31,7 +31,7 @@ const ChatHistory: React.FC = () => {
 
   return (
     <div ref={contentRef} className="chat-history">
-      <ToTopButton />
+      {/* <ToTopButton /> */}
       {currentMessages.history.map((msg: Message, index: number) => (
         <ChatMessage key={index} message={msg} isTypingMessage={index == newTypingMessageId} />
       ))}
@@ -66,7 +66,9 @@ const ChatMessage = ({ message, isTypingMessage }: { message: Message, isTypingM
         }`}
     >
       <div className="message-content px-4 py-1">
-        {isTyping ? (<div>isThinking...</div>) : (
+        {isTyping ? (
+          <div className="spinner"></div>
+        ) : (
           <ContentViewer content={message?.content} isTypingMessage={isTypingMessage} />
         )}
       </div>
