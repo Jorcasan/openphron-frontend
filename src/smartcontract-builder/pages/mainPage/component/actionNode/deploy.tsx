@@ -66,7 +66,7 @@ function DeployContract(props: any) {
   };
 
   return (
-    <div className="deploy-contract bg-white text-black">
+    <div className="deploy-contract text-black">
       <div className="deploy-panel !bg-gray-200">
         <h2 className="deploy-title">Contract Ready to Deploy</h2>
         <div className="deploy-content">
@@ -76,7 +76,7 @@ function DeployContract(props: any) {
           />
           <div className="button-group">
             <Button
-              className="deploy-button"
+              // className="deploy-button"
               onClick={deploy}
               variant="outline"
             >
@@ -84,16 +84,14 @@ function DeployContract(props: any) {
               Deploy Contract
             </Button>
             {isLoading ? (
-              <Button
-                className="testing-button"
-                disabled
-              >
+              <Button className="testing-button" disabled>
                 <Loader className="button-icon animate-spin" size={18} />
               </Button>
             ) : (
               <Button
                 onClick={runTest}
-                className="test-button"
+                variant="outline"
+                // className="test-button"
               >
                 <span className="button-icon">🧪</span>
                 Test Contract
