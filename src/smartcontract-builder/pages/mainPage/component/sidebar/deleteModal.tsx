@@ -2,6 +2,7 @@ import React from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide } from '@mui/material';
 import { TransitionProps } from '@mui/material/transitions';
 import useContract from "../../../../hooks/contract";
+import './deleteModal.scss';
 
 interface DeleteModalProps {
     isOpen: boolean;
@@ -26,24 +27,17 @@ const DeleteModal = ({ isOpen, onClose }: DeleteModalProps) => {
             onClose={onClose}
             aria-labelledby="delete-dialog-title"
             aria-describedby="delete-dialog-description"
-            sx={{
-                '& .MuiDialog-paper': {
-                    width: '400px',
-                    maxWidth: '90%',
-                    borderRadius: '12px',
-                    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
-                },
-            }}
+            className="delete-modal-dialog"
         >
-            <DialogTitle id="delete-dialog-title" sx={{ textAlign: 'center', fontWeight: '500', color: '#333' }}>
+            <DialogTitle id="delete-dialog-title" className="delete-modal-title">
                 Delete Contract
             </DialogTitle>
             <DialogContent>
-                <DialogContentText id="delete-dialog-description" sx={{ textAlign: 'center', mb: 2, color: '#555' }}>
+                <DialogContentText id="delete-dialog-description" className="delete-modal-description">
                     Are you sure you want to delete this contract? This action cannot be undone.
                 </DialogContentText>
             </DialogContent>
-            <DialogActions sx={{ justifyContent: 'center', pb: 2 }}>
+            <DialogActions className="delete-modal-actions">
                 <Button
                     onClick={() => {
                         deleteContract();
@@ -51,13 +45,7 @@ const DeleteModal = ({ isOpen, onClose }: DeleteModalProps) => {
                     }}
                     color="primary"
                     variant="contained"
-                    sx={{
-                        mx: 1,
-                        backgroundColor: '#e3342f',
-                        '&:hover': { backgroundColor: '#cc1f1a' },
-                        boxShadow: 'none',
-                        textTransform: 'none',
-                    }}
+                    className="delete-button"
                 >
                     Delete
                 </Button>
@@ -65,13 +53,7 @@ const DeleteModal = ({ isOpen, onClose }: DeleteModalProps) => {
                     onClick={onClose}
                     color="secondary"
                     variant="outlined"
-                    sx={{
-                        mx: 1,
-                        borderColor: '#e2e8f0',
-                        color: '#4a5568',
-                        '&:hover': { borderColor: '#cbd5e0', backgroundColor: '#f7fafc' },
-                        textTransform: 'none',
-                    }}
+                    className="cancel-button"
                 >
                     Cancel
                 </Button>

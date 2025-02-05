@@ -14,7 +14,7 @@
 .chat-message {
     display: flex;
     flex-direction: column;
-    max-width: 80%;
+    max-width: 800px;
     // padding: 15px;
     border-radius: 10px;
     font-size: 1rem;
@@ -41,5 +41,21 @@
     .message-content {
         word-break: break-all; // Wraps long words within the bubble
         white-space: pre-wrap;
+    }
+}
+
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-left-color: #7140bf; // Spinner color
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    animation: spin 1s linear infinite;
+    margin: auto; // Center the spinner
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
     }
 }

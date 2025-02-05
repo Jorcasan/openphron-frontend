@@ -10,16 +10,15 @@ const useAuth = () => {
   const { address } = useAccount();
 
   const getSignature = () => {
-    if (!address) {
-      update({ isAuth: false });
-      return;
+    try {
+      if (!address) throw new Error("Please connect wallet");
+      const _signature = localStorage.getItem(address);
+      if (!_signature) throw new Error("Please signe in wallet");
+      update({ isAuth: true, isLoading: false });
+    } catch (error: any) {
+      console.error("Error getting signature:", error.message);
+      update({ isAuth: false, isLoading: false });
     }
-    const _signature = localStorage.getItem(address);
-    if (!_signature) {
-      update({ isAuth: false });
-      return;
-    }
-    update({ isAuth: true });
   };
 
   const sign = async () => {

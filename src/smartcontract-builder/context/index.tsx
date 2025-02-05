@@ -11,7 +11,7 @@ const initState: ContractState = {
   contracts: [],
   workflows: [],
   workflowId: 0,
-  isLoading: false,
+  isLoading: true,
   isUserActive: true,
   isFinalStep: false,
   isUpgradeModalVisible: false,
