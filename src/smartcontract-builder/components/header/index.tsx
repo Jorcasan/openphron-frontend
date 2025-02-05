@@ -55,7 +55,7 @@ const Header: React.FC = () => {
       updateOracles();
       updateSomeOracle();
       updateQuestions();
-      updateContracts(address);
+      updateContracts();
       updateWorkflow();
       console.log("All data updated!");
     }

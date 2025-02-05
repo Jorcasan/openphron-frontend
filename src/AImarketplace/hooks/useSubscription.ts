@@ -17,10 +17,8 @@ const useSubscription = () => {
 
     const getSubscriptionForUser = async (): Promise<any> => {
         try {
-
-            let userAddress: any = address;
-            if (!userAddress) return;
-            const subscriptions = await serverProvider.getSubscriptionForUser(userAddress);
+            if (!address) return;
+            const subscriptions = await serverProvider.getSubscriptionForUser(address);
             checkError(subscriptions);
             return subscriptions;
         } catch (error: any) {

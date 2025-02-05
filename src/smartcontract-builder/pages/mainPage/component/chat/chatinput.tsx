@@ -1,5 +1,6 @@
 import { useContext, useState } from "react";
 import { Send } from "lucide-react";
+import { useAccount } from "wagmi";
 
 import useContracts from "smartcontract-builder/hooks/contracts";
 import { Textarea } from "../../../../../components/ui/textarea";
@@ -12,10 +13,10 @@ import "./chatinput.scss";
 
 const ChatInput = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;
-  const { sendMessage } = useContract() as UseContractReturn;
-  const { currentContract }: { currentContract: any } = useContract();
+  const { currentContract, sendMessage } = useContract() as UseContractReturn;
   const { setIsUserActive, setIsLoading } = useContracts();
   const { openUpgradeModal } = useCost();
+  const { address } = useAccount();
 
   const [userInput, setUserInput] = useState("");
   const [available, setAvailable] = useState(true);
@@ -23,9 +24,8 @@ const ChatInput = () => {
   const handleSendMessage = async () => {
     if (state.isLoading) return;
     if (!userInput.trim()) return;
-    if (!currentContract) return;
     setUserInput("");
-    await sendMessage(currentContract._id, userInput);
+    await sendMessage(currentContract?._id, userInput);
   };
 
   const handleKeyDown = (
@@ -38,7 +38,7 @@ const ChatInput = () => {
     }
   };
 
-  const changeInput = (value) => {
+  const changeInput = (value: string) => {
     if (!state.isUserActive) setIsUserActive(true);
     setUserInput(value);
   };

@@ -1,9 +1,5 @@
 import React, { createContext, useState, ReactNode } from "react";
 
-// Create the context with a default value
-export const GlobalContext = createContext<ContractContextValue | undefined>(
-  undefined
-);
 
 // Create the context with a default value
 export const ContractContext = createContext<ContractContextValue | undefined>(
@@ -23,7 +19,8 @@ const initState: ContractState = {
   isUpgradeModalVisible: false,
   someOracles: [],
   total_token:10000000000,
-  isAuth:false
+  isAuth:false,
+  newTypingMessage:undefined
 };
 
 const ContractContextProvider: React.FC<{ children: ReactNode }> = ({

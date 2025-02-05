@@ -6,13 +6,15 @@ import { useEthersSigner } from "utils/useSigner";
 import { Button } from "../../../components/ui/button";
 import "./index.scss";
 
+
 const Signature: React.FC = () => {
   const navigate = useNavigate();
   const { isAuth, sign } = useAuth();
   const { signer } = useEthersSigner();
 
   useEffect(() => {
-    if (isAuth) navigate("/dashboard");
+    if (!isAuth) return;
+    navigate("/dashboard");
   }, [isAuth]);
 
   const signAndMove = async () => {
@@ -23,8 +25,11 @@ const Signature: React.FC = () => {
   return (
     <div className="dashboard-container">
       <h2>
-        Welcome to <span className="text-primary">OpenPhron</span>
+        Welcome to <span className="text-primary font-black">OpenPhron</span>
       </h2>
+      <p className="mb-4 text-xl">
+        Explore all the features AI has to offer to you!
+      </p>
       {!isAuth && signer ? (
         <>
           <Button size="lg" className="p-7 text-xl" onClick={signAndMove}>

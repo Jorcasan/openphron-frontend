@@ -1,4 +1,4 @@
-import {
+import React, {
   useCallback,
   useContext,
   useEffect,
@@ -35,7 +35,6 @@ import {
   SheetTrigger,
 } from "../../../components/ui/sheet";
 import { Logo } from "../../../components/ui/logo";
-import { Button } from "../../../components/ui/button";
 import useWorkflow from "../../../smartcontract-builder/hooks/workflow";
 import useContracts from "../../../smartcontract-builder/hooks/contracts";
 import useContract from "../../../smartcontract-builder/hooks/contract";
@@ -45,20 +44,13 @@ import useTimer from "../../../utils/useTimer";
 import useCost from "../../../smartcontract-builder/hooks/cost";
 import { saveAddress } from "../../../utils/useSigner";
 import useAuth from "smartcontract-builder/hooks/auth";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "../../../components/ui/tooltip";
-import phronEyeSrc from "../../../assets/phron-eye.png";
-import { formatText } from "../../../smartcontract-builder/utils";
+import ContractSidebar from "./contractSidebar";
 
 const titles = {
   "/dashboard": "Dashboard",
   "/oracle": "AI Libraries",
   "/create-oracle": "Contribute",
-  "/agent": "Agent",
+  "/agent": "My Contracts",
   "/subscriptions": "Subscriptions",
 };
 
@@ -77,14 +69,13 @@ export default function DashboardLayout({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const { address } = useAccount();
-  const [isOpen, setIsOpen] = useState(false);
   const { updateContracts } = useContracts();
   const { updateOracles, updateSomeOracle } = useOracles();
   const { updateQuestions } = useQuestions();
   const { updateWorkflow } = useWorkflow();
   const { getToken } = useCost();
   const { getSignature } = useAuth();
-  const { timer } = useTimer(10);
+  const { timer } = useTimer(30);
   const { pathname } = useLocation();
 
   const mainRef = useRef<HTMLDivElement>(null);
@@ -98,25 +89,23 @@ export default function DashboardLayout({
     getSignature();
 
     if (address) {
-      saveAddress(address);
       getToken();
     }
-  }, [address]);
-
-  useEffect(() => {
     if (!isAuth) {
       navigator("/");
     }
+
   }, [isAuth, address]);
 
   useEffect(() => {
-    updateContracts(address);
-    updateOracles(address);
-    updateSomeOracle(address);
-    updateQuestions(address);
-    updateWorkflow(address);
-    console.log("All data updated!");
-  }, [timer, address]);
+    saveAddress(address);
+    if (!isAuth) return;
+    updateContracts();
+    updateOracles();
+    updateSomeOracle();
+    updateQuestions();
+    updateWorkflow();
+  }, [isAuth, timer, address]);
 
   // const toggleSidebar = () => {
   //   const chatInputContainer = document.getElementById("chat-input-container");
@@ -223,7 +212,7 @@ export default function DashboardLayout({
         <motion.div
           className={`flex items-center space-x-3 mx-3 my-1 px-3 py-2 rounded-md text-sm transition-colors duration-200 ${isExpanded || isMobile ? "" : "justify-center"
             } ${pathname === item.href
-              ? "bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300"
+              ? "bg-[#e5e5ff] text-primary"
               : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
             }`}
           onClick={() => {
@@ -236,7 +225,7 @@ export default function DashboardLayout({
           <span className="flex-shrink-0">
             <item.icon
               size={18}
-              className={activeLink === item.label ? "text-purple-500" : ""}
+              className={activeLink === item.label ? "text-primary" : ""}
             />
           </span>
           {(isExpanded || isMobile) && (
@@ -317,94 +306,7 @@ export default function DashboardLayout({
         {isExpanded === true && pathname === "/agent" ? (
           <>
             <hr />
-            <div
-              id="agent-sidebar"
-              className="p-5 bg-white rounded-2xl lg:flex flex-col justify-center"
-            >
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <img
-                    src={phronEyeSrc}
-                    alt="phron icon"
-                    width={14}
-                    height={14}
-                    className="object-contain invert"
-                  />
-                  <h2 className="text-lg font-semibold">Contracts</h2>
-                </div>
-
-                <div className="overflow-auto max-h-[41vh] space-y-3 scrollbar-hide">
-                  {contracts.map((contract, index) => (
-                    <div key={index}>
-                      {/* <Button
-                     variant={contractId === index ? "default" : "outline"}
-                     onClick={() => changeContract(index)}
-                     className="w-full justify-between"
-                   >
-                     {contract.name}
-                     <TooltipProvider>
-                       <Tooltip>
-                         <TooltipTrigger asChild>
-                           <Button
-                             className="h-6 w-2 text-muted-foreground hover:text-destructive"
-                             onClick={(e) => {
-                               e.stopPropagation();
-                               deleteContract(index);
-                             }}
-                             variant="ghost"
-                           >
-                             <Trash2 className="h-4 w-4 text-red-600" />
-                           </Button>
-                         </TooltipTrigger>
-                         <TooltipContent>Delete Contract</TooltipContent>
-                       </Tooltip>
-                     </TooltipProvider>
-                   </Button> */}
-                      <Button
-                        variant={contractId === index ? "default" : "outline"}
-                        onClick={() => changeContract(index)}
-                        className="w-full justify-between"
-                      >
-                        <span
-                          dangerouslySetInnerHTML={{
-                            __html: formatText(contract.name),
-                          }}
-                        />
-                        <TooltipProvider>
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <div
-                                role="button"
-                                tabIndex={0}
-                                className="h-6 w-2 text-muted-foreground hover:text-destructive flex items-center justify-center"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  deleteContract(index);
-                                }}
-                                aria-label="Delete Contract"
-                              >
-                                <Trash2 className="h-4 w-4 text-red-600" />
-                              </div>
-                            </TooltipTrigger>
-                            <TooltipContent>Delete Contract</TooltipContent>
-                          </Tooltip>
-                        </TooltipProvider>
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-
-                {contracts.length === 0 ? (
-                  <p className="text-sm mt-3 opacity-70">No Contracts found</p>
-                ) : null}
-              </div>
-              <Button className="mt-4" variant="outline" asChild>
-                <Link to="/dashboard">
-                  <Plus className="mr-2 w-4 h-4" />
-                  Add New Contract
-                </Link>
-              </Button>
-            </div>
+            <ContractSidebar />
           </>
         ) : null}
       </nav>
@@ -462,10 +364,15 @@ export default function DashboardLayout({
       <main
         ref={mainRef}
         className={`${isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
-          } flex-1 bg-gray-100 dark:bg-gray-900`}
+          } flex-1 bg-[#E5E5FF] dark:bg-gray-900`}
       >
-        <div className="sticky top-0 z-10 bg-gray-50 dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-center">
-          <div className="flex gap-6 items-start">
+        <div
+          className="sticky top-0 z-10 bg-[#E5E5FF] dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-center"
+          style={{
+            borderBottom: "1px solid rgb(67 32 141 / 14%)",
+          }}
+        >
+          <div className="flex gap-6 items-center">
             {isMobile && (
               <button
                 onClick={toggleSidebar}
@@ -474,7 +381,7 @@ export default function DashboardLayout({
                 <Menu size={24} className="text-gray-600 dark:text-gray-400" />
               </button>
             )}
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white">
+            <h2 className="text-base text-primary font-light uppercase tracking-[10px] dark:text-white">
               {/* @ts-ignore */}
               {titles[titleKey]}
             </h2>
@@ -512,19 +419,19 @@ export default function DashboardLayout({
           {children}
         </div>
       </main>
-      <AnimatePresence>
-        {isMobile && isMobileMenuOpen && (
-          <motion.div
-            initial={{ x: "-100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "-100%" }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed inset-y-0 left-0 w-64 bg-white dark:bg-gray-800 text-gray-800 dark:text-white border-r border-gray-200 dark:border-gray-700 flex flex-col z-20"
-          >
-            {sidebarContent}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* <AnimatePresence> */}
+      {isMobile && isMobileMenuOpen && (
+        <motion.div
+          initial={{ x: "-100%" }}
+          animate={{ x: 0 }}
+          exit={{ x: "-100%" }}
+          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          className="fixed inset-y-0 left-0 w-64 bg-white dark:bg-gray-800 text-gray-800 dark:text-white border-r border-gray-200 dark:border-gray-700 flex flex-col z-20"
+        >
+          {sidebarContent}
+        </motion.div>
+      )}
+      {/* </AnimatePresence> */}
       {isMobile && isMobileMenuOpen && (
         <div
           className="fixed inset-0 bg-black bg-opacity-50 z-10"

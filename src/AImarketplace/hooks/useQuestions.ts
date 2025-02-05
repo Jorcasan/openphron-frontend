@@ -9,11 +9,10 @@ const useQuestions = () => {
         return state.questions
     }, [state.questions])
 
-    const updateQuestions = async (address?: string | undefined): Promise<void> => {
+    const updateQuestions = async (): Promise<void> => {
         try {
-            if (!address) throw new Error("Address cannot be empty");
             const questions = await serverProvider.getQuestions();
-            checkError(questions);
+            // checkError(questions);
             update({ questions });
         } catch (error: any) {
             update({ questions: [] });

@@ -26,5 +26,4 @@ export const saveAddress = (address: string | undefined) => {
         return;
     }
     localStorage.setItem("userAddress", address);
-    console.log("User Address is successly changed!")
 }

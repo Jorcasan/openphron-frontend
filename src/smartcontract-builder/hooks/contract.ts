@@ -7,7 +7,8 @@ import useContracts from "./contracts";
 import useWorkflow from "./workflow";
 import useCost from "./cost";
 import { tokenize } from "../utils";
-import { checkError, showNotification } from "utils";
+import { checkError, createNotification, showNotification } from "utils";
+import useTypeWriterEffect from "./typewriter";
 
 const useContract = () => {
   const { address } = useAccount();
@@ -15,6 +16,7 @@ const useContract = () => {
   const { updateContracts }: any = useContracts();
   const { workflow } = useWorkflow();
   const { getToken, reduceToken } = useCost();
+  const { updateTypingMessage } = useTypeWriterEffect();
 
   const currentContract: any = useMemo(() => {
     if (state.contracts.length === 0) return null;
@@ -48,6 +50,11 @@ const useContract = () => {
 
   const createContract = async (idea: string) => {
     try {
+      if (!state.isAuth) {
+        createNotification("error", "Please sign in!");
+        return;
+      }
+
       update({ isLoading: true });
       let data = {
         userAddress: address,
@@ -55,6 +62,9 @@ const useContract = () => {
       };
       let contract = await serverProvider.createContract(data);
       checkError(contract);
+      // typeWriteEffect
+      updateTypingMessage(contract._id, 0, 1);
+
       _addContract(contract);
       await getToken();
       update({ contractId: state.contracts.length, stepId: 0 });
@@ -67,30 +77,41 @@ const useContract = () => {
   };
 
   const sendMessage = async (
-    _id: string,
+    _id: string | undefined,
     message: string,
     _stepId?: number,
     isApprove: boolean = false
   ) => {
     try {
-      const stepId = !_stepId ? state.stepId : _stepId;
-      const data = { _id, stepId, content: message };
-
+      if (!state.isAuth) {
+        createNotification("error", "Please sign in!");
+        return;
+      }
+      if (!_id) {
+        createNotification("error", "No contract found.");
+        return;
+      }
+      // cost management
       if (state.total_token < tokenize(message)) {
         update({ isUpgradeModalVisible: true });
         return false;
       }
-      update({ isLoading: true });
       await reduceToken(tokenize(message));
-      if (!isApprove) _addMessage({ role: "user", content: message });
+
+      update({ isLoading: true });
+
+      const stepId = !_stepId ? state.stepId : _stepId;
+      _addMessage(stepId, { role: "user", content: message });
+      const data = { _id, stepId, content: message };
       const botResponse = await serverProvider.sendMessage(data);
       checkError(botResponse)
+      // typeWriteEffect
+      updateTypingMessage(_id, stepId, isApprove ? 1 : currentMessages?.history.length);
 
-      if (!isApprove) _addMessage(botResponse.responseMessage);
+      _addMessage(stepId, botResponse.responseMessage);
       await getToken();
       await updateContracts(address);
-
-      update({ isLoading: false });
+      
       return botResponse.responseMessage ? true : false;
     } catch (error: any) {
       update({ isLoading: false, isUserActive: true });
@@ -98,10 +119,10 @@ const useContract = () => {
     }
   };
 
-  const _addMessage = (message: any) => {
+  const _addMessage = (stepId: number, message: any) => {
     if (typeof message == "string") return;
     const contracts = [...state.contracts];
-    contracts[state.contractId].steps[state.stepId].history.push(message);
+    contracts[state.contractId].steps[stepId].history.push(message);
     update({ contracts: contracts });
   };
 
@@ -115,7 +136,6 @@ const useContract = () => {
       update({ isLoading: true });
       const result = await _saveResult();
       checkError(result);
-
       if (state.stepId === currentContract.steps.length - 1) {
         update({ isFinalStep: true });
         await updateContracts(address);
@@ -129,9 +149,8 @@ const useContract = () => {
         state.stepId + 1,
         true
       );
-      if (response) {
-        update({ stepId: state.stepId + 1 });
-      }
+      
+      update({ stepId: state.stepId + 1 });
       update({ isLoading: false, isUserActive: !response });
     } catch (error: any) {
       update({ isLoading: false, isUserActive: true });
@@ -155,10 +174,15 @@ const useContract = () => {
 
 
   const changeStepId = (id: number) => {
-    if (id < 0 || currentContract.steps[id].history.length === 0) {
-      showNotification("No message", "There are no messages in this step.");
+    if (!currentContract) {
+      createNotification("error", "No contract found.");
       return;
     }
+    if (id < 0 || currentContract.steps[id].history.length === 0) {
+      createNotification("error", "There are no messages in this step.");
+      return;
+    }
+
     update({
       stepId: id,
       isFinalStep: false,
@@ -167,22 +191,23 @@ const useContract = () => {
   };
 
   const changeToFinalStep = () => {
-    if (!results[results.length - 2].content) {
-      showNotification("No result", "There is no result available.");
+    if (!results[results.length - 2]?.content) {
+      createNotification("error", "There is no result available.");
       return;
+
     }
     update({ isFinalStep: true });
   };
 
-  const deleteContract = async (id) => {
+  const deleteContract = async (id: number = state.contractId) => {
     try {
-      if (!window.confirm("Are sure you want to delete?")) return;
+      console.log("id: ", id);
       let _id = state.contracts[id]._id;
       const result = await serverProvider.deleteContract(_id);
       checkError(result);
-
       update({ contractId: id > 0 ? id - 1 : 0 });
       await updateContracts(address);
+
     } catch (error: any) {
       console.log("deleteContractError: ", error.message);
     }

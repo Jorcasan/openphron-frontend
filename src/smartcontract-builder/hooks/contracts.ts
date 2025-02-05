@@ -1,17 +1,16 @@
 import { useContext } from "react";
 import { ContractContext } from "../context";
 import serverProvider from "../service/server";
-import { checkError } from "utils";
 
 const useContracts = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;
 
-  const updateContracts = async (address?: string | undefined) => {
+  const updateContracts = async () => {
     try {
-      if (!address) throw new Error("Address is required!");
+      if (!state.isAuth) throw new Error("Please sign in!");
       const contracts = await serverProvider.getContracts();
-      checkError(contracts);
       update({ contracts: contracts });
+
     } catch (error: any) {
       update({ contracts: [] });
       console.log("updateContractsError: ", error.message);
@@ -21,6 +20,7 @@ const useContracts = () => {
   const changeContract = (id: number) => {
     update({ contractId: id, stepId: 0, isFinalStep: false });
   };
+
 
   const setIsUserActive = (bool: boolean) => {
     update({ isUserActive: bool });
