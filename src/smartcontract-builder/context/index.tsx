@@ -1,7 +1,5 @@
 import React, { createContext, useState, ReactNode } from "react";
 
-
-// Create the context with a default value
 export const ContractContext = createContext<ContractContextValue | undefined>(
   undefined
 );
@@ -13,14 +11,14 @@ const initState: ContractState = {
   contracts: [],
   workflows: [],
   workflowId: 0,
-  isLoading: false,
+  isLoading: true,
   isUserActive: true,
   isFinalStep: false,
   isUpgradeModalVisible: false,
   someOracles: [],
-  total_token:10000000000,
-  isAuth:false,
-  newTypingMessage:undefined
+  total_token: 10000000000,
+  isAuth: false,
+  newTypingMessage: undefined
 };
 
 const ContractContextProvider: React.FC<{ children: ReactNode }> = ({

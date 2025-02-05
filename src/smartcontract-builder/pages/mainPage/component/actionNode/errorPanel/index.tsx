@@ -4,7 +4,6 @@ import useContracts from 'smartcontract-builder/hooks/contracts';
 import useContract from 'smartcontract-builder/hooks/contract';
 import ErrorMessage from './errorMessage';
 import ErrorModal from './errorModal';
-import { checkError } from 'utils';
 
 interface ErrorPanelProps {
     errors: {

@@ -28,9 +28,9 @@ export const generateChartCode = (chartData: string) => {
     return codeString;
 };
 
-export const validateParameters = (parameters) => {
+export const validateParameters = (parameters: any) => {
     let flag = true;
-    parameters.forEach(element => {
+    parameters.forEach((element: any) => {
         if (!element) {
             flag = false;
             return;
@@ -39,7 +39,7 @@ export const validateParameters = (parameters) => {
     return flag;
 }
 
-export const displayData = (data) => {
+export const displayData = (data: any) => {
     if (typeof data === 'undefined') {
         return 'undefined';
     }
@@ -84,7 +84,7 @@ export const tokenize = (message: string) => {
     return Math.ceil(message.length / averageTokenLength);
 }
 
-export const priceValue = (id) => {
+export const priceValue = (id: number) => {
     if (id == 1) {
         return 9.99;
     }

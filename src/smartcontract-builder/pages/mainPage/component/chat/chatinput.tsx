@@ -4,7 +4,6 @@ import { useAccount } from "wagmi";
 
 import useContracts from "smartcontract-builder/hooks/contracts";
 import { Textarea } from "../../../../../components/ui/textarea";
-import { Button } from "../../../../../components/ui/button";
 import LoadingButton from "../../../../components/buttons";
 import { ContractContext } from "../../../../context";
 import useContract from "../../../../hooks/contract";
@@ -14,12 +13,9 @@ import "./chatinput.scss";
 const ChatInput = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;
   const { currentContract, sendMessage } = useContract() as UseContractReturn;
-  const { setIsUserActive, setIsLoading } = useContracts();
-  const { openUpgradeModal } = useCost();
-  const { address } = useAccount();
+  const { setIsUserActive } = useContracts();
 
   const [userInput, setUserInput] = useState("");
-  const [available, setAvailable] = useState(true);
 
   const handleSendMessage = async () => {
     if (state.isLoading) return;
@@ -56,7 +52,6 @@ const ChatInput = () => {
           />
         </div>
         <div className="input-actions">
-          {/* <h5>{state.total_token}</h5> */}
           <LoadingButton
             className="rounded-[6px] h-10 px-4"
             disabled={state.isLoading || userInput.trim() === ""}

@@ -1,7 +1,7 @@
 import { ethers } from "ethers";
 import { validateParameters } from "./index";
 
-export const Deploy = async (constructorValues, abi, bytecode, signer): Promise<any> => {
+export const Deploy = async (constructorValues: any, abi: any, bytecode: any, signer: any): Promise<any> => {
     console.log("depolystart!")
     try {
         if (!signer) throw new Error("Signer is not available!");
@@ -24,7 +24,7 @@ export const Deploy = async (constructorValues, abi, bytecode, signer): Promise<
     }
 };
 
-export const getConstructorInfo = (abi) => {
+export const getConstructorInfo = (abi: any) => {
     if (!abi) return [];
     const constructorAbi = abi.find((item: any) => item.type === 'constructor');
 
@@ -38,7 +38,7 @@ export const getConstructorInfo = (abi) => {
     return [];
 }
 
-export const getFunctionInfo = (abi, functionName) => {
+export const getFunctionInfo = (abi: any, functionName: string) => {
     const functionAbi = abi.find((item: any) => item.name === functionName);
     let inputInfo = [], outputInfo = [];
     if (functionAbi && functionAbi.inputs) {
@@ -56,7 +56,7 @@ export const getFunctionInfo = (abi, functionName) => {
     return { inputInfo, outputInfo };
 }
 
-export const getAllFunctionsInfo = (abi) => {
+export const getAllFunctionsInfo = (abi: any) => {
     const allFunctions = abi.filter((item: any) => item.type === "function");
     const functionInfo = allFunctions.map((functionItem: any) => ({
         name: functionItem.name,

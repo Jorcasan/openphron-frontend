@@ -1,18 +1,18 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
-
+import { Link } from "react-router-dom";
 import { ContractContext } from "../../context";
 import useContract from "../../hooks/contract";
-import Loader from "../../components/loader";
 import ResultPage from "./component/result";
-import SideBar from "./component/sidebar";
 import Steps from "./component/steps";
 import Chat from "./component/chat";
 import "./index.scss";
 import UpgradeModal from "./component/upgrade";
 import useCost from "../../hooks/cost";
 import { Button } from "../../../components/ui/button";
-import { FileText, PlusCircle } from "lucide-react";
+import { FileText, Plus } from "lucide-react";
 import useContracts from "../../hooks/contracts";
+import ToTopButton from "../../components/totop-button";
+
 
 const MainPage = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;
@@ -43,6 +43,7 @@ const MainPage = () => {
 
   return (
     <div className="w-full  ">
+      <ToTopButton />
       {/* {state.isLoading ? <Loader type={"normal"} /> : <></>} */}
       {upgradeModalVisible && (
         <UpgradeModal visible={true} onClose={closeUpgradeModal} />
@@ -66,18 +67,21 @@ const MainPage = () => {
                       Get started by creating your first contract
                       {/* or importing an existing one. */}
                     </p>
-                    {/* <Button className="gap-2">
-                    <PlusCircle className="h-4 w-4" />
-                    Add New Contract
-                  </Button> */}
+                    <Button className="gap-2" asChild>
+                      <Link to="/dashboard">
+                        <Plus className="h-4 w-4" />
+                        Add New Contract
+                      </Link>
+                    </Button>
                   </div>
                 </div>
               </div>
-            ) : null}
-
-            <Steps />
-
-            {isFinalStep ? <ResultPage results={results} /> : <Chat />}
+            ) : (
+              <>
+                <Steps />
+                {isFinalStep ? <ResultPage results={results} /> : <Chat />}
+              </>
+            )}
           </div>
         </div>
       </div>

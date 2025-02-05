@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-import { ScrollArea } from "../../../../../components/ui/scroll-area";
 import ContentViewer from "../../../../components/contentViewer";
 import Modal from "../../../../components/modal";
 import "./index.scss";
