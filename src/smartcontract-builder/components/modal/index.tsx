@@ -1,6 +1,5 @@
 import "./index.scss";
 
-
 const Modal = ({ children, onClose }: any) => {
     return (
         <div className="modal-overlay" onClick={onClose}>

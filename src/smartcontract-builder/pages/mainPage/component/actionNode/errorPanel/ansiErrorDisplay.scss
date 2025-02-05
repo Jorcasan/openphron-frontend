@@ -1,5 +1,7 @@
 .ansi-error-display {
-    height: calc(85vh - 60px);
+    height: auto;
+    max-height: 80vh;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
 

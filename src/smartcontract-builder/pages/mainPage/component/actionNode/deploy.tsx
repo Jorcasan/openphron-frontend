@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Loader } from "lucide-react";
 import { useEthersSigner } from "../../../../../utils/useSigner";
 import { Button } from "../../../../../components/ui/button";
@@ -42,32 +42,26 @@ function DeployContract(props: any) {
 
   const runTest = async () => {
     try {
+      setResult({ form: 'test', message: '' });
       setIsLoading(true);
       setIsModalOpen(true);
-
       const _result = await testContract();
-      if (!_result) return;
+      if (!_result) throw new Error("Server Error!");
       setResult({
         form: "test",
         message: _result.success ? _result.output : _result.error,
       });
     } catch (error: any) {
-      if (error.name === "AbortError") {
-        setResult({
-          form: "test",
-          message: "Operation cancelled by user",
-        });
-      } else {
-        console.log("Test Error: ", error.message);
-      }
+      setIsModalOpen(false);
+      console.log("Test Error: ", error.message);
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="deploy-contract bg-white text-black">
-      <div className="deploy-panel !bg-gray-200">
+    <div className="deploy-contract text-black">
+      <div className="deploy-panel">
         <h2 className="deploy-title">Contract Ready to Deploy</h2>
         <div className="deploy-content">
           <ConstructorInputs

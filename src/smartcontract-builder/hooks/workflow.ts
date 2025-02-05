@@ -1,7 +1,6 @@
 import { useContext, useMemo } from "react";
 import { ContractContext } from "../context";
 import serverProvider from "../service/server";
-import { checkError } from "utils";
 
 const useWorkflow = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
@@ -10,7 +9,6 @@ const useWorkflow = () => {
         try {
             if (!state.isAuth) throw new Error("Please sign in!");
             const workflows: Workflow[] | any = await serverProvider.getWorkflows();
-            // checkError(workflows);
             update({ workflows });
         } catch (error: any) {
             update({ workflows: [] });

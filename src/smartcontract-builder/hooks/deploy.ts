@@ -61,7 +61,6 @@ const useToDeployContract = () => {
         }
     }
 
-
     return {
         saveToLocalStorage,
         getDeployedContracts,

@@ -6,7 +6,6 @@ import { useEthersSigner } from "utils/useSigner";
 import { Button } from "../../../components/ui/button";
 import "./index.scss";
 
-
 const Signature: React.FC = () => {
   const navigate = useNavigate();
   const { isAuth, sign } = useAuth();
@@ -37,7 +36,6 @@ const Signature: React.FC = () => {
           </Button>
         </>
       ) : (
-        // <p className="wallet_connect_message">Please connect to MetaMask!</p>
         <ConnectButton />
       )}
     </div>

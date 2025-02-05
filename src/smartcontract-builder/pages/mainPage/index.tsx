@@ -2,9 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ContractContext } from "../../context";
 import useContract from "../../hooks/contract";
-import Loader from "../../components/loader";
 import ResultPage from "./component/result";
-import SideBar from "./component/sidebar";
 import Steps from "./component/steps";
 import Chat from "./component/chat";
 import "./index.scss";
@@ -17,8 +15,7 @@ import useContracts from "../../hooks/contracts";
 const MainPage = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;
   const { isFinalStep, results } = useContract();
-  const { upgradeModalVisible, openUpgradeModal, closeUpgradeModal } =
-    useCost();
+  const { upgradeModalVisible, openUpgradeModal, closeUpgradeModal } = useCost();
 
   const { contracts } = useContracts();
 

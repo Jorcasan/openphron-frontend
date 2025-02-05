@@ -4,13 +4,11 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
   Menu,
-  Plus,
-  Trash2,
 } from "lucide-react";
 import { navItems } from "../../../constants/navItems";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -18,24 +16,15 @@ import { Link } from "react-router-dom";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { useAccount } from "wagmi";
 import { Logo } from "../../../components/ui/logo";
-import { Button } from "../../../components/ui/button";
 import useWorkflow from "../../../smartcontract-builder/hooks/workflow";
 import useContracts from "../../../smartcontract-builder/hooks/contracts";
-import useContract from "../../../smartcontract-builder/hooks/contract";
 import useOracles from "../../../AImarketplace/hooks/useOracles";
 import useQuestions from "../../../AImarketplace/hooks/useQuestions";
 import useTimer from "../../../utils/useTimer";
 import useCost from "../../../smartcontract-builder/hooks/cost";
 import { saveAddress } from "../../../utils/useSigner";
 import useAuth from "smartcontract-builder/hooks/auth";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "../../../components/ui/tooltip";
-import phronEyeSrc from "../../../assets/phron-eye.png";
-import { formatText } from "../../../smartcontract-builder/utils";
+import ContractSidebar from "./contractSidebar";
 
 const titles = {
   "/dashboard": "Dashboard",
@@ -60,7 +49,7 @@ export default function DashboardLayout({
   const { updateWorkflow } = useWorkflow();
   const { getToken } = useCost();
   const { getSignature } = useAuth();
-  const { timer } = useTimer(10);
+  const { timer } = useTimer(30);
   const { pathname } = useLocation();
 
   const mainRef = useRef<HTMLDivElement>(null);
@@ -71,8 +60,6 @@ export default function DashboardLayout({
   const [isMobile, setIsMobile] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const { contractId, contracts, changeContract } = useContracts();
-  const { deleteContract } = useContract();
   const { isAuth } = useAuth();
   const navigator = useNavigate();
 
@@ -124,8 +111,6 @@ export default function DashboardLayout({
       const chatInputContainer = document.getElementById(
         "chat-input-container"
       );
-
-      // console.log("chatInputContainer", chatInputContainer);
 
       if (chatInputContainer) {
         if (isMobile) {
@@ -234,70 +219,7 @@ export default function DashboardLayout({
         {isExpanded === true && pathname === "/agent" ? (
           <>
             <hr />
-            <div
-              id="agent-sidebar"
-              className="p-5 bg-white rounded-2xl lg:flex flex-col justify-center"
-            >
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <img
-                    src={phronEyeSrc}
-                    alt="phron icon"
-                    width={14}
-                    height={14}
-                    className="object-contain invert"
-                  />
-                  <h2 className="text-lg font-semibold">Contracts</h2>
-                </div>
-
-                <div className="overflow-auto max-h-[41vh] space-y-3 scrollbar-hide">
-                  {contracts.map((contract, index) => (
-                    <div key={index}>
-                      <Button
-                        variant={contractId === index ? "default" : "outline"}
-                        onClick={() => changeContract(index)}
-                        className="w-full justify-between"
-                      >
-                        <span
-                          dangerouslySetInnerHTML={{
-                            __html: formatText(contract.name),
-                          }}
-                        />
-                        <TooltipProvider>
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <div
-                                role="button"
-                                tabIndex={0}
-                                className="h-6 w-2 text-muted-foreground hover:text-destructive flex items-center justify-center"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  deleteContract(index);
-                                }}
-                                aria-label="Delete Contract"
-                              >
-                                <Trash2 className="h-4 w-4 text-red-600" />
-                              </div>
-                            </TooltipTrigger>
-                            <TooltipContent>Delete Contract</TooltipContent>
-                          </Tooltip>
-                        </TooltipProvider>
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-
-                {contracts.length === 0 ? (
-                  <p className="text-sm mt-3 opacity-70">No Contracts found</p>
-                ) : null}
-              </div>
-              <Button className="mt-4" variant="outline" asChild>
-                <Link to="/dashboard">
-                  <Plus className="mr-2 w-4 h-4" />
-                  Add New Contract
-                </Link>
-              </Button>
-            </div>
+            <ContractSidebar />
           </>
         ) : null}
       </nav>
