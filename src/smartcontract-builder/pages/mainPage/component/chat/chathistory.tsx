@@ -6,6 +6,7 @@ import ContentViewer from "../../../../components/contentViewer";
 import "./chathistory.scss";
 import useTypeWriterEffect from "smartcontract-builder/hooks/typewriter";
 import { ContractContext } from "smartcontract-builder/context";
+import { TypewriterEffect } from "../../../../../components/shared/TypewriterEffect";
 
 const ChatHistory: React.FC = () => {
   const { currentContract, currentMessages, stepId } = useContract();
@@ -24,23 +25,33 @@ const ChatHistory: React.FC = () => {
     if (!newTypingMessage) return;
     if (!currentContract) return;
     if (newTypingMessage.contractId !== currentContract._id) return;
-    if (newTypingMessage.stepId !== stepId) return
+    if (newTypingMessage.stepId !== stepId) return;
     return newTypingMessage.index;
-  }, [currentMessages, newTypingMessage, currentContract, stepId])
+  }, [currentMessages, newTypingMessage, currentContract, stepId]);
 
   return (
     <div ref={contentRef} className="chat-history">
       {currentMessages.history.map((msg: Message, index: number) => (
-        <ChatMessage key={index} message={msg} isTypingMessage={index == newTypingMessageId} />
+        <ChatMessage
+          key={index}
+          message={msg}
+          isTypingMessage={index == newTypingMessageId}
+        />
       ))}
       <ApprovePanel />
     </div>
   );
 };
 
-const ChatMessage = ({ message, isTypingMessage }: { message: Message, isTypingMessage: boolean }) => {
-  const { cleanTypingMessage } = useTypeWriterEffect();
-  const { update } = useContext(ContractContext) as ContractContextValue;
+const ChatMessage = ({
+  message,
+  isTypingMessage,
+}: {
+  message: Message;
+  isTypingMessage: boolean;
+}) => {
+  const { cleanTypingMessage, newTypingMessage } = useTypeWriterEffect();
+  const { state, update } = useContext(ContractContext) as ContractContextValue;
   const [isTyping, setIsTyping] = useState(false);
 
   useEffect(() => {
@@ -50,21 +61,26 @@ const ChatMessage = ({ message, isTypingMessage }: { message: Message, isTypingM
       cleanTypingMessage();
 
       setTimeout(() => {
-        setIsTyping(false)
+        setIsTyping(false);
         update({ isLoading: false });
       }, 5000);
     }
   }, [isTypingMessage]);
-  
+
+  console.log("message?.content", message?.content);
+
   return (
     <div
-      className={`chat-message ${message?.role === "user"
-        ? "user-message"
-        : "glassy-background other-message"
-        }`}
+      className={`chat-message ${
+        message?.role === "user"
+          ? "user-message"
+          : "glassy-background other-message"
+      }`}
     >
       <div className="message-content px-4 py-1">
-        {isTyping ? (<div>isThinking...</div>) : (
+        {isTyping ? (
+          <TypewriterEffect text={message.content} speed={50} />
+        ) : (
           <ContentViewer content={message?.content} />
         )}
       </div>
