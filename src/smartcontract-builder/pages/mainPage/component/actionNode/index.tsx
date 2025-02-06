@@ -58,10 +58,8 @@ function ActionNode() {
           setIsDeployed={setIsDeployed}
         />
       )}
-      {
-        isDeployed && (
-          <DeployedContracts isDeployed={isDeployed} />
-        )
+      {bytecode &&
+        <DeployedContracts isDeployed={isDeployed} />
       }
     </div>
   );
