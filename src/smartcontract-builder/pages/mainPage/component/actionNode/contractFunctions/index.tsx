@@ -18,18 +18,20 @@ function DeployedContracts({ isDeployed }) {
   }, [isDeployed]);
 
   return (
-    <div className="max-w-[500px] mx-auto deployed-contracts">
-      <h2>Deployed Contracts</h2>
-      <div className="deployed-contract-list">
-        {deployedContracts.map((contract, index) => (
-          <EachContract
-            contractInStorage={contract}
-            key={index}
-            index={index}
-          />
-        ))}
+    <>{deployedContracts.length != 0 &&
+      <div className="max-w-[500px] mx-auto deployed-contracts">
+        <h2>Deployed Contracts</h2>
+        <div className="deployed-contract-list">
+          {deployedContracts.map((contract, index) => (
+            <EachContract
+              contractInStorage={contract}
+              key={index}
+              index={index}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    }</>
   );
 }
 
@@ -42,6 +44,7 @@ const EachContract = (props) => {
   const selectContract = () => setSelectedContract((prev) => !prev);
 
   const copyAddress = () => {
+    console.log("copying address")
     navigator.clipboard.writeText(contractInStorage.address);
     setCopied(true);
   };
@@ -61,15 +64,18 @@ const EachContract = (props) => {
         ) : (
           <KeyboardArrowRight className="icon" />
         )}
-        <span onClick={selectContract}>
+        <span className="contract-address" onClick={selectContract}>
           Address:{contractInStorage.address}
         </span>
-        {!copied ? (
-          <CopyAll className="icon" onClick={copyAddress} />
+        {!copied ? (<span onClick={copyAddress}>
+          <CopyAll className="icon" />
+        </span>
         ) : (
           <Done className="icon" />
         )}
-        <Close className="icon" onClick={() => deleteContract(index)} />
+        <span onClick={() => deleteContract(index)}>
+          <Close className="icon" />
+        </span>
       </Button>
       {selectedContract && (
         <ContractFunctions
