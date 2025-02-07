@@ -12,42 +12,43 @@ const ApprovePanel = () => {
   const [autoApproveTime, setAutoApproveTime] = useState(15);
 
   const isAvailableToApprove = useMemo(() => {
-    if (state.isLoading) return false
-    if (!workflow) return false
+    if (state.isLoading) return false;
+    if (!workflow) return false;
     if (currentMessages.history.length === 0) return false;
 
     const assistor = workflow.assistors[stepId];
-    if (currentMessages.history.length >= assistor.minChatCount * 2) return true;
-}, [state.contracts, currentMessages, stepId, state.isLoading])
+    if (currentMessages.history.length >= assistor.minChatCount * 2)
+      return true;
+  }, [state.contracts, currentMessages, stepId, state.isLoading]);
 
-useEffect(() => {
-    setAutoApproveTime((autoApproveTime) => state.isLoading ? 100 : 20)
-}, [stepId, state.isLoading])
+  useEffect(() => {
+    setAutoApproveTime((autoApproveTime) => (state.isLoading ? 100 : 20));
+  }, [stepId, state.isLoading]);
 
-useEffect(() => {
+  useEffect(() => {
     const interval = setInterval(() => {
-        setAutoApproveTime((autoApproveTime) => {
-            if (autoApproveTime <= 0) return 0;
-            return autoApproveTime - 1
-        })
-    }, 1000)
+      setAutoApproveTime((autoApproveTime) => {
+        if (autoApproveTime <= 0) return 0;
+        return autoApproveTime - 1;
+      });
+    }, 1000);
     return () => {
-        clearInterval(interval)
-    }
-}, [])
+      clearInterval(interval);
+    };
+  }, []);
 
-const isAutoApprovable = useMemo(() => {
+  const isAutoApprovable = useMemo(() => {
     if (state.isUserActive) return false;
     if (!workflow || workflow.assistors[stepId].isAuto == false) return false;
     if (state.isLoading) return false;
     return true;
-}, [autoApproveTime, state.isUserActive, workflow, state.isLoading])
+  }, [autoApproveTime, state.isUserActive, workflow, state.isLoading]);
 
-useEffect(() => {
+  useEffect(() => {
     if (!isAutoApprovable) return;
     if (autoApproveTime > 0) return;
     approve();
-}, [autoApproveTime, isAutoApprovable])
+  }, [autoApproveTime, isAutoApprovable]);
 
   return (
     <>

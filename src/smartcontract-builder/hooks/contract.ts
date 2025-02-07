@@ -105,14 +105,18 @@ const useContract = () => {
       _addMessage(stepId, { role: "user", content: message });
       const data = { _id, stepId, content: message };
       const botResponse = await serverProvider.sendMessage(data);
-      checkError(botResponse)
+      checkError(botResponse);
       // typeWriteEffect
-      updateTypingMessage(_id, stepId, isApprove ? 1 : currentMessages?.history.length);
+      updateTypingMessage(
+        _id,
+        stepId,
+        isApprove ? 1 : currentMessages?.history.length
+      );
 
       _addMessage(stepId, botResponse.responseMessage);
       await getToken();
       await updateContracts(address);
-      
+
       return botResponse.responseMessage ? true : false;
     } catch (error: any) {
       update({ isLoading: false, isUserActive: true });
@@ -135,8 +139,13 @@ const useContract = () => {
   const approve = async () => {
     try {
       update({ isLoading: true });
+
       const result = await _saveResult();
+
+      console.log("result", result);
+
       checkError(result);
+
       if (state.stepId === currentContract.steps.length - 1) {
         update({ isFinalStep: true });
         await updateContracts(address);
@@ -150,7 +159,7 @@ const useContract = () => {
         state.stepId + 1,
         true
       );
-      
+
       update({ stepId: state.stepId + 1 });
       update({ isLoading: false, isUserActive: !response });
     } catch (error: any) {
@@ -167,12 +176,12 @@ const useContract = () => {
         stepId: state.stepId,
       };
       const result = await serverProvider.saveResult(data);
+
       return result;
     } catch (error: any) {
       console.log("saveResultError: ", error.message);
     }
   };
-
 
   const changeStepId = (id: number) => {
     if (!currentContract) {
@@ -195,7 +204,6 @@ const useContract = () => {
     if (!results[results.length - 2]?.content) {
       createNotification("error", "There is no result available.");
       return;
-
     }
     update({ isFinalStep: true });
   };

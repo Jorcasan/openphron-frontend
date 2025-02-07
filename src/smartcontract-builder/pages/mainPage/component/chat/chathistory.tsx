@@ -67,8 +67,6 @@ const ChatMessage = ({
     }
   }, [isTypingMessage]);
 
-  console.log("message?.content", message?.content);
-
   return (
     <div
       className={`chat-message ${
