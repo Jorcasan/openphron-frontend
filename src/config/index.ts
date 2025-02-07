@@ -8,6 +8,8 @@ import {
   avalanche,
   base,
   baseSepolia,
+  berachain,
+  berachainTestnet,
   boba,
   bobaSepolia,
   celo,
@@ -20,6 +22,7 @@ import {
   gnosis,
   gnosisChiado,
   harmonyOne,
+  holesky,
   klaytn,
   mainnet,
   metis,
@@ -88,6 +91,9 @@ export const wagmiConfig = getDefaultConfig({
     telosTestnet,
     zksync,
     zksyncSepoliaTestnet,
+    berachain,
+    berachainTestnet,
+    holesky
   ],
   // ssr: true, // If your dApp uses server side rendering (SSR)
 });
