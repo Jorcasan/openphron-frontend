@@ -88,7 +88,8 @@ export default function MultiStepForm() {
   };
 
   return showWorkflowStep ? (
-    <WorkflowSteps requirements={requirements} onStartAgain={onStartAgain} />
+    // requirements={requirements} onStartAgain={onStartAgain}
+    <WorkflowSteps />
   ) : (
     <div className="max-w-[500px] mx-auto">
       <h2 className="text-center text-2xl md:text-3xl font-bold mb-4">

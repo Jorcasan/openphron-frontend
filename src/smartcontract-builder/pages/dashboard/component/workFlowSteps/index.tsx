@@ -21,13 +21,15 @@ function camelToNormal(text: string) {
     .replace(/^./, (str) => str.toUpperCase()); // Capitalize first letter
 }
 
-interface WorkflowStepsProps {
-  requirements: { [x: string]: string };
-  onStartAgain: () => void;
-}
+// interface WorkflowStepsProps {
+//   requirements: { [x: string]: string };
+//   onStartAgain: () => void;
+// }
 
-function WorkflowSteps(props: WorkflowStepsProps) {
-  const { requirements, onStartAgain } = props;
+// props: WorkflowStepsProps
+
+function WorkflowSteps() {
+  // const { requirements, onStartAgain } = props;
 
   const { address } = useAccount();
   const navigate = useNavigate();
@@ -45,16 +47,16 @@ function WorkflowSteps(props: WorkflowStepsProps) {
       return;
     }
 
-    const _idea =
-      idea +
-      `\n
-Scope:
-${Object.entries(requirements)
-  .map(([key, value]) => `- ${camelToNormal(key)}: ${value}`)
-  .join("\n")}
-`;
+    //     const _idea =
+    //       idea +
+    //       `\n
+    // Scope:
+    // ${Object.entries(requirements)
+    //   .map(([key, value]) => `- ${camelToNormal(key)}: ${value}`)
+    //   .join("\n")}
+    // `;
 
-    const result = await createContract(_idea);
+    const result = await createContract(idea);
     if (!result) {
       return;
     }
@@ -87,12 +89,12 @@ ${Object.entries(requirements)
       ))} */}
 
       <div className="rounded-xl bg-white sm:rounded-[20px] w-full shadow-lg p-3">
-        <Button variant="link" className="p-0" onClick={onStartAgain}>
+        {/* <Button variant="link" className="p-0" onClick={onStartAgain}>
           <ArrowLeft className="w-4 h-4" />
           Go Back
-        </Button>
+        </Button> */}
 
-        <h2 className="font-bold mb-2">Initial Requirements:</h2>
+        {/* <h2 className="font-bold mb-2">Initial Requirements:</h2>
 
         <ul className="flex mb-4  gap-2 flex-wrap">
           {Object.entries(requirements).map(([key, value]) => (
@@ -106,7 +108,7 @@ ${Object.entries(requirements)
               </p>
             </li>
           ))}
-        </ul>
+        </ul> */}
 
         <div>
           <Textarea

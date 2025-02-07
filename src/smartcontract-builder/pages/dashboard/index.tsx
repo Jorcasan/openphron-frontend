@@ -24,7 +24,8 @@ const Dashboard = () => {
       {upgradeModalVisible && (
         <UpgradeModal visible={true} onClose={closeUpgradeModal} />
       )}
-      <RequirementsForm />
+      {/* <RequirementsForm /> */}
+      <WorkflowSteps />
     </div>
   );
 };
