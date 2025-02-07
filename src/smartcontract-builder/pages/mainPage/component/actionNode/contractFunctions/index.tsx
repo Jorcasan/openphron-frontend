@@ -69,11 +69,15 @@ const EachContract = (props) => {
           Address:{contractInStorage.address}
         </span>
         {!copied ? (
-          <CopyAll className="icon" onClick={(e) => { copyAddress(); e.stopPropagation() }} />
+          <span onClick={(e) => { copyAddress(); e.stopPropagation() }} >
+            <CopyAll className="icon" />
+          </span>
         ) : (
           <Done className="icon" />
         )}
-        <Close className="icon" onClick={(e) => { deleteContract(index); e.stopPropagation() }} />
+        <span onClick={(e) => { deleteContract(index); e.stopPropagation() }} >
+          <Close className="icon" />
+        </span>
       </Button>
       {selectedContract && (
         <ContractFunctions
