@@ -3,6 +3,7 @@ export function formatText(text: string): string {
         .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
         .replace(/__(.+?)__/g, '<i>$1</i>');
 }
+
 export const parseMessage = (message: string) => {
     if (!message) return []
     const regex = /```(?:\w+)?\n([\s\S]*?)```/g;
