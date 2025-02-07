@@ -45,12 +45,12 @@ function ContractSidebar() {
     handleMenuClose();
   };
 
-  const sortedContracts = useMemo(() => {
-    return contracts.sort((a, b) => {
-      // @ts-ignore
-      return new Date(b.createdAt) - new Date(a.createdAt);
-    });
-  }, [contracts]);
+  // const sortedContracts = useMemo(() => {
+  //   return contracts.sort((a, b) => {
+  //     // @ts-ignore
+  //     return new Date(b.createdAt) - new Date(a.createdAt);
+  //   });
+  // }, [contracts]);
 
   return (
     <div
@@ -71,7 +71,7 @@ function ContractSidebar() {
         </div>
 
         <div className="overflow-auto max-h-[41vh] space-y-3 scrollbar-hide">
-          {sortedContracts.map((contract, index) => (
+          {contracts.map((contract, index) => (
             <Button
               key={index}
               variant={contractId === index ? "default" : "outline"}
