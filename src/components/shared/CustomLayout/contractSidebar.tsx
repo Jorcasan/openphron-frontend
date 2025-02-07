@@ -64,6 +64,7 @@ function ContractSidebar() {
                 <div className="overflow-auto max-h-[41vh] space-y-3 scrollbar-hide">
                     {contracts.map((contract, index) => (
                         <Button
+                            key={index}
                             variant={contractId === index ? "default" : "outline"}
                             onClick={() => changeContract(index)}
                             className="w-full justify-between"

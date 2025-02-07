@@ -58,11 +58,7 @@ function ActionNode() {
           setIsDeployed={setIsDeployed}
         />
       )}
-      {
-        isDeployed && (
-          <DeployedContracts isDeployed={isDeployed} />
-        )
-      }
+      <DeployedContracts isDeployed={isDeployed} />
     </div>
   );
 }

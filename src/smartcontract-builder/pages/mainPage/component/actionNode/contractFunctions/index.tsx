@@ -18,18 +18,22 @@ function DeployedContracts({ isDeployed }) {
   }, [isDeployed]);
 
   return (
-    <div className="max-w-[500px] mx-auto deployed-contracts">
-      <h2>Deployed Contracts</h2>
-      <div className="deployed-contract-list">
-        {deployedContracts.map((contract, index) => (
-          <EachContract
-            contractInStorage={contract}
-            key={index}
-            index={index}
-          />
-        ))}
-      </div>
-    </div>
+    <>
+      {deployedContracts.length > 0 &&
+        <div className="max-w-[500px] mx-auto deployed-contracts">
+          <h2>Deployed Contracts</h2>
+          <div className="deployed-contract-list">
+            {deployedContracts.map((contract, index) => (
+              <EachContract
+                contractInStorage={contract}
+                key={index}
+                index={index}
+              />
+            ))}
+          </div>
+        </div>
+      }
+    </>
   );
 }
 
@@ -42,34 +46,34 @@ const EachContract = (props) => {
   const selectContract = () => setSelectedContract((prev) => !prev);
 
   const copyAddress = () => {
-    navigator.clipboard.writeText(contractInStorage.address);
-    setCopied(true);
+    try {
+      navigator.clipboard.writeText(contractInStorage.address);
+      setCopied(true);
+      setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch (error: any) {
+      console.log("Error copying address:", error.message);
+    }
   };
-
-  useEffect(() => {
-    if (!copied) return;
-    setTimeout(() => {
-      setCopied(false);
-    }, 2000);
-  }, [copied]);
 
   return (
     <div key={index} className="deployed-contract">
-      <Button variant="outline">
+      <Button variant="outline" onClick={selectContract} >
         {selectedContract ? (
           <KeyboardArrowDown className="icon" />
         ) : (
           <KeyboardArrowRight className="icon" />
         )}
-        <span onClick={selectContract}>
+        <span>
           Address:{contractInStorage.address}
         </span>
         {!copied ? (
-          <CopyAll className="icon" onClick={copyAddress} />
+          <CopyAll className="icon" onClick={(e) => { copyAddress(); e.stopPropagation() }} />
         ) : (
           <Done className="icon" />
         )}
-        <Close className="icon" onClick={() => deleteContract(index)} />
+        <Close className="icon" onClick={(e) => { deleteContract(index); e.stopPropagation() }} />
       </Button>
       {selectedContract && (
         <ContractFunctions
