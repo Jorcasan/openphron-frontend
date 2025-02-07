@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
@@ -8,11 +8,16 @@ import AnsiToHtml from "ansi-to-html";
 import { formatText, generateChartCode, parseMessage } from "../../utils";
 import "./index.scss";
 
-const ContentViewer = ({ content }: { content: any }) => {
+interface ContentViewerProps {
+  content: any;
+  isTypingMessage?: boolean;
+}
+
+const ContentViewer = ({ content, isTypingMessage = false }: ContentViewerProps) => {
   const [copySuccess, setCopySuccess] = useState<boolean>(false);
+  const [displayText, setDisplayText] = useState("");
 
   const outputRef = useRef<HTMLDivElement>(null);
-
   const parseContent = parseMessage(content);
 
   const handleCopyCode = (chartData: string): void => {
@@ -39,8 +44,26 @@ const ContentViewer = ({ content }: { content: any }) => {
     }
   };
 
+  useEffect(() => {
+    if (!isTypingMessage || !content) return;
+    let currentIndex = 0;
+
+    const typeWriter = () => {
+      if (currentIndex < parseContent.length) {
+        const chunkSize = 5;
+        const nextIndex = Math.min(currentIndex + chunkSize, parseContent.length);
+        setDisplayText(parseContent.slice(0, nextIndex));
+        currentIndex = nextIndex;
+        setTimeout(typeWriter, 5);
+      } else {
+
+      }
+    };
+    setDisplayText("");
+    typeWriter();
+  }, [content])
+
   return (
-    // max-h-[360px]
     <div className="overflow-auto">
       {parseContent.map((part, index) => {
         if (part.type === "code") {
@@ -61,7 +84,7 @@ const ContentViewer = ({ content }: { content: any }) => {
                   <span>Copied!</span>
                 </div>
               )}
-              <div key={index} style={{ margin: "0.5rem 0" }} ref={outputRef}>
+              <div key={index} ref={outputRef}>
                 <SyntaxHighlighter language="javascript" style={vscDarkPlus}>
                   {part.content}
                 </SyntaxHighlighter>
@@ -73,7 +96,7 @@ const ContentViewer = ({ content }: { content: any }) => {
         const htmlContent = ansiToHtml.toHtml(formatText(part.content));
 
         return (
-          <div key={index} style={{ margin: "0.5rem 0" }}>
+          <div key={index}>
             <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
           </div>
         );

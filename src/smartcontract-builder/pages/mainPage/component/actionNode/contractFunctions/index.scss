@@ -19,14 +19,14 @@
         .deployed-contract {
 
             button {
-                width: 80%;
+                width: 85%;
                 cursor: pointer;
                 margin-left: 10%;
                 margin-bottom: 10px;
                 font-size: 0.7em;
 
-                span {
-                    width: 80%;
+                .contract-address {
+                    width: 70%;
                     color: #9e9e9e;
                     overflow: hidden;
                     text-overflow: ellipsis;

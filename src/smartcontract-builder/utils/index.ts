@@ -1,8 +1,12 @@
 export function formatText(text: string): string {
     return text
         .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
-        .replace(/__(.+?)__/g, '<i>$1</i>');
+        .replace(/__(.+?)__/g, '<i>$1</i>')
+        .replace(/\* (.+)/g, '<ul><li>$1</li></ul>')
+        .replace(/^\d+\. (.+)/gm, '<ol><li>$1</li></ol>')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 }
+
 export const parseMessage = (message: string) => {
     if (!message) return []
     const regex = /```(?:\w+)?\n([\s\S]*?)```/g;
@@ -28,9 +32,9 @@ export const generateChartCode = (chartData: string) => {
     return codeString;
 };
 
-export const validateParameters = (parameters) => {
+export const validateParameters = (parameters: any) => {
     let flag = true;
-    parameters.forEach(element => {
+    parameters.forEach((element: any) => {
         if (!element) {
             flag = false;
             return;
@@ -39,7 +43,7 @@ export const validateParameters = (parameters) => {
     return flag;
 }
 
-export const displayData = (data) => {
+export const displayData = (data: any) => {
     if (typeof data === 'undefined') {
         return 'undefined';
     }
@@ -84,7 +88,7 @@ export const tokenize = (message: string) => {
     return Math.ceil(message.length / averageTokenLength);
 }
 
-export const priceValue = (id) => {
+export const priceValue = (id: number) => {
     if (id == 1) {
         return 9.99;
     }

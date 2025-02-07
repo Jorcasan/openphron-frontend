@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { AlertTriangle, CheckCircle, Code, ChevronDown, ChevronUp } from 'lucide-react';
 import LoadingButton from 'smartcontract-builder/components/buttons';
 import AnsiToHtml from "ansi-to-html";
@@ -40,7 +40,6 @@ const ErrorMessage = (props: ErrorMessageProps) => {
                 </div>
                 <div className="message-text">
                     <h4>{isCompileError ? 'Compilation' : 'Test'} {hasError ? 'Failed' : 'Passed'}</h4>
-
                     <div
                         className="details-toggle"
                         onClick={toggleDetails}

@@ -58,4 +58,5 @@ const useOracle = ({ id }): UseOracleReturn => {
         updateQuestion
     };
 };
+
 export default useOracle;

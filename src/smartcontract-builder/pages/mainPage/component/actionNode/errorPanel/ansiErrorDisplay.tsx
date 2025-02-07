@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import AnsiToHtml from "ansi-to-html";
 import { Copy, Loader, StopCircle } from "lucide-react";
 import { Button } from "@mui/material";
@@ -23,6 +23,8 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
     const [displayText, setDisplayText] = useState("");
     const [isComplete, setIsComplete] = useState(false);
     const [isTyping, setIsTyping] = useState(true);
+    const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+    const [savedCurrentIndex, setSavedCurrentIndex] = useState(0);
 
     const copyErrorToClipboard = (): void => {
         try {
@@ -38,24 +40,32 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
     useEffect(() => {
         if (!errors?.message) return;
         const cleanedError = cleanErrorMessage(errors);
-        let currentIndex = 0;
+        let currentIndex = savedCurrentIndex;
 
         const typeWriter = () => {
             if (currentIndex < cleanedError.length && isTyping) {
-                const chunkSize = 200;
+                const chunkSize = 50;
                 const nextIndex = Math.min(currentIndex + chunkSize, cleanedError.length);
                 setDisplayText(cleanedError.slice(0, nextIndex));
                 currentIndex = nextIndex;
-                setTimeout(typeWriter, 5);
+                setSavedCurrentIndex(currentIndex);
+                typingTimeoutRef.current = setTimeout(typeWriter, 50);
+
             } else {
                 setIsComplete(true);
-                setIsTyping(false);
             }
         };
-        setDisplayText("");
-        typeWriter();
 
-    }, [errors]);
+        if (isTyping) {
+            typeWriter();
+        }
+
+        return () => {
+            if (typingTimeoutRef.current) {
+                clearTimeout(typingTimeoutRef.current);
+            }
+        };
+    }, [errors, isTyping]);
 
     useEffect(() => {
         if (outputRef.current) {
@@ -88,20 +98,37 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
                     )}
                 </div>
                 <div className="actions">
-                    {isTyping ? (
+                    {!isComplete ? isTyping ? (
                         <Button
                             onClick={() => setIsTyping(false)}
-                            className="stop-typing-button"
+                            className="stop typing-button"
                             size="small"
+                            variant="contained"
+                            color="secondary"
                         >
                             <StopCircle size={14} />
                             Stop
                         </Button>
-                    ) : copied ? (
-                        <Done className="copy-icon success" />
                     ) : (
-                        <Copy className="copy-icon" onClick={copyErrorToClipboard} />
-                    )}
+                        <Button
+                            onClick={() => setIsTyping(true)}
+                            className="continue typing-button"
+                            size="small"
+                            variant="contained"
+                            color="primary"
+
+                        >
+                            Continue
+                        </Button>
+                    ) : ""}
+                    {
+                        copied ? (
+                            <Done className="copy-icon success" />
+                        ) : (
+                            <Copy className="copy-icon" onClick={copyErrorToClipboard} />
+                        )
+                    }
+
                 </div>
             </div>
             <div

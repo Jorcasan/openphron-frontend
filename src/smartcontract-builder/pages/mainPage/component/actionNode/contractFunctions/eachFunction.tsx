@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Button, Input } from '@mui/material';
 import { East, South } from '@mui/icons-material';
 import { displayData, validateParameters } from '../../../../../utils';
@@ -12,8 +12,7 @@ function EachFunction({ functionInfo, contractInStorage }) {
         Array(inputInfos.length).fill("")
     );
 
-
-    const handleInputChange = (index, value) => {
+    const handleInputChange = (index: number, value: any) => {
         const newValues = [...inputValues];
         newValues[index] = value;
         setInputValues(newValues);
@@ -22,7 +21,7 @@ function EachFunction({ functionInfo, contractInStorage }) {
     const transact = async () => {
         try {
             if (!contractInStorage) throw new Error("Contract instance is not initialized.");
-            if(!validateParameters(inputValues)) return;
+            if (!validateParameters(inputValues)) return;
             const tx = await contractInStorage.contract[name](...inputValues);
             if (stateMutability === "view") {
                 setResult(tx);
@@ -34,11 +33,9 @@ function EachFunction({ functionInfo, contractInStorage }) {
         }
     };
 
-
     const openOrClose = () => {
         setShowDetailInfo(prev => !prev);
         if (inputInfos.length === 0) transact();
-
     }
 
     return (
@@ -64,19 +61,19 @@ function EachFunction({ functionInfo, contractInStorage }) {
     );
 }
 
-const Inputs = (props) => {
+const Inputs = (props: any) => {
     const { inputInfos, handleInputChange } = props;
     return (
         <div className='labels-inputs' >
             <div className='labels' >
                 {
-                    inputInfos.map((inputInfo, index) => <h4 key={index} >{inputInfo.name}</h4>)
+                    inputInfos.map((inputInfo: any, index: number) => <h4 key={index} >{inputInfo.name}</h4>)
                 }
             </div>
             <div className='inputs' >
                 {
-                    inputInfos.map((inputInfo, index) =>
-                        <Input key={index} className='input' onChange={(e) => handleInputChange(index, e.target.value)} placeholder={`${inputInfo.type}`} />
+                    inputInfos.map((inputInfo: any, index: number) =>
+                        <Input key={index} className='input' onChange={(e: any) => handleInputChange(index, e.target.value)} placeholder={`${inputInfo.type}`} />
                     )
                 }
             </div>

@@ -1,6 +1,5 @@
 import "./index.scss"
 
-
 const Button = ({ value, isLoading, onClick, }: any) => {
     return (<>
         {isLoading ? (

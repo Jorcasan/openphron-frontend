@@ -2,9 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ContractContext } from "../../context";
 import useContract from "../../hooks/contract";
-import Loader from "../../components/loader";
 import ResultPage from "./component/result";
-import SideBar from "./component/sidebar";
 import Steps from "./component/steps";
 import Chat from "./component/chat";
 import "./index.scss";
@@ -13,12 +11,13 @@ import useCost from "../../hooks/cost";
 import { Button } from "../../../components/ui/button";
 import { FileText, Plus } from "lucide-react";
 import useContracts from "../../hooks/contracts";
+import ToTopButton from "../../components/totop-button";
+
 
 const MainPage = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;
   const { isFinalStep, results } = useContract();
-  const { upgradeModalVisible, openUpgradeModal, closeUpgradeModal } =
-    useCost();
+  const { upgradeModalVisible, openUpgradeModal, closeUpgradeModal } = useCost();
 
   const { contracts } = useContracts();
 
@@ -44,6 +43,7 @@ const MainPage = () => {
 
   return (
     <div className="w-full  ">
+      <ToTopButton />
       {/* {state.isLoading ? <Loader type={"normal"} /> : <></>} */}
       {upgradeModalVisible && (
         <UpgradeModal visible={true} onClose={closeUpgradeModal} />
@@ -79,7 +79,6 @@ const MainPage = () => {
             ) : (
               <>
                 <Steps />
-
                 {isFinalStep ? <ResultPage results={results} /> : <Chat />}
               </>
             )}

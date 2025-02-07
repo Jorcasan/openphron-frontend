@@ -20,11 +20,11 @@ function ActionNode() {
 
   const compile = async () => {
     try {
-      setError({ message: '' });
+      setError({ form: 'compile', message: '' });
       setIsModalOpen(true);
       setIsLoading(true);
       const result = await compileContract(contractCode);
-      if (!result) return;
+      if (!result) throw new Error("Server Error!");
       if (result.error) {
         setError({
           form: 'compile',
@@ -37,10 +37,7 @@ function ActionNode() {
       setConstructorInfo(getConstructorInfo(result.abi));
       setIsModalOpen(false);
     } catch (error: any) {
-      setError({
-        form: 'compile',
-        message: error.message
-      });
+      setIsModalOpen(false);
     } finally {
       setIsLoading(false);
     }
@@ -61,11 +58,9 @@ function ActionNode() {
           setIsDeployed={setIsDeployed}
         />
       )}
-      {
-        isDeployed && (
-          <DeployedContracts isDeployed={isDeployed} />
-        )
-      }
+      {bytecode && (
+        <DeployedContracts isDeployed={isDeployed} />
+      )}
     </div>
   );
 }

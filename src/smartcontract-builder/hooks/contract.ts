@@ -7,7 +7,7 @@ import useContracts from "./contracts";
 import useWorkflow from "./workflow";
 import useCost from "./cost";
 import { tokenize } from "../utils";
-import { checkError, createNotification, showNotification } from "utils";
+import { checkError, createNotification } from "utils";
 import useTypeWriterEffect from "./typewriter";
 
 const useContract = () => {
@@ -54,16 +54,13 @@ const useContract = () => {
         createNotification("error", "Please sign in!");
         return;
       }
-
       update({ isLoading: true });
       let data = {
         userAddress: address,
-
         initMessage: idea,
       };
       let contract = await serverProvider.createContract(data);
       checkError(contract);
-      // typeWriteEffect
       updateTypingMessage(contract._id, 0, 1);
 
       _addContract(contract);
@@ -73,6 +70,7 @@ const useContract = () => {
       return contract;
     } catch (error: any) {
       update({ isLoading: false, isUserActive: true });
+      checkError(error.message, true);
       console.log("createContractError: ", error.message);
     }
   };
@@ -92,7 +90,6 @@ const useContract = () => {
         createNotification("error", "No contract found.");
         return;
       }
-      // cost management
       if (state.total_token < tokenize(message)) {
         update({ isUpgradeModalVisible: true });
         return false;
@@ -105,8 +102,16 @@ const useContract = () => {
       _addMessage(stepId, { role: "user", content: message });
       const data = { _id, stepId, content: message };
       const botResponse = await serverProvider.sendMessage(data);
-      checkError(botResponse);
+
+      // checkError(botResponse);
       // typeWriteEffect
+      // updateTypingMessage(
+      //   _id,
+      //   stepId,
+      //   isApprove ? 1 : currentMessages?.history.length
+      // );
+
+      checkError(botResponse);
       updateTypingMessage(
         _id,
         stepId,
@@ -120,6 +125,7 @@ const useContract = () => {
       return botResponse.responseMessage ? true : false;
     } catch (error: any) {
       update({ isLoading: false, isUserActive: true });
+      checkError(error.message, true);
       console.log("sendMessageError: ", error.message);
     }
   };
@@ -208,14 +214,13 @@ const useContract = () => {
     update({ isFinalStep: true });
   };
 
-  const deleteContract = async (id) => {
+  const deleteContract = async (id: number = state.contractId) => {
     try {
-      if (!window.confirm("Are sure you want to delete?")) return;
+      if (!window.confirm("Are you sure you want to delete this contract?"))
+        return;
       let _id = state.contracts[id]._id;
       const result = await serverProvider.deleteContract(_id);
-
       checkError(result);
-
       update({ contractId: id > 0 ? id - 1 : 0 });
       await updateContracts(address);
     } catch (error: any) {
@@ -231,6 +236,7 @@ const useContract = () => {
       return reply;
     } catch (error: any) {
       console.log("compile-contract-error: ", error.message);
+      checkError(error.message, true);
     }
   };
 
@@ -241,10 +247,11 @@ const useContract = () => {
         testCode,
         contractCode
       );
-      checkError(reply);
+      // checkError(reply);
       return reply;
     } catch (error: any) {
       console.log("test-error: ", error.message);
+      checkError(error.message, true);
     }
   };
 
@@ -266,4 +273,5 @@ const useContract = () => {
     testContract,
   };
 };
+
 export default useContract;
