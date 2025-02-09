@@ -153,8 +153,6 @@ const useContract = () => {
 
       const result = await _saveResult();
 
-      console.log("result", result);
-
       checkError(result);
 
       if (state.stepId === currentContract.steps.length - 1) {
@@ -186,7 +184,10 @@ const useContract = () => {
         _id: currentContract._id,
         stepId: state.stepId,
       };
-      const result = await serverProvider.saveResult(data);
+      const result = await serverProvider.saveResult({
+        ...data,
+        chatMode: state.chatMode,
+      });
 
       return result;
     } catch (error: any) {

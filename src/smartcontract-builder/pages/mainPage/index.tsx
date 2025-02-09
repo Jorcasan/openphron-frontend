@@ -12,12 +12,13 @@ import { Button } from "../../../components/ui/button";
 import { FileText, Plus } from "lucide-react";
 import useContracts from "../../hooks/contracts";
 import ToTopButton from "../../components/totop-button";
-
+import Loader from "../../../smartcontract-builder/components/loader";
 
 const MainPage = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;
   const { isFinalStep, results } = useContract();
-  const { upgradeModalVisible, openUpgradeModal, closeUpgradeModal } = useCost();
+  const { upgradeModalVisible, openUpgradeModal, closeUpgradeModal } =
+    useCost();
 
   const { contracts } = useContracts();
 
@@ -55,7 +56,7 @@ const MainPage = () => {
             ref={content}
             className="relative flex flex-col justify-between pt-5 md:pl-4 w-full overflow-auto"
           >
-            {!state.isLoading && contracts.length === 0 ? (
+            {state.isLoading && contracts.length === 0 ? (
               <div className="max-w-6xl mx-auto space-y-6">
                 <div className="border rounded-lg p-8 text-center bg-card/50">
                   <div className="max-w-sm mx-auto space-y-4">
