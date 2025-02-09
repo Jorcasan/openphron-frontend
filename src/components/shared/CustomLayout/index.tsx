@@ -275,23 +275,25 @@ export default function DashboardLayout({
             </h2>
           </div>
           <div className="flex flex-col-reverse xl:flex-row gap-4 items-end w-full justify-end space-x-4">
-            <div className="w-full max-w-[180px]">
-              <Label className="font-bold">Select Chat Mode</Label>
-              <Select
-                value={state.chatMode}
-                onValueChange={(v) => {
-                  update({ chatMode: v });
-                }}
-              >
-                <SelectTrigger className="mt-1 bg-white rounded-xl">
-                  <SelectValue placeholder="Mode" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Basic">Basic</SelectItem>
-                  <SelectItem value="Advance">Advance</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+            {address ? (
+              <div className="w-full max-w-[180px]">
+                <Label className="font-bold">Select Chat Mode</Label>
+                <Select
+                  value={state.chatMode}
+                  onValueChange={(v) => {
+                    update({ chatMode: v });
+                  }}
+                >
+                  <SelectTrigger className="mt-1 bg-white rounded-xl">
+                    <SelectValue placeholder="Mode" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Basic">Basic</SelectItem>
+                    <SelectItem value="Advance">Advance</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            ) : null}
             <ConnectButton />
           </div>
         </div>
