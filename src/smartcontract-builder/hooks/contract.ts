@@ -48,7 +48,7 @@ const useContract = () => {
     return results[3].content;
   }, [results]);
 
-  const createContract = async (idea: string) => {
+  const createContract = async (idea: string, chatMode: string) => {
     try {
       if (!state.isAuth) {
         createNotification("error", "Please sign in!");
@@ -58,6 +58,7 @@ const useContract = () => {
       let data = {
         userAddress: address,
         initMessage: idea,
+        chatMode: chatMode,
       };
       let contract = await serverProvider.createContract(data);
       checkError(contract);
@@ -101,7 +102,11 @@ const useContract = () => {
       const stepId = !_stepId ? state.stepId : _stepId;
       _addMessage(stepId, { role: "user", content: message });
       const data = { _id, stepId, content: message };
-      const botResponse = await serverProvider.sendMessage(data);
+
+      const botResponse = await serverProvider.sendMessage({
+        ...data,
+        chatMode: state.chatMode,
+      });
 
       // checkError(botResponse);
       // typeWriteEffect

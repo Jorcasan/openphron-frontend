@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "../ui/button";
@@ -20,6 +20,7 @@ import ContractPattern from "./ContractPattern";
 import ContractEditor from "./ContractEditor";
 import { contractFormSchema, type ContractFormValues } from "../../lib/schema";
 import WorkflowSteps from "../../smartcontract-builder/pages/dashboard/component/workFlowSteps";
+import { ContractContext } from "../../smartcontract-builder/context";
 
 const steps = [
   { title: "Contract Scope", component: ContractScope },
@@ -35,6 +36,8 @@ const steps = [
 ];
 
 export default function MultiStepForm() {
+  const { state } = useContext(ContractContext) as ContractContextValue;
+
   const [currentStep, setCurrentStep] = useState(0);
 
   const [showWorkflowStep, setShowWorkflowStep] = useState(false);
@@ -87,47 +90,51 @@ export default function MultiStepForm() {
     setShowWorkflowStep(false);
   };
 
-  return showWorkflowStep ? (
-    <WorkflowSteps requirements={requirements} onStartAgain={onStartAgain} />
-  ) : (
-    <div className="max-w-[500px] mx-auto">
-      <h2 className="text-center text-2xl md:text-3xl font-bold mb-4">
-        Need a smart contract? <br />
-        <span className="text-xl font-normal">
-          Let AI handle the heavy lifting!
-        </span>
-      </h2>
-      <Card className="w-full bg-white/70 shadow-none max-w-4xl mx-auto">
-        <CardHeader>
-          <CardTitle className="text-2xl font-bold">
-            {steps[currentStep].title}
-          </CardTitle>
-        </CardHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <CardContent className="">
-              <CurrentStepComponent />
-            </CardContent>
-            <CardFooter className="flex justify-between">
-              <Button
-                type="button"
-                onClick={prevStep}
-                disabled={currentStep === 0}
-                variant="outline"
-              >
-                Previous
-              </Button>
-              {currentStep === steps.length - 1 ? (
-                <Button type="submit">Proceed to Chat</Button>
-              ) : (
-                <Button type="button" onClick={nextStep}>
-                  Next
-                </Button>
-              )}
-            </CardFooter>
-          </form>
-        </Form>
-      </Card>
-    </div>
-  );
+  // if (state.chatMode === "Basic") {
+  // }
+  return <WorkflowSteps chatMode={state.chatMode} />;
+
+  // return showWorkflowStep ? (
+  //   <WorkflowSteps requirements={requirements} onStartAgain={onStartAgain} />
+  // ) : (
+  //   <div className="max-w-[500px] mx-auto">
+  //     <h2 className="text-center text-2xl md:text-3xl font-bold mb-4">
+  //       Need a smart contract? <br />
+  //       <span className="text-xl font-normal">
+  //         Let AI handle the heavy lifting!
+  //       </span>
+  //     </h2>
+  //     <Card className="w-full bg-white/70 shadow-none max-w-4xl mx-auto">
+  //       <CardHeader>
+  //         <CardTitle className="text-2xl font-bold">
+  //           {steps[currentStep].title}
+  //         </CardTitle>
+  //       </CardHeader>
+  //       <Form {...form}>
+  //         <form onSubmit={form.handleSubmit(onSubmit)}>
+  //           <CardContent className="">
+  //             <CurrentStepComponent />
+  //           </CardContent>
+  //           <CardFooter className="flex justify-between">
+  //             <Button
+  //               type="button"
+  //               onClick={prevStep}
+  //               disabled={currentStep === 0}
+  //               variant="outline"
+  //             >
+  //               Previous
+  //             </Button>
+  //             {currentStep === steps.length - 1 ? (
+  //               <Button type="submit">Proceed to Chat</Button>
+  //             ) : (
+  //               <Button type="button" onClick={nextStep}>
+  //                 Next
+  //               </Button>
+  //             )}
+  //           </CardFooter>
+  //         </form>
+  //       </Form>
+  //     </Card>
+  //   </div>
+  // );
 }
