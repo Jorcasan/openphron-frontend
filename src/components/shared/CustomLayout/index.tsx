@@ -70,7 +70,7 @@ export default function DashboardLayout({
       getToken();
     }
 
-    if (!isLoading&&!isAuth) {
+    if (!isLoading && !isAuth) {
       navigator("/");
     }
   }, [isAuth, address]);
@@ -143,13 +143,11 @@ export default function DashboardLayout({
     return navItems.map((item) => (
       <Link key={item.id} to={item.href}>
         <motion.div
-          className={`flex items-center space-x-3 mx-3 my-1 px-3 py-2 rounded-md text-sm transition-colors duration-200 ${
-            isExpanded || isMobile ? "" : "justify-center"
-          } ${
-            pathname === item.href
+          className={`flex items-center space-x-3 mx-3 my-1 px-3 py-2 rounded-md text-sm transition-colors duration-200 ${isExpanded || isMobile ? "" : "justify-center"
+            } ${pathname === item.href
               ? "bg-[#e5e5ff] text-primary"
               : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-          }`}
+            }`}
           onClick={() => {
             setActiveLink(item.label);
             if (isMobile) setIsMobileMenuOpen(false);
@@ -181,9 +179,8 @@ export default function DashboardLayout({
   const sidebarContent = (
     <>
       <div
-        className={`flex items-center justify-between p-4 ${
-          isExpanded ? "flex-row" : "flex-col"
-        } `}
+        className={`flex items-center justify-between p-4 ${isExpanded ? "flex-row" : "flex-col"
+          } `}
       >
 
         {isExpanded ? (
@@ -250,9 +247,8 @@ export default function DashboardLayout({
       )}
       <main
         ref={mainRef}
-        className={`${
-          isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
-        } flex-1 bg-[#E5E5FF] dark:bg-gray-900`}
+        className={`${isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
+          } flex-1 bg-[#E5E5FF] dark:bg-gray-900`}
       >
         <div
           className="sticky top-0 z-10 bg-[#E5E5FF] dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-center"
@@ -279,11 +275,10 @@ export default function DashboardLayout({
           </div>
         </div>
         <div
-          className={`${
-            pathname === "/dashboard"
+          className={`${pathname === "/dashboard"
               ? "h-[80vh] flex items-center justify-center"
               : ""
-          } px-4 pb-4 md:px-8`}
+            } px-4 pb-4 md:px-8`}
         >
           {children}
         </div>
@@ -305,7 +300,7 @@ export default function DashboardLayout({
         <div
           className="fixed inset-0 bg-black bg-opacity-50 z-10"
           onClick={() => setIsMobileMenuOpen(false)}
-        ></div>
+        />
       )}
     </div>
   );

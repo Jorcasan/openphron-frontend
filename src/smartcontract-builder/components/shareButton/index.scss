@@ -1,0 +1,36 @@
+.share-button {
+    background-color: transparent;
+    color: black;
+    position: fixed;
+    left: 270px;
+    top: 100px;
+    z-index: 1000;
+
+    &:hover {
+        cursor: pointer;
+        color: blue;
+        text-decoration: underline;
+    }
+}
+
+.share-modal {
+    position: fixed;
+    left: 270px;
+    top: 100px;
+    z-index: 1000;
+
+    &-content {
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+
+        &-button {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    }
+}

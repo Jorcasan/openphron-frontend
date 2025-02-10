@@ -49,22 +49,22 @@ const serverProvider = {
         const response = await axios.get(serverProvider.serverUrl + "/workflow");
         return response.data;
     },
-    deleteContract: async (_id) => {
+    deleteContract: async (_id: string) => {
         serverProvider.setAuthentication();
         const response = await axios.delete(serverProvider.serverUrl + `/contract/${_id}`);
         return response.data;
     },
-    compileContract: async (contractCode) => {
+    compileContract: async (contractCode: string) => {
         serverProvider.setAuthentication();
         const response = await axios.post(serverProvider.contractUrl + "/compile", { contractCode });
         return response.data;
     },
-    testContract: async (testCode, contractCode) => {
+    testContract: async (testCode: string, contractCode: string) => {
         serverProvider.setAuthentication();
         const response = await axios.post(serverProvider.contractUrl + "/test", { testCode, contractCode });
         return response.data;
     },
-    reduceTokens: async (token) => {
+    reduceTokens: async (token: number) => {
         serverProvider.setAuthentication();
         const response = await axios.post(serverProvider.serverUrl + "/token/reduce", { token });
         return response.data;
@@ -74,9 +74,14 @@ const serverProvider = {
         const response = await axios.get(serverProvider.serverUrl + "/token");
         return response.data;
     },
-    subscribeToken: async (id) => {
+    subscribeToken: async (id: string) => {
         serverProvider.setAuthentication();
-        const response = await axios.post(serverProvider.serverUrl + "/token/subscribe", {id});
+        const response = await axios.post(serverProvider.serverUrl + "/token/subscribe", { id });
+        return response.data;
+    },
+    shareContract: async (id: string) => {
+        serverProvider.setAuthentication();
+        const response = await axios.post(serverProvider.serverUrl + "/contract/share", { id });
         return response.data;
     }
 }

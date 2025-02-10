@@ -237,11 +237,22 @@ const useContract = () => {
     }
   };
 
+  const shareContract = async (id: string) => {
+    try {
+      const result = await serverProvider.shareContract(id);
+      checkError(result);
+      return result;
+    } catch (error: any) {
+      console.log("share-contract-error: ", error.message);
+    }
+  }
+
   return {
     currentMessages,
     currentContract,
     stepId: state.stepId,
     isFinalStep: state.isFinalStep,
+
     results,
     contractCode,
     testCode,
@@ -253,7 +264,9 @@ const useContract = () => {
     deleteContract,
     compileContract,
     testContract,
+    shareContract,
   };
 };
+
 
 export default useContract;
