@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import useCost from "../../hooks/cost";
 import AILibraryGrid from "./component/aiLibraryGrid";
 import WorkflowSteps from "./component/workFlowSteps";
@@ -6,6 +6,7 @@ import UpgradeModal from "../mainPage/component/upgrade";
 import "./index.scss";
 import useAuth from "smartcontract-builder/hooks/auth";
 import { useNavigate } from "react-router-dom";
+import RequirementsForm from "../../../components/RequirementsForm";
 
 const Dashboard = () => {
   const { upgradeModalVisible, closeUpgradeModal } = useCost();
@@ -23,11 +24,8 @@ const Dashboard = () => {
       {upgradeModalVisible && (
         <UpgradeModal visible={true} onClose={closeUpgradeModal} />
       )}
-      <section className="">
-        {/* <AILibraryGrid /> */}
-        <div className="subscribeButton"></div>
-        <WorkflowSteps />
-      </section>
+      {/* <RequirementsForm /> */}
+      <WorkflowSteps />
     </div>
   );
 };
