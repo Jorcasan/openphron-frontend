@@ -1,8 +1,12 @@
 export function formatText(text: string): string {
     return text
         .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
-        .replace(/__(.+?)__/g, '<i>$1</i>');
+        .replace(/__(.+?)__/g, '<i>$1</i>')
+        .replace(/\* (.+)/g, '<ul><li>$1</li></ul>')
+        .replace(/^\d+\. (.+)/gm, '<ol><li>$1</li></ol>')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 }
+
 export const parseMessage = (message: string) => {
     if (!message) return []
     const regex = /```(?:\w+)?\n([\s\S]*?)```/g;

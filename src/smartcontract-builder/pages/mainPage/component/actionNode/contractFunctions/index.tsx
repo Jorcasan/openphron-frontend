@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import "./index.scss";
+// import "./index.scss";
 import ContractFunctions from "./functions";
 import useToDeployContract from "../../../../../hooks/deploy";
 import {
@@ -18,20 +18,22 @@ function DeployedContracts({ isDeployed }) {
   }, [isDeployed]);
 
   return (
-    <>{deployedContracts.length != 0 &&
-      <div className="max-w-[500px] mx-auto deployed-contracts">
-        <h2>Deployed Contracts</h2>
-        <div className="deployed-contract-list">
-          {deployedContracts.map((contract, index) => (
-            <EachContract
-              contractInStorage={contract}
-              key={index}
-              index={index}
-            />
-          ))}
+    <>
+      {deployedContracts.length > 0 && (
+        <div className="max-w-[500px] mx-auto deployed-contracts">
+          <h2 className="mb-4 font-bold text-lg pt-2">Deployed Contract(s)</h2>
+          <div className="deployed-contract-list">
+            {deployedContracts.map((contract, index) => (
+              <EachContract
+                contractInStorage={contract}
+                key={index}
+                index={index}
+              />
+            ))}
+          </div>
         </div>
-      </div>
-    }</>
+      )}
+    </>
   );
 }
 
@@ -44,39 +46,60 @@ const EachContract = (props) => {
   const selectContract = () => setSelectedContract((prev) => !prev);
 
   const copyAddress = () => {
-    console.log("copying address")
-    navigator.clipboard.writeText(contractInStorage.address);
-    setCopied(true);
+    try {
+      navigator.clipboard.writeText(contractInStorage.address);
+      setCopied(true);
+      setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch (error: any) {
+      console.log("Error copying address:", error.message);
+    }
   };
-
-  useEffect(() => {
-    if (!copied) return;
-    setTimeout(() => {
-      setCopied(false);
-    }, 2000);
-  }, [copied]);
 
   return (
     <div key={index} className="deployed-contract">
-      <Button variant="outline">
+      <div className="flex mb-5 items-center gap-6 justify-center">
         {selectedContract ? (
-          <KeyboardArrowDown className="icon" />
+          <KeyboardArrowDown
+            className="icon cursor-pointer"
+            onClick={selectContract}
+          />
         ) : (
-          <KeyboardArrowRight className="icon" />
+          <KeyboardArrowRight
+            className="icon  cursor-pointer"
+            onClick={selectContract}
+          />
         )}
-        <span className="contract-address" onClick={selectContract}>
-          Address:{contractInStorage.address}
+
+        <Button className="px-5" variant="outline" onClick={selectContract}>
+          <span>
+            Address:{contractInStorage.address.substring(0, 6)}...
+            {contractInStorage.address.substring(12, 20)}
+          </span>
+          {!copied ? (
+            <span
+              onClick={(e) => {
+                copyAddress();
+                e.stopPropagation();
+              }}
+            >
+              <CopyAll className="icon" />
+            </span>
+          ) : (
+            <Done className="icon" />
+          )}
+        </Button>
+        <span
+          onClick={(e) => {
+            deleteContract(index);
+            e.stopPropagation();
+          }}
+          className="text-red-500 "
+        >
+          <Close className="w-3 h-3" />
         </span>
-        {!copied ? (<span onClick={copyAddress}>
-          <CopyAll className="icon" />
-        </span>
-        ) : (
-          <Done className="icon" />
-        )}
-        <span onClick={() => deleteContract(index)}>
-          <Close className="icon" />
-        </span>
-      </Button>
+      </div>
       {selectedContract && (
         <ContractFunctions
           contractInStorage={contractInStorage}

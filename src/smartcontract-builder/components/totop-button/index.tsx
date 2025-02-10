@@ -13,15 +13,13 @@ const ToTopButton = () => {
 
     return (
         isVisible ? (
-            <div className="to-top-button">
-                <button onClick={() => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth"
-                    });
-                }}>
-                    <ArrowUpward />
-                </button>
+            <div className="to-top-button" onClick={() => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            }}>
+                <ArrowUpward />
             </div>
         ) : null
     );

@@ -15,20 +15,20 @@ function ActionNode() {
   const [bytecode, setBytecode] = useState<string>("");
   const [constructorInfo, setConstructorInfo] = useState<any[]>([]);
   const [isDeployed, setIsDeployed] = useState<boolean>(false);
-  const [error, setError] = useState<any>({ form: 'compile', message: '' });
+  const [error, setError] = useState<any>({ form: "compile", message: "" });
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const compile = async () => {
     try {
-      setError({ form: 'compile', message: '' });
+      setError({ form: "compile", message: "" });
       setIsModalOpen(true);
       setIsLoading(true);
       const result = await compileContract(contractCode);
       if (!result) throw new Error("Server Error!");
       if (result.error) {
         setError({
-          form: 'compile',
-          message: result.error
+          form: "compile",
+          message: result.error,
         });
         return;
       }
@@ -49,7 +49,11 @@ function ActionNode() {
 
   return (
     <div className="flex flex-col action-node">
-      <ErrorPanel errors={error} isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
+      <ErrorPanel
+        errors={error}
+        isModalOpen={isModalOpen}
+        setIsModalOpen={setIsModalOpen}
+      />
       {bytecode && (
         <DeployContract
           constructorInfo={constructorInfo}
@@ -58,9 +62,7 @@ function ActionNode() {
           setIsDeployed={setIsDeployed}
         />
       )}
-      {bytecode &&
-        <DeployedContracts isDeployed={isDeployed} />
-      }
+      {bytecode && <DeployedContracts isDeployed={isDeployed} />}
     </div>
   );
 }
