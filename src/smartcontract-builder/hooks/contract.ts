@@ -39,13 +39,17 @@ const useContract = () => {
   }, [currentContract, workflow]);
 
   const contractCode: string = useMemo(() => {
-    if (results.length < 3) return "";
-    return results[2].content;
+    if (!workflow) return "";
+    if (!workflow.parameters) return "";
+    if (results.length < workflow.parameters.contractNode + 1) return "";
+    return results[workflow.parameters.contractNode].content;
   }, [results]);
 
   const testCode: string = useMemo(() => {
-    if (results.length < 4) return "";
-    return results[3].content;
+    if (!workflow) return "";
+    if (!workflow.parameters) return "";
+    if (results.length < workflow.parameters.testNode + 1) return "";
+    return results[workflow.parameters.testNode].content;
   }, [results]);
 
   const createContract = async (idea: string) => {
