@@ -1,4 +1,11 @@
-import { FileText, Home, Library, Send, Triangle } from "lucide-react";
+import {
+  FileText,
+  Home,
+  Library,
+  Send,
+  Triangle,
+  FileCheck2,
+} from "lucide-react";
 
 export const navItems = [
   {
@@ -31,4 +38,10 @@ export const navItems = [
     href: "/subscriptions",
     icon: Triangle,
   },
+  // {
+  //   id: 6,
+  //   label: "Deployed Contracts",
+  //   href: "/deployed-contracts",
+  //   icon: FileCheck2,
+  // },
 ];

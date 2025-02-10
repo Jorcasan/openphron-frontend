@@ -14,7 +14,10 @@ const Steps = () => {
   }, [workflow]);
 
   return (
-    <div className="container w-full pt-14 md:pt-0 pb-3 place-content-center flex overflow-auto" id="steps">
+    <div
+      className="container sticky top-0 pt-4 bg bg-[#E5E5FF] z-50 w-full pb-3 place-content-center flex"
+      id="steps"
+    >
       {steps.map((step: string, index: number) => (
         <div className="flex gap-3 items-center w-full" key={index}>
           <Step
@@ -26,10 +29,7 @@ const Steps = () => {
           <hr className="hidden lg:block w-[70px] border-primary" />
         </div>
       ))}
-      {
-        steps.length > 0 &&
-        <FinalStep stepId={steps.length} />
-      }
+      {steps.length > 0 && <FinalStep stepId={steps.length} />}
     </div>
   );
 };
@@ -58,8 +58,9 @@ const Step = ({
       onClick={() => changeStepId(index)}
     >
       <div
-        className={`${isCompleted || isActive ? "bg-purple-600 text-white" : "bg-white"
-          } w-7 h-7 text-xs sm:text-sm sm:w-10 sm:h-10 grid cursor-pointer place-content-center mx-auto rounded-full mb-3`}
+        className={`${
+          isCompleted || isActive ? "bg-purple-600 text-white" : "bg-white"
+        } w-7 h-7 text-xs sm:text-sm sm:w-10 sm:h-10 grid cursor-pointer place-content-center mx-auto rounded-full mb-3`}
         data-state={isActive}
       >
         {isCompleted ? <CheckIcon className="w-4 h-4" /> : `0${stepNumber}`}
@@ -81,13 +82,16 @@ const FinalStep = ({ stepId }: { stepId: number }) => {
       onClick={() => changeToFinalStep()}
     >
       <div
-        className={`${isFinalStep ? "bg-purple-600 text-white" : "bg-white"
-          } w-7 h-7 text-xs sm:text-base sm:w-10 sm:h-10 grid cursor-pointer place-content-center mx-auto rounded-full mb-3 `}
+        className={`${
+          isFinalStep ? "bg-purple-600 text-white" : "bg-white"
+        } w-7 h-7 text-xs sm:text-base sm:w-10 sm:h-10 grid cursor-pointer place-content-center mx-auto rounded-full mb-3 `}
         data-state={isFinalStep}
       >
         0{stepNumber}
       </div>
-      <span className="text-[10px] sm:text-xs uppercase tracking-wider">result</span>
+      <span className="text-[10px] sm:text-xs uppercase tracking-wider">
+        result
+      </span>
     </div>
   );
 };

@@ -50,11 +50,11 @@ const MainPage = () => {
         <UpgradeModal visible={true} onClose={closeUpgradeModal} />
       )}
       <div className="max-w-[1390px] mx-auto px-4 xl:px-0">
-        <div className=" flex">
+        <div className="flex">
           {/* <SideBar /> */}
           <div
             ref={content}
-            className="relative flex flex-col justify-between pt-5 md:pl-4 w-full overflow-auto"
+            className="relative h-full flex flex-col justify-between pt-5 md:pl-4 w-full"
           >
             {state.isLoading && contracts.length === 0 ? (
               <div className="max-w-6xl mx-auto space-y-6">

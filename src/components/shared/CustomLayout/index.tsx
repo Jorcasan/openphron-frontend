@@ -32,6 +32,7 @@ const titles = {
   "/create-oracle": "Contribute",
   "/agent": "My Contracts",
   "/subscriptions": "Subscriptions",
+  "/deployed-contract": "Deployed Contracts",
 };
 
 export default function DashboardLayout({
@@ -255,12 +256,12 @@ export default function DashboardLayout({
         } flex-1 bg-[#E5E5FF] dark:bg-gray-900`}
       >
         <div
-          className="sticky top-0 z-10 bg-[#E5E5FF] dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-start xl:items-center"
+          className=" top-0 z-10 bg-[#E5E5FF] dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-start xl:items-center"
           style={{
             borderBottom: "1px solid rgb(67 32 141 / 14%)",
           }}
         >
-          <div className="flex gap-6 items-center">
+          <div className="flex w-full max-w-[400px] gap-6 items-center">
             {isMobile && (
               <button
                 onClick={toggleSidebar}
