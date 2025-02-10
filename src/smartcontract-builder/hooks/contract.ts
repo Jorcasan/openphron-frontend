@@ -261,6 +261,36 @@ const useContract = () => {
     }
   };
 
+  const addDeployedContract = async (
+    contractAddress: string,
+    networkId: string
+  ) => {
+    try {
+      if (!state.isAuth) {
+        createNotification("error", "Please sign in!");
+        return;
+      }
+      update({ isLoading: true });
+      let data = {
+        userAddress: address,
+        contractAddress: contractAddress,
+        networkId: networkId,
+      };
+      let contract = await serverProvider.addDeployedContract(data);
+      checkError(contract);
+      updateTypingMessage(contract._id, 0, 1);
+
+      await getToken();
+      //update({ contractId: state.contracts.length, stepId: 0 });
+      update({ isLoading: false });
+      return contract;
+    } catch (error: any) {
+      update({ isLoading: false, isUserActive: true });
+      checkError(error.message, true);
+      console.log("createContractError: ", error.message);
+    }
+  };
+
   return {
     currentMessages,
     currentContract,
@@ -269,6 +299,7 @@ const useContract = () => {
     results,
     contractCode,
     testCode,
+    addDeployedContract,
     createContract,
     sendMessage,
     approve,
