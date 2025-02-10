@@ -32,6 +32,7 @@ const titles = {
   "/create-oracle": "Contribute",
   "/agent": "My Contracts",
   "/subscriptions": "Subscriptions",
+  "/admin": "Admin Dashboard"
 };
 
 export default function DashboardLayout({
@@ -139,8 +140,20 @@ export default function DashboardLayout({
     }
   };
 
+  // Check if user is admin
+  const isAdmin = useMemo(() => {
+    if (!address) return false;
+    const adminAddresses = process.env.REACT_APP_ADMIN_ADDRESSES?.split(',') || [];
+    return adminAddresses.includes(address.toLowerCase());
+  }, [address]);
+
+  // Filter nav items based on admin status
+  const filteredNavItems = useMemo(() => {
+    return navItems.filter(item => !item.adminOnly || (item.adminOnly && isAdmin));
+  }, [isAdmin]);
+
   const renderedItems = useMemo(() => {
-    return navItems.map((item) => (
+    return filteredNavItems.map((item) => (
       <Link key={item.id} to={item.href}>
         <motion.div
           className={`flex items-center space-x-3 mx-3 my-1 px-3 py-2 rounded-md text-sm transition-colors duration-200 ${
@@ -176,7 +189,7 @@ export default function DashboardLayout({
         </motion.div>
       </Link>
     ));
-  }, [pathname, isExpanded, isMobile]);
+  }, [pathname, isExpanded, isMobile, activeLink, filteredNavItems]);
 
   const sidebarContent = (
     <>

@@ -14,6 +14,7 @@ import Signature from "./smartcontract-builder/components/authentication";
 import UpgradeModal from "./smartcontract-builder/pages/mainPage/component/upgrade";
 import DashboardLayout from "./components/shared/CustomLayout";
 import "./App.css";
+import AdminDashboard from './pages/admin';
 
 const App: React.FC = () => {
   return (
@@ -30,6 +31,7 @@ const App: React.FC = () => {
               <Route path="/agent" element={<MainPage />} />
               <Route path="/subscriptions" element={<Subscriptions />} />
               <Route path="/upgrade" element={<UpgradeModal />} />
+              <Route path="/admin" element={<AdminDashboard />} />
             </Routes>
           </DashboardLayout>
         </Router>

@@ -16,13 +16,17 @@ const serverProvider = {
         throw new Error("No signInfo found for address: " + address);
       }
       const { signature, message } = JSON.parse(signInfo);
-      axios.defaults.headers.common.authentication = JSON.stringify({
-        signature,
-        message,
-        address,
-      });
+      
+      // Set authentication header
+      const authData = JSON.stringify({ signature, message, address });
+      axios.defaults.headers.common.authentication = authData;
+      
+      // Also set for this specific request
+      axios.defaults.headers.common['Content-Type'] = 'application/json';
+      return true;
     } catch (error: any) {
-      console.log("setAuthenticatioinError: ", error.message);
+      console.error("Authentication Error:", error.message);
+      return false;
     }
   },
   getOracleList: async (): Promise<any> => {
@@ -66,6 +70,61 @@ const serverProvider = {
     );
     return res.data;
   },
+  getSystemStats: async (): Promise<any> => {
+    if (!serverProvider.setAuthentication()) {
+      throw new Error("Authentication failed");
+    }
+    const res = await axios.get(`${serverProvider.serverUrl}/admin/stats`);
+    return res.data;
+  },
+  getUserUsageData: async (): Promise<any> => {
+    if (!serverProvider.setAuthentication()) {
+      throw new Error("Authentication failed");
+    }
+    const res = await axios.get(`${serverProvider.serverUrl}/admin/usage`);
+    return res.data;
+  },
+  getErrorLogs: async (): Promise<any> => {
+    serverProvider.setAuthentication();
+    let res = await axios.get(serverProvider.serverUrl + "/admin/errors");
+    return res.data;
+  },
+  suspendUser: async (address: string) => {
+    serverProvider.setAuthentication();
+    let res = await axios.post(serverProvider.serverUrl + "/admin/user/suspend", { address });
+    return res.data;
+  },
+  extendUserSubscription: async (address: string, days: number) => {
+    serverProvider.setAuthentication();
+    let res = await axios.post(serverProvider.serverUrl + "/admin/user/extend", { address, days });
+    return res.data;
+  },
+  addUserTokens: async (address: string, amount: number) => {
+    serverProvider.setAuthentication();
+    let res = await axios.post(serverProvider.serverUrl + "/admin/user/tokens/add", { address, amount });
+    return res.data;
+  },
+  getErrorStats: async (): Promise<any> => {
+    if (!serverProvider.setAuthentication()) {
+      throw new Error("Authentication failed");
+    }
+    const res = await axios.get(`${serverProvider.serverUrl}/admin/error-stats`);
+    return res.data;
+  },
+  getCompileErrors: async (timeRange: string): Promise<any> => {
+    serverProvider.setAuthentication();
+    let res = await axios.get(serverProvider.serverUrl + "/admin/compile-errors", {
+      params: { timeRange }
+    });
+    return res.data;
+  },
+  getTestErrors: async (timeRange: string): Promise<any> => {
+    serverProvider.setAuthentication();
+    let res = await axios.get(serverProvider.serverUrl + "/admin/test-errors", {
+      params: { timeRange }
+    });
+    return res.data;
+  }
 };
 
 export default serverProvider;
