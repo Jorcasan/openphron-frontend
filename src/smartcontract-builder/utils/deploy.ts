@@ -77,6 +77,7 @@ export const cleanErrorMessage = (error: any): string => {
     if (error.form === 'compile') return error.message;
     const lines = error?.message?.split("\n") || [];
     if (lines.length === 0) return "";
+    if (!lines.includes("PASS") || !lines.includes("FAIL")) return lines.join("\n");
     let i = 0;
     while (!lines[0].startsWith("PASS") && !lines[0].startsWith("FAIL") && !lines[lines.length - 1].startsWith("Time:")) {
         if (!lines[lines.length - 1].startsWith("Time:")) {
