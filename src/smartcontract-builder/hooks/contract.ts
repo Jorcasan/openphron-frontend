@@ -106,8 +106,21 @@ const useContract = () => {
       _addMessage(stepId, { role: "user", content: message });
       const data = { _id, stepId, content: message };
       const botResponse = await serverProvider.sendMessage(data);
-      checkError(botResponse)
-      updateTypingMessage(_id, stepId, isApprove ? 1 : currentMessages?.history.length);
+
+      // checkError(botResponse);
+      // typeWriteEffect
+      // updateTypingMessage(
+      //   _id,
+      //   stepId,
+      //   isApprove ? 1 : currentMessages?.history.length
+      // );
+
+      checkError(botResponse);
+      updateTypingMessage(
+        _id,
+        stepId,
+        isApprove ? 1 : currentMessages?.history.length
+      );
 
       _addMessage(stepId, botResponse.responseMessage);
       await getToken();
@@ -136,8 +149,13 @@ const useContract = () => {
   const approve = async () => {
     try {
       update({ isLoading: true });
+
       const result = await _saveResult();
+
+      console.log("result", result);
+
       checkError(result);
+
       if (state.stepId === currentContract.steps.length - 1) {
         update({ isFinalStep: true });
         await updateContracts(address);
@@ -168,6 +186,7 @@ const useContract = () => {
         stepId: state.stepId,
       };
       const result = await serverProvider.saveResult(data);
+
       return result;
     } catch (error: any) {
       console.log("saveResultError: ", error.message);
@@ -195,20 +214,19 @@ const useContract = () => {
     if (!results[results.length - 2]?.content) {
       createNotification("error", "There is no result available.");
       return;
-
     }
     update({ isFinalStep: true });
   };
 
   const deleteContract = async (id: number = state.contractId) => {
     try {
-      if (!window.confirm("Are you sure you want to delete this contract?")) return;
+      if (!window.confirm("Are you sure you want to delete this contract?"))
+        return;
       let _id = state.contracts[id]._id;
       const result = await serverProvider.deleteContract(_id);
       checkError(result);
       update({ contractId: id > 0 ? id - 1 : 0 });
       await updateContracts(address);
-
     } catch (error: any) {
       console.log("deleteContractError: ", error.message);
     }

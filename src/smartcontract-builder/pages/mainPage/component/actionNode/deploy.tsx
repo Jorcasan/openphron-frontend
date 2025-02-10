@@ -8,6 +8,7 @@ import useContract from "../../../../hooks/contract";
 import ConstructorInputs from "./constructorInputs";
 import { Deploy } from "../../../../utils/deploy";
 import ErrorPanel from "./errorPanel";
+import { Badge } from "../../../../../components/ui/badge";
 
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setIsDeployed } = props;
@@ -42,7 +43,7 @@ function DeployContract(props: any) {
 
   const runTest = async () => {
     try {
-      setResult({ form: 'test', message: '' });
+      setResult({ form: "test", message: "" });
       setIsLoading(true);
       setIsModalOpen(true);
       const _result = await testContract();
@@ -81,14 +82,17 @@ function DeployContract(props: any) {
                 <Loader className="button-icon animate-spin" size={18} />
               </Button>
             ) : (
-              <Button
-                onClick={runTest}
-                variant="outline"
-                // className="test-button"
-              >
-                <span className="button-icon">🧪</span>
-                Test Contract
-              </Button>
+              <div className="flex flex-col items-end gap-1">
+                <Button
+                  onClick={runTest}
+                  variant="outline"
+                  // className="test-button"
+                >
+                  <span className="button-icon">🧪</span>
+                  Test Contract
+                </Button>
+                <Badge variant="yellow">Beta</Badge>
+              </div>
             )}
           </div>
         </div>
