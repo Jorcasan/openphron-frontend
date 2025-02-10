@@ -60,6 +60,8 @@ export const wagmiConfig = getDefaultConfig({
     arbitrum,
     arbitrumSepolia,
     phronAI,
+    berachain,
+    berachainTestnet,
     boba,
     bobaSepolia,
     aurora,
@@ -91,8 +93,6 @@ export const wagmiConfig = getDefaultConfig({
     telosTestnet,
     zksync,
     zksyncSepoliaTestnet,
-    berachain,
-    berachainTestnet,
     holesky
   ],
   // ssr: true, // If your dApp uses server side rendering (SSR)
