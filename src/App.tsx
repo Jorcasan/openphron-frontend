@@ -15,6 +15,7 @@ import UpgradeModal from "./smartcontract-builder/pages/mainPage/component/upgra
 import DashboardLayout from "./components/shared/CustomLayout";
 import "./App.css";
 import ShareContract from "./smartcontract-builder/pages/mainPage/component/sharedContract";
+import AdminDashboard from './pages/admin';
 
 const App: React.FC = () => {
   return (
@@ -32,6 +33,7 @@ const App: React.FC = () => {
               <Route path="/subscriptions" element={<Subscriptions />} />
               <Route path="/upgrade" element={<UpgradeModal />} />
               <Route path="/contract/share/:accessToken" element={<ShareContract />} />
+              <Route path="/admin" element={<AdminDashboard />} />
             </Routes>
           </DashboardLayout>
         </Router>
