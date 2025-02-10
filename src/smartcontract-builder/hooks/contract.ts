@@ -1,4 +1,4 @@
-import { useContext, useMemo } from "react";
+import { useContext, useEffect, useMemo } from "react";
 import { useAccount } from "wagmi";
 
 import { ContractContext } from "../context";
@@ -19,9 +19,10 @@ const useContract = () => {
   const { updateTypingMessage } = useTypeWriterEffect();
 
   const currentContract: any = useMemo(() => {
+    if (state.sharedContract) return state.sharedContract;
     if (state.contracts.length === 0) return null;
     return state.contracts[state.contractId];
-  }, [state.contractId, state.contracts]);
+  }, [state.contractId, state.contracts, state.sharedContract]);
 
   const currentMessages = useMemo(() => {
     if (!currentContract || !currentContract.steps[state.stepId])
@@ -152,7 +153,7 @@ const useContract = () => {
 
       const result = await _saveResult();
 
-      console.log("result", result);
+      // console.log("result", result);
 
       checkError(result);
 
@@ -261,11 +262,24 @@ const useContract = () => {
 
   const shareContract = async (id: string) => {
     try {
-      const result = await serverProvider.shareContract(id);
-      checkError(result);
-      return result;
+      const accessToken = await serverProvider.shareContract(id);
+      console.log("accessToken", accessToken);
+      return accessToken;
     } catch (error: any) {
       console.log("share-contract-error: ", error.message);
+      checkError(error.message, true);
+    }
+  }
+
+  const getSharedContract = async (accessToken: string) => {
+    try {
+      const contract = await serverProvider.getSharedContract(accessToken);
+      console.log('contract', contract)
+      update({ ...state, sharedContract: contract })
+      return;
+    } catch (error: any) {
+      console.log("get-shared-contract-error: ", error.message);
+      checkError(error.message, true);
     }
   }
 
@@ -274,7 +288,8 @@ const useContract = () => {
     currentContract,
     stepId: state.stepId,
     isFinalStep: state.isFinalStep,
-
+    currentContractId: state.contracts[state.contractId]?._id,
+    sharedContract: state.sharedContract,
     results,
     contractCode,
     testCode,
@@ -287,8 +302,8 @@ const useContract = () => {
     compileContract,
     testContract,
     shareContract,
+    getSharedContract,
   };
 };
-
 
 export default useContract;

@@ -1,8 +1,6 @@
 import axios from "axios";
 import { config } from "../../config";
 
-console.log({ config });
-
 const serverProvider = {
     serverUrl: config.server,
     contractUrl: config.deploy,
@@ -81,7 +79,13 @@ const serverProvider = {
     },
     shareContract: async (id: string) => {
         serverProvider.setAuthentication();
-        const response = await axios.post(serverProvider.serverUrl + "/contract/share", { id });
+        console.log("shareContract", id);
+        const response = await axios.post(serverProvider.serverUrl + "/contract/share/" + id);
+        return response.data;
+    },
+    getSharedContract: async (accessToken: string) => {
+        serverProvider.setAuthentication();
+        const response = await axios.get(serverProvider.serverUrl + "/contract/shared/" + accessToken);
         return response.data;
     }
 }

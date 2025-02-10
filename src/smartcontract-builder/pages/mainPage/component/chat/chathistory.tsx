@@ -74,8 +74,8 @@ const ChatMessage = ({
   return (
     <div
       className={`chat-message ${message?.role === "user"
-          ? "user-message"
-          : "glassy-background other-message"
+        ? "user-message"
+        : "glassy-background other-message"
         }`}
     >
       <div className="message-content px-4 py-1">
