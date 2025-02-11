@@ -71,10 +71,7 @@ function DeployContract(props: any) {
             onInputChange={handleInputChange}
           />
           <div className="button-group">
-            <Button
-              // className="deploy-button"
-              onClick={deploy}
-            >
+            <Button className="h-10" onClick={deploy}>
               <span className="button-icon">🚀</span>
               Deploy Contract
             </Button>
@@ -87,12 +84,15 @@ function DeployContract(props: any) {
                 <Button
                   onClick={runTest}
                   variant="outline"
+                  className="h-10"
                   // className="test-button"
                 >
                   <span className="button-icon">🧪</span>
                   Test Contract
                 </Button>
-                <Badge variant="yellow">Beta</Badge>
+                <Badge variant="yellow" className="-mt-3 -mr-3">
+                  Beta
+                </Badge>
               </div>
             )}
           </div>

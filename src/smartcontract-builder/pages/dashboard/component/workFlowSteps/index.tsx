@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAccount } from "wagmi";
 import useContract from "../../../../hooks/contract";
@@ -13,6 +13,7 @@ import {
   CheckCircle,
   MessageCircleMore,
 } from "lucide-react";
+import { ContractContext } from "../../../../context";
 
 function camelToNormal(text: string) {
   return text
@@ -24,18 +25,19 @@ function camelToNormal(text: string) {
 interface WorkflowStepsProps {
   // requirements?: { [x: string]: string };
   // onStartAgain?: () => void;
-  chatMode: string;
+  // chatMode: string;
 }
 
 function WorkflowSteps(props: WorkflowStepsProps) {
   // requirements, onStartAgain
-  const { chatMode } = props;
+  // const { chatMode } = props;
 
   const { address } = useAccount();
   const navigate = useNavigate();
   const [idea, setIdea] = useState("");
   const { createContract } = useContract();
   const { subscribeToken, openUpgradeModal } = useCost();
+  const { state, update } = useContext(ContractContext) as ContractContextValue;
 
   const createIdea = async () => {
     if (!idea.trim()) {
@@ -60,7 +62,7 @@ function WorkflowSteps(props: WorkflowStepsProps) {
     // `;
     //     }
 
-    const result = await createContract(idea, chatMode);
+    const result = await createContract(idea, state.chatMode);
     if (!result) {
       return;
     }
