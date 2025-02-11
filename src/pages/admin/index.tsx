@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAccount } from 'wagmi';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -24,13 +24,9 @@ import {
     DialogTitle,
     DialogContent,
     DialogActions,
-    TextField,
-    MenuItem,
-    Select,
-    FormControl,
-    InputLabel
+    TextField
 } from '@mui/material';
-import { Users, Coins, Activity, RefreshCw, Ban, Clock, Plus, TrendingUp, AlertTriangle, Code, TestTube, ChevronDown, ChevronUp } from 'lucide-react';
+import { Users, Coins, Activity, RefreshCw, Ban, Clock, Plus, Code, TestTube, ChevronDown, ChevronUp } from 'lucide-react';
 import serverProvider from '../../AImarketplace/service/serverProvider';
 
 interface SystemStats {
@@ -99,7 +95,6 @@ const AdminDashboard = () => {
     });
     const [actionValue, setActionValue] = useState<number>(0);
     const [errorStats, setErrorStats] = useState<ErrorStats | null>(null);
-    const [timeRange, setTimeRange] = useState<'day' | 'week' | 'month'>('day');
     const [expandedSection, setExpandedSection] = useState<'compile' | 'test' | null>(null);
 
     // Check admin access
@@ -204,16 +199,16 @@ const AdminDashboard = () => {
         <Grid container spacing={3} mb={4}>
             {/* Compile Errors Card */}
             <Grid item xs={12} md={6}>
-                <Card 
-                    sx={{ 
+                <Card
+                    sx={{
                         background: 'linear-gradient(135deg, #fbe9e7 0%, #ffffff 100%)',
                         borderRadius: 3,
                         boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
                         overflow: 'hidden'
                     }}
                 >
-                    <Box 
-                        sx={{ 
+                    <Box
+                        sx={{
                             p: 3,
                             display: 'flex',
                             justifyContent: 'space-between',
@@ -224,8 +219,8 @@ const AdminDashboard = () => {
                         onClick={() => setExpandedSection(expandedSection === 'compile' ? null : 'compile')}
                     >
                         <Box display="flex" alignItems="center" gap={2}>
-                            <Box 
-                                sx={{ 
+                            <Box
+                                sx={{
                                     p: 1.5,
                                     borderRadius: 2,
                                     background: 'linear-gradient(45deg, #f44336, #ff7961)',
@@ -247,12 +242,12 @@ const AdminDashboard = () => {
                     </Box>
                     {expandedSection === 'compile' && (
                         <Box p={3} pt={0}>
-                            <Box 
-                                sx={{ 
-                                    mt: 2, 
-                                    p: 2, 
-                                    bgcolor: 'rgba(0,0,0,0.03)', 
-                                    borderRadius: 2 
+                            <Box
+                                sx={{
+                                    mt: 2,
+                                    p: 2,
+                                    bgcolor: 'rgba(0,0,0,0.03)',
+                                    borderRadius: 2
                                 }}
                             >
                                 <Typography variant="subtitle2" color="textSecondary" gutterBottom>
@@ -274,16 +269,16 @@ const AdminDashboard = () => {
 
             {/* Test Errors Card */}
             <Grid item xs={12} md={6}>
-                <Card 
-                    sx={{ 
+                <Card
+                    sx={{
                         background: 'linear-gradient(135deg, #e8eaf6 0%, #ffffff 100%)',
                         borderRadius: 3,
                         boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
                         overflow: 'hidden'
                     }}
                 >
-                    <Box 
-                        sx={{ 
+                    <Box
+                        sx={{
                             p: 3,
                             display: 'flex',
                             justifyContent: 'space-between',
@@ -294,8 +289,8 @@ const AdminDashboard = () => {
                         onClick={() => setExpandedSection(expandedSection === 'test' ? null : 'test')}
                     >
                         <Box display="flex" alignItems="center" gap={2}>
-                            <Box 
-                                sx={{ 
+                            <Box
+                                sx={{
                                     p: 1.5,
                                     borderRadius: 2,
                                     background: 'linear-gradient(45deg, #3f51b5, #7986cb)',
@@ -317,12 +312,12 @@ const AdminDashboard = () => {
                     </Box>
                     {expandedSection === 'test' && (
                         <Box p={3} pt={0}>
-                            <Box 
-                                sx={{ 
-                                    mt: 2, 
-                                    p: 2, 
-                                    bgcolor: 'rgba(0,0,0,0.03)', 
-                                    borderRadius: 2 
+                            <Box
+                                sx={{
+                                    mt: 2,
+                                    p: 2,
+                                    bgcolor: 'rgba(0,0,0,0.03)',
+                                    borderRadius: 2
                                 }}
                             >
                                 <Typography variant="subtitle2" color="textSecondary" gutterBottom>
@@ -367,10 +362,10 @@ const AdminDashboard = () => {
                     Admin Dashboard
                 </Typography>
                 <Tooltip title="Refresh Data">
-                    <IconButton 
-                        onClick={fetchAdminData} 
+                    <IconButton
+                        onClick={fetchAdminData}
                         disabled={refreshing}
-                        sx={{ 
+                        sx={{
                             backgroundColor: 'white',
                             boxShadow: 1,
                             '&:hover': { backgroundColor: '#f8f8f8' }
@@ -387,8 +382,8 @@ const AdminDashboard = () => {
                     <Card elevation={0} sx={{ height: '100%', backgroundColor: '#fff' }}>
                         <CardContent>
                             <Box display="flex" alignItems="center" mb={2}>
-                                <Box sx={{ 
-                                    p: 1.5, 
+                                <Box sx={{
+                                    p: 1.5,
                                     borderRadius: 2,
                                     backgroundColor: 'primary.light',
                                     display: 'flex',
@@ -407,7 +402,7 @@ const AdminDashboard = () => {
                                 </Box>
                             </Box>
                             <Box display="flex" alignItems="center">
-                                <Chip 
+                                <Chip
                                     label={`${stats?.userStats.activeUsers || 0} Active Users`}
                                     size="small"
                                     color="success"
@@ -420,8 +415,8 @@ const AdminDashboard = () => {
                     <Card elevation={0} sx={{ height: '100%', backgroundColor: '#fff' }}>
                         <CardContent>
                             <Box display="flex" alignItems="center" mb={2}>
-                                <Box sx={{ 
-                                    p: 1.5, 
+                                <Box sx={{
+                                    p: 1.5,
                                     borderRadius: 2,
                                     backgroundColor: 'warning.light',
                                     display: 'flex',
@@ -446,8 +441,8 @@ const AdminDashboard = () => {
                     <Card elevation={0} sx={{ height: '100%', backgroundColor: '#fff' }}>
                         <CardContent>
                             <Box display="flex" alignItems="center" mb={2}>
-                                <Box sx={{ 
-                                    p: 1.5, 
+                                <Box sx={{
+                                    p: 1.5,
                                     borderRadius: 2,
                                     backgroundColor: 'info.light',
                                     display: 'flex',
@@ -480,7 +475,7 @@ const AdminDashboard = () => {
                     <Button
                         variant="contained"
                         startIcon={<Plus size={20} />}
-                        onClick={() => {/* Add user function */}}
+                        onClick={() => {/* Add user function */ }}
                     >
                         Add User
                     </Button>
@@ -506,7 +501,7 @@ const AdminDashboard = () => {
                                         {user.remainingTokens.toLocaleString()}
                                     </TableCell>
                                     <TableCell align="right">
-                                        <Chip 
+                                        <Chip
                                             label={user.remainingDays}
                                             size="small"
                                             color={user.remainingDays <= 3 ? 'error' : 'default'}
@@ -608,8 +603,8 @@ const AdminDashboard = () => {
             )}
 
             {/* Action Dialog */}
-            <Dialog 
-                open={actionDialog.open} 
+            <Dialog
+                open={actionDialog.open}
                 onClose={() => setActionDialog({ open: false, action: null })}
                 maxWidth="xs"
                 fullWidth
@@ -630,13 +625,13 @@ const AdminDashboard = () => {
                     )}
                 </DialogContent>
                 <DialogActions>
-                    <Button 
+                    <Button
                         onClick={() => setActionDialog({ open: false, action: null })}
                     >
                         Cancel
                     </Button>
-                    <Button 
-                        variant="contained" 
+                    <Button
+                        variant="contained"
                         color={actionDialog.action?.type === 'suspend' ? 'error' : 'primary'}
                         onClick={handleActionConfirm}
                     >

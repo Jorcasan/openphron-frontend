@@ -31,99 +31,101 @@ const serverProvider = {
   },
   getOracleList: async (): Promise<any> => {
     serverProvider.setAuthentication();
-    let res = await axios.get(serverProvider.serverUrl + "/oracle");
-    return res.data;
+    let response = await axios.get(serverProvider.serverUrl + "/oracle");
+    console.log('getOracleList service ', response);
+    
+    return response.data;
   },
   getOracleById: async (id: string) => {
     serverProvider.setAuthentication();
-    let res = await axios.get(serverProvider.serverUrl + `/oracle/${id}`);
-    return res.data;
+    let response = await axios.get(serverProvider.serverUrl + `/oracle/${id}`);
+    return response.data;
   },
   getQuestions: async (): Promise<any> => {
     serverProvider.setAuthentication();
-    let res = await axios.get(serverProvider.serverUrl + "/question");
-    return res.data;
+    let response = await axios.get(serverProvider.serverUrl + "/question");
+    return response.data;
   },
   getQuestion: async (question_id: String): Promise<any> => {
     serverProvider.setAuthentication();
-    let res = await axios.get(
+    let response = await axios.get(
       serverProvider.serverUrl + "/question/" + question_id
     );
-    return res.data;
+    return response.data;
   },
   getQuestionForOracle: async (oracle_id: String): Promise<any> => {
     serverProvider.setAuthentication();
-    let res = await axios.post(
+    let response = await axios.post(
       serverProvider.serverUrl + "/question/oracle/" + oracle_id
     );
-    return res.data;
+    return response.data;
   },
   getSubscriptionForUser: async (): Promise<any> => {
     serverProvider.setAuthentication();
-    let res = await axios.get(serverProvider.serverUrl + "/subscription/user");
-    return res.data;
+    let response = await axios.get(serverProvider.serverUrl + "/subscription/user");
+    return response.data;
   },
   getSubscriptionForOracle: async (oracleId: String): Promise<any> => {
     serverProvider.setAuthentication();
-    let res = await axios.post(
+    let response = await axios.post(
       serverProvider.serverUrl + "/subscription/oracle/" + oracleId
     );
-    return res.data;
+    return response.data;
   },
   getSystemStats: async (): Promise<any> => {
     if (!serverProvider.setAuthentication()) {
       throw new Error("Authentication failed");
     }
-    const res = await axios.get(`${serverProvider.serverUrl}/admin/stats`);
-    return res.data;
+    const response = await axios.get(`${serverProvider.serverUrl}/admin/stats`);
+    return response.data;
   },
   getUserUsageData: async (): Promise<any> => {
     if (!serverProvider.setAuthentication()) {
       throw new Error("Authentication failed");
     }
-    const res = await axios.get(`${serverProvider.serverUrl}/admin/usage`);
-    return res.data;
+    const response = await axios.get(`${serverProvider.serverUrl}/admin/usage`);
+    return response.data;
   },
   getErrorLogs: async (): Promise<any> => {
     serverProvider.setAuthentication();
-    let res = await axios.get(serverProvider.serverUrl + "/admin/errors");
-    return res.data;
+    let response = await axios.get(serverProvider.serverUrl + "/admin/errors");
+    return response.data;
   },
   suspendUser: async (address: string) => {
     serverProvider.setAuthentication();
-    let res = await axios.post(serverProvider.serverUrl + "/admin/user/suspend", { address });
-    return res.data;
+    let response = await axios.post(serverProvider.serverUrl + "/admin/user/suspend", { address });
+    return response.data;
   },
   extendUserSubscription: async (address: string, days: number) => {
     serverProvider.setAuthentication();
-    let res = await axios.post(serverProvider.serverUrl + "/admin/user/extend", { address, days });
-    return res.data;
+    let response = await axios.post(serverProvider.serverUrl + "/admin/user/extend", { address, days });
+    return response.data;
   },
   addUserTokens: async (address: string, amount: number) => {
     serverProvider.setAuthentication();
-    let res = await axios.post(serverProvider.serverUrl + "/admin/user/tokens/add", { address, amount });
-    return res.data;
+    let response = await axios.post(serverProvider.serverUrl + "/admin/user/tokens/add", { address, amount });
+    return response.data;
   },
   getErrorStats: async (): Promise<any> => {
     if (!serverProvider.setAuthentication()) {
       throw new Error("Authentication failed");
     }
-    const res = await axios.get(`${serverProvider.serverUrl}/admin/error-stats`);
-    return res.data;
+    const response = await axios.get(`${serverProvider.serverUrl}/admin/error-stats`);
+    return response.data;
   },
   getCompileErrors: async (timeRange: string): Promise<any> => {
     serverProvider.setAuthentication();
-    let res = await axios.get(serverProvider.serverUrl + "/admin/compile-errors", {
+    let response = await axios.get(serverProvider.serverUrl + "/admin/compile-errors", {
       params: { timeRange }
     });
-    return res.data;
+    return response.data;
   },
   getTestErrors: async (timeRange: string): Promise<any> => {
     serverProvider.setAuthentication();
-    let res = await axios.get(serverProvider.serverUrl + "/admin/test-errors", {
+    let response = await axios.get(serverProvider.serverUrl + "/admin/test-errors", {
       params: { timeRange }
     });
-    return res.data;
+    return response.data;
   }
 };
 

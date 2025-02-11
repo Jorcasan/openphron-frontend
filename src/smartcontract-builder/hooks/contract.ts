@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo } from "react";
+import { useContext, useMemo } from "react";
 import { useAccount } from "wagmi";
 
 import { ContractContext } from "../context";

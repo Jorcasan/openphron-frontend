@@ -98,11 +98,9 @@ function ContractSidebar() {
 
         <div className="overflow-auto max-h-[41vh] space-y-3 scrollbar-hide">
           {contracts.map((contract, index) => (
-            <Button
+            <div
               key={index}
-              variant={contractId === index ? "default" : "outline"}
-              size="sm"
-              className={`w-full flex justify-between items-center py-1 px-2 rounded-lg transition-colors duration-200 ${contractId === index ? "bg-blue-100" : "hover:bg-gray-100"
+              className={`w-full flex justify-between text-center items-center py-0 px-1 rounded-lg transition-colors duration-200 ${contractId === index ? "bg-blue-100" : "hover:bg-gray-100"
                 }`}
             >
               {editingIndex === index ? (
@@ -119,13 +117,14 @@ function ContractSidebar() {
                       setEditingIndex(null);
                     }
                   }}
-                  className="flex-grow bg-transparent border-none focus:outline-none focus:ring-1 focus:ring-blue-500 rounded px-1"
+                  className="flex-grow bg-transparent border-none focus:outline-none focus:ring-1 focus:ring-blue-500 rounded"
                   onClick={(e) => e.stopPropagation()}
                 />
               ) : (
                 <span
                   onClick={() => changeContract(index)}
-                  className={`flex-grow cursor-pointer text-sm ${contractId === index ? "font-bold" : ""
+                  onDoubleClick={() => handleRenameContract(index)}
+                  className={`overflow-hidden whitespace-nowrap text-ellipsis flex-grow cursor-pointer text-sm ${contractId === index ? "font-bold" : ""
                     }`}
                   dangerouslySetInnerHTML={{
                     __html: formatText(contract.name),
@@ -176,7 +175,7 @@ function ContractSidebar() {
                   Delete
                 </MenuItem>
               </Menu>
-            </Button>
+            </div>
           ))}
         </div>
         {contracts.length === 0 ? (

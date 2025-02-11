@@ -31,4 +31,3 @@ export const marketplaceContract = new ethers.Contract(
     OracleMarketplace.abi,
     getArbitrumSepoliaProvider()
 );
-

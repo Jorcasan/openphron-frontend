@@ -11,6 +11,8 @@ const useOracles = () => {
     const updateOracles = async (): Promise<void> => {
         try {
             const oracles = await serverProvider.getOracleList();
+            // console.log('updateOracles result ', oracles);
+
             update({ oracles });
             return oracles;
         } catch (error: any) {
@@ -45,7 +47,11 @@ const useOracles = () => {
                 ethers.utils.parseUnits(price)
             );
             await tx.wait();
-            await updateOracles();
+            // console.log('tx: ', tx)
+            const result = await updateOracles();
+
+            // console.log('oracle creation result: ', result);
+
             console.log("Oracle created successfully.");
         } catch (error: any) {
             console.error("Error creating oracle:", error.message);
