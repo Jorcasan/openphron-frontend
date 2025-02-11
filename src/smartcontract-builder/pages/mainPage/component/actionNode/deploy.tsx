@@ -11,7 +11,7 @@ import ErrorPanel from "./errorPanel";
 
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setIsDeployed } = props;
-  const { testContract, addDeployedContract } = useContract();
+  const { testContract, addDeployedContract, currentContract } = useContract();
   const { isLoading, setIsLoading } = useContracts();
 
   const { signer, chainId } = useEthersSigner();
@@ -33,8 +33,8 @@ function DeployContract(props: any) {
     try {
       const address = await Deploy(constructorValues, abi, bytecode, signer);
       saveToLocalStorage({ address, abi, chainId });
-      addDeployedContract(address, chainId);
       setIsDeployed(true);
+      addDeployedContract(address, abi, chainId, currentContract.id);
     } catch (error: any) {
       console.log("Deploy Error: ", error.message);
       setIsDeployed(false);

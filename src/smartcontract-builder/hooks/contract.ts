@@ -263,7 +263,9 @@ const useContract = () => {
 
   const addDeployedContract = async (
     contractAddress: string,
-    networkId: string
+    abi: any,
+    chainId: string,
+    contractId: string
   ) => {
     try {
       if (!state.isAuth) {
@@ -274,7 +276,9 @@ const useContract = () => {
       let data = {
         userAddress: address,
         contractAddress: contractAddress,
-        networkId: networkId,
+        abi: abi,
+        chainId: chainId,
+        contractId: contractId,
       };
       let contract = await serverProvider.addDeployedContract(data);
       checkError(contract);
