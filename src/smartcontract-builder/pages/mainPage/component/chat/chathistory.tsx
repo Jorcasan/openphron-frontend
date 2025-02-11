@@ -7,8 +7,6 @@ import "./chathistory.scss";
 import useTypeWriterEffect from "smartcontract-builder/hooks/typewriter";
 import { ContractContext } from "smartcontract-builder/context";
 import { TypewriterEffect } from "../../../../../components/shared/TypewriterEffect";
-import ToTopButton from "../../../../components/totop-button";
-import ShareButton from "../../../../components/shareButton";
 
 const ChatHistory: React.FC = () => {
   const { currentContract, currentMessages, stepId } = useContract();
@@ -33,8 +31,6 @@ const ChatHistory: React.FC = () => {
 
   return (
     <div ref={contentRef} className="chat-history">
-      {/* <ToTopButton /> */}
-      <ShareButton />
       {currentMessages.history.map((msg: Message, index: number) => (
         <ChatMessage
           key={index}

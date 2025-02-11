@@ -1,6 +1,6 @@
-import { useMemo, useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { MoreVertical, Plus, Trash2 } from "lucide-react";
+import { MoreVertical, Plus } from "lucide-react";
 import { Menu, MenuItem, IconButton } from "@mui/material";
 import { Edit, Delete } from "@mui/icons-material";
 
@@ -14,18 +14,19 @@ import { Button } from "../../../components/ui/button";
 import phronEyeSrc from "../../../assets/phron-eye.png";
 import { formatText } from "../../../smartcontract-builder/utils";
 import useContracts from "../../../smartcontract-builder/hooks/contracts";
-// import RenameModal from "../../../smartcontract-builder/pages/mainPage/component/sidebar/components/renameModal";
 import DeleteModal from "../../../smartcontract-builder/pages/mainPage/component/sidebar/components/deleteModal/deleteModal";
+import ShareModal from "../../../smartcontract-builder/pages/mainPage/component/sidebar/components/shareModal";
 import useContract from "../../../smartcontract-builder/hooks/contract";
 
 function ContractSidebar() {
   const { contracts, contractId, changeContract } = useContracts();
-  const { deleteContract, renameContract } = useContract();
+  const { renameContract } = useContract();
 
   const [isDeleteModalVisible, setDeleteModalVisible] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [editingName, setEditingName] = useState("");
+  const [isShareModalVisible, setIsShareModalVisible] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleMenuClick = (
@@ -45,6 +46,11 @@ function ContractSidebar() {
     handleMenuClose();
   };
 
+  const handleShareContract = () => {
+    setIsShareModalVisible(true);
+    handleMenuClose();
+  }
+
   const handleRenameContract = (index: number) => {
     setEditingIndex(index);
     setEditingName(contracts[index].name);
@@ -56,7 +62,7 @@ function ContractSidebar() {
       }
     }, 0);
   };
-  
+
   const handleRenameSubmit = async (index: number) => {
     if (editingName.trim() && editingName !== contracts[index].name) {
       await renameContract(editingName, contracts[index]._id);
@@ -77,6 +83,7 @@ function ContractSidebar() {
       className="p-5 bg-white rounded-2xl lg:flex flex-col justify-center"
     >
       <DeleteModal isOpen={isDeleteModalVisible} onClose={() => setDeleteModalVisible(false)} />
+      <ShareModal isOpen={isShareModalVisible} onClose={() => setIsShareModalVisible(false)} />
       <div>
         <div className="flex items-center gap-2 mb-4">
           <img
@@ -156,6 +163,10 @@ function ContractSidebar() {
                   },
                 }}
               >
+                <MenuItem onClick={handleShareContract}>
+                  <Edit fontSize="small" sx={{ mr: 1 }} />
+                  Share
+                </MenuItem>
                 <MenuItem onClick={() => handleRenameContract(contractId)}>
                   <Edit fontSize="small" sx={{ mr: 1 }} />
                   Rename
@@ -168,7 +179,6 @@ function ContractSidebar() {
             </Button>
           ))}
         </div>
-
         {contracts.length === 0 ? (
           <p className="text-sm mt-3 opacity-70">No Contracts found</p>
         ) : null}

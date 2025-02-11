@@ -153,8 +153,6 @@ const useContract = () => {
 
       const result = await _saveResult();
 
-      // console.log("result", result);
-
       checkError(result);
 
       if (state.stepId === currentContract.steps.length - 1) {
