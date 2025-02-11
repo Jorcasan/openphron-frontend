@@ -92,7 +92,7 @@ function ContractSidebar() {
                       className="h-6 w-2 text-muted-foreground hover:text-destructive flex items-center justify-center"
                       onClick={(e) => {
                         e.stopPropagation();
-                        deleteContract();
+                        deleteContract(contract._id);
                       }}
                       aria-label="Delete Contract"
                     >
