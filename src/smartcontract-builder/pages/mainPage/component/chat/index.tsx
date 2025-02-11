@@ -9,11 +9,6 @@ const Chat = () => {
   const { workflow } = useWorkflow();
   const { stepId } = useContract();
 
-  console.log(
-    "workflow.assistors[stepId].action",
-    workflow?.assistors[stepId].action
-  );
-
   return (
     <div className="w-full">
       {workflow &&
