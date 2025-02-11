@@ -219,6 +219,17 @@ const useContract = () => {
     update({ isFinalStep: true });
   };
 
+  const renameContract = async (name: string, contract_Id: string) => {
+    const result = await serverProvider.renameContract(name, contract_Id);
+    if (result.res === 'success') {
+      const _contracts = state.contracts.map((contract) => {
+        if (contract._id === contract_Id) contract.name = name;
+        return contract;
+      })
+      update({ ...state, contracts: _contracts })
+    }
+  }
+
   const deleteContract = async (id: number = state.contractId) => {
     try {
       if (!window.confirm("Are you sure you want to delete this contract?"))
@@ -298,6 +309,7 @@ const useContract = () => {
     approve,
     changeStepId,
     changeToFinalStep,
+    renameContract,
     deleteContract,
     compileContract,
     testContract,

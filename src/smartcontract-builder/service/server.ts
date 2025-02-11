@@ -47,6 +47,11 @@ const serverProvider = {
         const response = await axios.get(serverProvider.serverUrl + "/workflow");
         return response.data;
     },
+    renameContract: async (name: string, contract_Id: string) => {
+        serverProvider.setAuthentication();
+        const response = await axios.post(serverProvider.serverUrl + '/contract/rename', {name, contract_Id});
+        return response.data;   
+    },
     deleteContract: async (_id: string) => {
         serverProvider.setAuthentication();
         const response = await axios.delete(serverProvider.serverUrl + `/contract/${_id}`);
