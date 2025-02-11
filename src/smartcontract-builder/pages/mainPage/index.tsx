@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ContractContext } from "../../context";
 import useContract from "../../hooks/contract";
@@ -13,11 +13,10 @@ import { FileText, Plus } from "lucide-react";
 import useContracts from "../../hooks/contracts";
 import ToTopButton from "../../components/totop-button";
 
-
 const MainPage = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;
   const { isFinalStep, results } = useContract();
-  const { upgradeModalVisible, openUpgradeModal, closeUpgradeModal } = useCost();
+  const { upgradeModalVisible, closeUpgradeModal } = useCost();
 
   const { contracts } = useContracts();
 
