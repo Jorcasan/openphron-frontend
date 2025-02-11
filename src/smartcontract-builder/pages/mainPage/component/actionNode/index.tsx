@@ -49,7 +49,7 @@ function ActionNode() {
     compile();
   }, []);
 
-  console.log();
+  console.log("this is ran");
 
   return (
     <div className="flex flex-col action-node">
