@@ -15,7 +15,7 @@ const Steps = () => {
 
   return (
     <div
-      className="container sticky top-0 pt-4 bg bg-[#E5E5FF] z-50 w-full pb-3 place-content-center flex"
+      className="sticky top-0 pt-4 bg bg-[#E5E5FF] z-50 w-full pb-3 place-content-center flex"
       id="steps"
     >
       {steps.map((step: string, index: number) => (
