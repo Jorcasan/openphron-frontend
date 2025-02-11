@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { MoreVertical, Plus } from "lucide-react";
 import { Menu, MenuItem, IconButton } from "@mui/material";
-import { Edit, Delete } from "@mui/icons-material";
+import { Edit, Delete, Share } from "@mui/icons-material";
 
 import {
   Tooltip,
@@ -164,7 +164,7 @@ function ContractSidebar() {
                 }}
               >
                 <MenuItem onClick={handleShareContract}>
-                  <Edit fontSize="small" sx={{ mr: 1 }} />
+                  <Share fontSize="small" sx={{ mr: 1 }} />
                   Share
                 </MenuItem>
                 <MenuItem onClick={() => handleRenameContract(contractId)}>
