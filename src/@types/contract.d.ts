@@ -39,6 +39,7 @@ interface Workflow {
   id: string;
   name: string;
   assistors: Assistor[];
+  parameters: any;
 }
 
 interface Assistor {

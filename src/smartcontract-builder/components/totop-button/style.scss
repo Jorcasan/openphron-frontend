@@ -12,6 +12,7 @@
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     cursor: pointer;
     transition: background 0.3s ease, transform 0.3s ease;
+    bottom: 125px;
 
     &:hover {
         background: linear-gradient(135deg, #8a2be2, #4c00ff);
