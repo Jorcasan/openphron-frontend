@@ -100,8 +100,6 @@ function ContractSidebar() {
           {contracts.map((contract, index) => (
             <div
               key={index}
-              // variant={contractId === index ? "default" : "outline"}
-              // size="sm"
               className={`w-full flex justify-between text-center items-center py-0 px-1 rounded-lg transition-colors duration-200 ${contractId === index ? "bg-blue-100" : "hover:bg-gray-100"
                 }`}
             >
@@ -119,7 +117,7 @@ function ContractSidebar() {
                       setEditingIndex(null);
                     }
                   }}
-                  className="flex-grow bg-transparent border-none focus:outline-none focus:ring-1 focus:ring-blue-500 rounded px-1"
+                  className="flex-grow bg-transparent border-none focus:outline-none focus:ring-1 focus:ring-blue-500 rounded"
                   onClick={(e) => e.stopPropagation()}
                 />
               ) : (

@@ -17,7 +17,6 @@ import { Button } from "../../../../../components/ui/button";
 import { ScrollArea } from "../../../../../components/ui/scroll-area";
 import { Link } from "react-router-dom";
 import { Logo } from "../../../../../components/ui/logo";
-import useContract from "../../../../hooks/contract";
 import useContracts from "../../../../hooks/contracts";
 import phronEyeSrc from "../../../../../assets/phron-eye.png";
 import { formatText } from "../../../../utils";

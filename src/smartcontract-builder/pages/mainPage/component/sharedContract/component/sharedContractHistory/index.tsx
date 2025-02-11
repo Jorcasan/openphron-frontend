@@ -9,7 +9,7 @@ const SharedHistory: React.FC = () => {
     console.log('currentContract ', currentMessages);
 
     return (
-        <div className="chat-history">
+        <div className="share-history">
             <ToTopButton />
             {currentMessages?.history?.map((msg: Message, index: number) =>
                 <ChatMessage key={index} message={msg} />

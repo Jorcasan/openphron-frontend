@@ -85,7 +85,7 @@ const QuestionContrainer = ({ questions, oracle }) => {
         <></>
       ) : (
         questions &&
-        questions.map((question: Question, index) =>
+        questions.map((question: Question, index: number) =>
           oracle && question.oracleId === oracle.id ? (
             <QuestionAnswer
               key={index}
@@ -127,10 +127,9 @@ const SubScribleModal = ({ subscribe, isModalOpen, closeModal }) => {
         value={contractAddress}
         type="text"
         tagType="input"
-        onChange={(e) => setContractAddress(e.target.value)}
+        onChange={(e: any) => setContractAddress(e.target.value)}
         label="Contract Address Please"
       />
-
       <Button onClick={onSubscribe} disabled={isLoading}>
         {isLoading ? "Loading" : "SUBSCRIBE"}
       </Button>

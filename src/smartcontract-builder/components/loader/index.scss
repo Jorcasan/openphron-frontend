@@ -17,7 +17,6 @@
         border: 5px solid #f3f3f3;
         border-top: 5px solid;
         margin: 30vh auto;
-        @apply border-t-primary;
     }
 
     .loader {
@@ -44,10 +43,8 @@
             100% {
                 transform: rotate(360deg);
             }
-
         }
     }
-
 }
 
 .loading-button {
@@ -85,10 +82,8 @@
             100% {
                 transform: rotate(360deg);
             }
-
         }
     }
-
 }
 
 .loadingNumber {
