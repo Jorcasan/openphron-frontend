@@ -39,13 +39,17 @@ const useContract = () => {
   }, [currentContract, workflow]);
 
   const contractCode: string = useMemo(() => {
-    if (results.length < 3) return "";
-    return results[2].content;
+    if (!workflow) return "";
+    if (!workflow.parameters) return "";
+    if (results.length < workflow.parameters.contractNode + 1) return "";
+    return results[workflow.parameters.contractNode].content;
   }, [results]);
 
   const testCode: string = useMemo(() => {
-    if (results.length < 4) return "";
-    return results[3].content;
+    if (!workflow) return "";
+    if (!workflow.parameters) return "";
+    if (results.length < workflow.parameters.testNode + 1) return "";
+    return results[workflow.parameters.testNode].content;
   }, [results]);
 
   const createContract = async (idea: string, chatMode: string) => {
@@ -220,14 +224,14 @@ const useContract = () => {
     update({ isFinalStep: true });
   };
 
-  const deleteContract = async (id: number = state.contractId) => {
+  const deleteContract = async (id: string) => {
     try {
       if (!window.confirm("Are you sure you want to delete this contract?"))
         return;
-      let _id = state.contracts[id]._id;
-      const result = await serverProvider.deleteContract(_id);
+      // let _id = state.contracts[id]._id;
+      const result = await serverProvider.deleteContract(id);
       checkError(result);
-      update({ contractId: id > 0 ? id - 1 : 0 });
+      // update({ contractId: id > 0 ? id - 1 : 0 });
       await updateContracts(address);
     } catch (error: any) {
       console.log("deleteContractError: ", error.message);

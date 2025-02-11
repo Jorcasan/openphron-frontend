@@ -8,6 +8,7 @@ import useContract from "../../../../hooks/contract";
 import ConstructorInputs from "./constructorInputs";
 import { Deploy } from "../../../../utils/deploy";
 import ErrorPanel from "./errorPanel";
+import { Badge } from "../../../../../components/ui/badge";
 
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setIsDeployed } = props;
@@ -70,10 +71,7 @@ function DeployContract(props: any) {
             onInputChange={handleInputChange}
           />
           <div className="button-group">
-            <Button
-              // className="deploy-button"
-              onClick={deploy}
-            >
+            <Button className="h-10" onClick={deploy}>
               <span className="button-icon">🚀</span>
               Deploy Contract
             </Button>
@@ -82,14 +80,20 @@ function DeployContract(props: any) {
                 <Loader className="button-icon animate-spin" size={18} />
               </Button>
             ) : (
-              <Button
-                onClick={runTest}
-                variant="outline"
-                // className="test-button"
-              >
-                <span className="button-icon">🧪</span>
-                Test Contract
-              </Button>
+              <div className="flex flex-col items-end gap-1">
+                <Button
+                  onClick={runTest}
+                  variant="outline"
+                  className="h-10"
+                  // className="test-button"
+                >
+                  <span className="button-icon">🧪</span>
+                  Test Contract
+                </Button>
+                <Badge variant="yellow" className="-mt-3 -mr-3">
+                  Beta
+                </Badge>
+              </div>
             )}
           </div>
         </div>

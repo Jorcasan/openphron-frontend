@@ -36,7 +36,7 @@ const steps = [
 ];
 
 export default function MultiStepForm() {
-  const { state } = useContext(ContractContext) as ContractContextValue;
+  // const { state } = useContext(ContractContext) as ContractContextValue;
 
   const [currentStep, setCurrentStep] = useState(0);
 
@@ -92,7 +92,7 @@ export default function MultiStepForm() {
 
   // if (state.chatMode === "Basic") {
   // }
-  return <WorkflowSteps chatMode={state.chatMode} />;
+  return <WorkflowSteps />;
 
   // return showWorkflowStep ? (
   //   <WorkflowSteps requirements={requirements} onStartAgain={onStartAgain} />
