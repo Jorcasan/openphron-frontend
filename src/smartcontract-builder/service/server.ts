@@ -44,6 +44,14 @@ const serverProvider = {
     );
     return response.data;
   },
+  getDeployedContract: async (id: any) => {
+    serverProvider.setAuthentication();
+
+    const response = await axios.get(
+      serverProvider.serverUrl + `/contract/user/deployed/${id}`
+    );
+    return response.data;
+  },
   getContracts: async () => {
     serverProvider.setAuthentication();
     const response = await axios.get(serverProvider.serverUrl + "/contract");

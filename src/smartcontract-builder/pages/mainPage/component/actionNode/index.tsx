@@ -24,6 +24,8 @@ function ActionNode() {
       setIsModalOpen(true);
       setIsLoading(true);
       const result = await compileContract(contractCode);
+
+      console.log("result", result);
       if (!result) throw new Error("Server Error!");
       if (result.error) {
         setError({
@@ -46,6 +48,8 @@ function ActionNode() {
   useEffect(() => {
     compile();
   }, []);
+
+  console.log();
 
   return (
     <div className="flex flex-col action-node">
