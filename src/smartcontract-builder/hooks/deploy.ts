@@ -59,9 +59,9 @@ const useToDeployContract = () => {
     try {
       const _deployedContracts: any = localStorage.getItem(currentContract.id);
       let deployedContracts = JSON.parse(_deployedContracts);
-      deployedContracts = await serverProvider.getDeployedContract(
-        currentContract.id
-      );
+      // deployedContracts = await serverProvider.getDeployedContract(
+      //   currentContract.id
+      // );
 
       console.log("deployedContracts", deployedContracts);
       if (!deployedContracts) {

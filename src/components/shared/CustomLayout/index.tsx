@@ -276,7 +276,7 @@ export default function DashboardLayout({
             </h2>
           </div>
           <div className="flex flex-col-reverse xl:flex-row gap-4 items-end w-full justify-end space-x-4">
-            {address ? (
+            {/* {address ? (
               <div className="w-full max-w-[180px]">
                 <Label className="font-bold">Select Chat Mode</Label>
                 <Select
@@ -294,7 +294,7 @@ export default function DashboardLayout({
                   </SelectContent>
                 </Select>
               </div>
-            ) : null}
+            ) : null} */}
             <ConnectButton />
           </div>
         </div>

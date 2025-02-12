@@ -37,6 +37,7 @@ function ActionNode() {
       setAbi(result.abi);
       setBytecode(result.bytecode);
       setConstructorInfo(getConstructorInfo(result.abi));
+      //   setIsDeployed(true);
       setIsModalOpen(false);
     } catch (error: any) {
       setIsModalOpen(false);
@@ -50,6 +51,7 @@ function ActionNode() {
   }, []);
 
   console.log("this is ran");
+  console.log("setIsDeployed", isDeployed);
 
   return (
     <div className="flex flex-col action-node">
