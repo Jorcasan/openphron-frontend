@@ -156,7 +156,7 @@ const EachContract = (props) => {
           />
         )}
         {/* <span>Address: {contractInStorage.address}</span> */}
-        <Button className="px-5" variant="outline" onClick={selectContract}>
+        <Button className="px-5" variant="outline" onClick={copyAddress}>
           <span>
             Address: {contractInStorage.address.substring(0, 6)}...
             {contractInStorage.address.substring(12, 20)}
