@@ -25,7 +25,7 @@ const App: React.FC = () => {
           <DashboardLayout>
             <Routes>
               <Route path="/oracle/detail/:id" element={<DetailOracle />} />
-              <Route path="/create-oracle" element={<CreateOracle />} />
+              <Route path="/contribute" element={<CreateOracle />} />
               <Route path="/oracle" element={<OracleList />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/" element={<Signature />} />

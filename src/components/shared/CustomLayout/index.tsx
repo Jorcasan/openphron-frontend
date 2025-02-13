@@ -25,11 +25,12 @@ import useCost from "../../../smartcontract-builder/hooks/cost";
 import { saveAddress } from "../../../utils/useSigner";
 import useAuth from "smartcontract-builder/hooks/auth";
 import ContractSidebar from "./contractSidebar";
+import ContributeSideBar from "./contributeSidebar";
 
 const titles = {
   "/dashboard": "Dashboard",
   "/oracle": "AI Libraries",
-  "/create-oracle": "Contribute",
+  "/contribute": "Contribute",
   "/agent": "My Contracts",
   "/subscriptions": "Subscriptions",
   "/admin": "Admin Dashboard"
@@ -232,6 +233,14 @@ export default function DashboardLayout({
             <ContractSidebar />
           </>
         ) : null}
+        {
+          isExpanded === true && pathname === "/contribute" ? (
+            <>
+              <hr />
+              <ContributeSideBar />
+            </>
+          ) : null
+        }
       </nav>
     </>
   );
@@ -289,8 +298,8 @@ export default function DashboardLayout({
         </div>
         <div
           className={`${pathname === "/dashboard"
-              ? "h-[80vh] flex items-center justify-center"
-              : ""
+            ? "h-[80vh] flex items-center justify-center"
+            : ""
             } px-4 pb-4 md:px-8`}
         >
           {children}

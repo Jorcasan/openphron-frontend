@@ -75,9 +75,9 @@ const Header: React.FC = () => {
                   AI Library
                 </Link>
                 <Link
-                  to="/create-oracle"
+                  to="/contribute"
                   className={
-                    pathname === "/create-oracle" ? "font-semibold" : ""
+                    pathname === "/contribute" ? "font-semibold" : ""
                   }
                 >
                   Contribute
@@ -133,7 +133,7 @@ const Header: React.FC = () => {
                     {address ? (
                       <>
                         <Link to="/oracle">AI Library</Link>
-                        <Link to="/create-oracle">Contribute</Link>
+                        <Link to="/contribute">Contribute</Link>
                         <Link to="/agent">My Contracts</Link>
                         <Link to="/subscriptions">My Subscriptions</Link>
                       </>

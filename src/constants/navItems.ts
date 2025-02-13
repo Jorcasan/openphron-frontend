@@ -16,7 +16,7 @@ export const navItems = [
     {
         id: 3,
         label: "Contribute",
-        href: "/create-oracle",
+        href: "/contribute",
         icon: PlusCircle
     },
     {
