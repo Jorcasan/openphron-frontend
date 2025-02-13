@@ -19,9 +19,10 @@ const useContract = () => {
   const { updateTypingMessage } = useTypeWriterEffect();
 
   const currentContract: any = useMemo(() => {
+    if (state.sharedContract) return state.sharedContract;
     if (state.contracts.length === 0) return null;
     return state.contracts[state.contractId];
-  }, [state.contractId, state.contracts]);
+  }, [state.contractId, state.contracts, state.sharedContract]);
 
   const currentMessages = useMemo(() => {
     if (!currentContract || !currentContract.steps[state.stepId])
@@ -152,8 +153,6 @@ const useContract = () => {
 
       const result = await _saveResult();
 
-      console.log("result", result);
-
       checkError(result);
 
       if (state.stepId === currentContract.steps.length - 1) {
@@ -218,6 +217,17 @@ const useContract = () => {
     update({ isFinalStep: true });
   };
 
+  const renameContract = async (name: string, contract_Id: string) => {
+    const result = await serverProvider.renameContract(name, contract_Id);
+    if (result.res === 'success') {
+      const _contracts = state.contracts.map((contract) => {
+        if (contract._id === contract_Id) contract.name = name;
+        return contract;
+      })
+      update({ ...state, contracts: _contracts })
+    }
+  }
+
   const deleteContract = async (id: number = state.contractId) => {
     try {
       if (!window.confirm("Are you sure you want to delete this contract?"))
@@ -259,11 +269,36 @@ const useContract = () => {
     }
   };
 
+  const shareContract = async (id: string) => {
+    try {
+      const accessToken = await serverProvider.shareContract(id);
+      console.log("accessToken", accessToken);
+      return accessToken;
+    } catch (error: any) {
+      console.log("share-contract-error: ", error.message);
+      checkError(error.message, true);
+    }
+  }
+
+  const getSharedContract = async (accessToken: string) => {
+    try {
+      const contract = await serverProvider.getSharedContract(accessToken);
+      console.log('contract', contract)
+      update({ ...state, sharedContract: contract })
+      return;
+    } catch (error: any) {
+      console.log("get-shared-contract-error: ", error.message);
+      checkError(error.message, true);
+    }
+  }
+
   return {
     currentMessages,
     currentContract,
     stepId: state.stepId,
     isFinalStep: state.isFinalStep,
+    currentContractId: state.contracts[state.contractId]?._id,
+    sharedContract: state.sharedContract,
     results,
     contractCode,
     testCode,
@@ -272,9 +307,12 @@ const useContract = () => {
     approve,
     changeStepId,
     changeToFinalStep,
+    renameContract,
     deleteContract,
     compileContract,
     testContract,
+    shareContract,
+    getSharedContract,
   };
 };
 

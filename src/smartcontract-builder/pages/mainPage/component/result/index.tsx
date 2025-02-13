@@ -18,7 +18,7 @@ const ResultPage = ({ results }) => {
   return (
     <>
       <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {results.map((result, index) => (
+        {results.map((result: any, index: any) => (
           <ResultCard
             result={result}
             key={index}
@@ -48,7 +48,6 @@ const ResultCard = ({ result, onClick }) => {
             <h2 className="text-base font-bold uppercase border-b pb-1 mb-2">
               {result.name}
             </h2>
-
             <ContentViewer content={result.content} />
           </div>
         </div>
