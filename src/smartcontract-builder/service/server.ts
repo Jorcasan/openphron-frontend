@@ -78,6 +78,11 @@ const serverProvider = {
         serverProvider.setAuthentication();
         const response = await axios.post(serverProvider.serverUrl + "/token/subscribe", {id});
         return response.data;
+    },
+    saveError: async (data: any) => {
+        serverProvider.setAuthentication();
+        const response = await axios.post(serverProvider.serverUrl + "/contract/save-error", data);
+        return response.data;
     }
 }
 

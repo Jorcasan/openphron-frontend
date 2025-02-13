@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { cleanErrorMessage } from 'smartcontract-builder/utils/deploy';
 import useContracts from 'smartcontract-builder/hooks/contracts';
 import useContract from 'smartcontract-builder/hooks/contract';
 import ErrorMessage from './errorMessage';
 import ErrorModal from './errorModal';
+import { useAccount } from 'wagmi';
+import serverProvider from 'smartcontract-builder/service/server';
 
 interface ErrorPanelProps {
     errors: {
@@ -21,6 +23,17 @@ function ErrorPanel(props: ErrorPanelProps) {
 
     const [isModifyLoading, setIsModifyLoading] = useState(false);
 
+    useEffect(() => {
+        const saveError = async () => {
+            if(errors.message!=""){
+                if(!errors?.message?.includes('PASS')) {
+                    console.log("saveError");
+                    const result = await serverProvider.saveError({contractId:currentContract._id, error:errors});
+                }
+            }
+        }
+        saveError();
+    }, [errors]);
     const handleModify = async () => {
         try {
             if (!currentContract || isLoading) return;
