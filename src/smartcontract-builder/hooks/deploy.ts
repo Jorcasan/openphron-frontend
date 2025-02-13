@@ -72,7 +72,7 @@ const useToDeployContract = () => {
         if (!deployedContracts) return [];
       }
 
-      return deployedContracts.map((item: any, index: any) => ({
+      return deployedContracts.reverse().map((item: any, index: any) => ({
         ...item,
         contract: new Contract(item.address, item.abi, signer),
       }));
