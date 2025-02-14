@@ -17,31 +17,34 @@ import "./App.css";
 import ShareContract from "./smartcontract-builder/pages/mainPage/component/sharedContract";
 import AdminDashboard from './pages/admin';
 import ApiKey from "./api-key";
+import ApikeyContextProvider from "./api-key/context";
 
 const App: React.FC = () => {
   return (
-    <OracleContextProvider>
-      <ContractContextProvider>
-        <Router>
-          <DashboardLayout>
-            <Routes>
-              <Route path="/oracle/detail/:id" element={<DetailOracle />} />
-              <Route path="/contribute" element={<CreateOracle />} />
-              <Route path="/oracle" element={<OracleList />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/" element={<Signature />} />
-              <Route path="/agent" element={<MainPage />} />
-              <Route path="/subscriptions" element={<Subscriptions />} />
-              <Route path="/upgrade" element={<UpgradeModal />} />
-              <Route path="/share/:accessToken" element={<ShareContract />} />
-              <Route path="/admin" element={<AdminDashboard />} />
-              <Route path="/apikey" element={<ApiKey />} />
-            </Routes>
-          </DashboardLayout>
-        </Router>
+    <ApikeyContextProvider>
+      <OracleContextProvider>
+        <ContractContextProvider>
+          <Router>
+            <DashboardLayout>
+              <Routes>
+                <Route path="/oracle/detail/:id" element={<DetailOracle />} />
+                <Route path="/contribute" element={<CreateOracle />} />
+                <Route path="/oracle" element={<OracleList />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/" element={<Signature />} />
+                <Route path="/agent" element={<MainPage />} />
+                <Route path="/subscriptions" element={<Subscriptions />} />
+                <Route path="/upgrade" element={<UpgradeModal />} />
+                <Route path="/share/:accessToken" element={<ShareContract />} />
+                <Route path="/admin" element={<AdminDashboard />} />
+                <Route path="/apikey" element={<ApiKey />} />
+              </Routes>
+            </DashboardLayout>
+          </Router>
 
-      </ContractContextProvider>
-    </OracleContextProvider>
+        </ContractContextProvider>
+      </OracleContextProvider>
+    </ApikeyContextProvider>
   );
 };
 

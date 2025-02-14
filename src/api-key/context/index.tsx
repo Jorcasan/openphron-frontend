@@ -1,20 +1,20 @@
 import { createContext, useState } from 'react'
 
-export const ApikeyContext = createContext<any | undefined>(undefined);
+export const ApikeyContext = createContext<any>({});
 
 const initState = {
-    apikeys: []
+    apiKeys: []
 }
 
 const ApikeyContextProvider = ({ children }) => {
     const [state, setState] = useState(initState);
 
     const update = (newState: any) => {
-        setState((prevState) => ({ ...prevState, newState }))
-    }
+        setState((prevState) => ({ ...prevState, ...newState }));
+    };
 
     return (
-        <ApikeyContext.Provider value={{ state, update }} >
+        <ApikeyContext.Provider value={{ state, update, setState }} >
             {children}
         </ApikeyContext.Provider>
     );

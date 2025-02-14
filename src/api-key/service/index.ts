@@ -1,20 +1,41 @@
 import axios from "axios"
+import { set } from "react-hook-form";
 
 const baseUrl = process.env.REACT_APP_SERVER_URL;
 
 const apikeyService = {
-    getAPIkey: async (address: any) => {
-        const response = await axios.get(`${baseUrl}/api/` + address)
+    setAuthentication: () => {
+        try {
+            const address: string | null = localStorage.getItem("userAddress");
+            if (!address) {
+                delete axios.defaults.headers.common.authentication;
+                throw new Error("User address not found!");
+            }
+            const signInfo: string | null = localStorage.getItem(address);
+            if (!signInfo) {
+                delete axios.defaults.headers.common.authentication;
+                throw new Error("No signInfo found for address: " + address);
+            }
+            const { signature, message } = JSON.parse(signInfo);
+            axios.defaults.headers.common.authentication = JSON.stringify({ signature, message, address });
+        } catch (error: any) {
+            console.log("setAuthenticatioinError: ", error.message);
+        }
+    },
+    getAPIkeys: async () => {
+        apikeyService.setAuthentication();
+        const response = await axios.get(`${baseUrl}/key`)
         return response.data;
     },
-    createAPIkey: async (apiName: string, address: any) => {
-        const data = { apiName, address };
-        const response = await axios.post(`${baseUrl}/api/create`, data)
+    createAPIkey: async (apiName: string) => {
+        apikeyService.setAuthentication();
+        console.log("basUrl: ", baseUrl)
+        const response = await axios.post(`${baseUrl}/key`, { apiName })
         return response.data;
     },
-    deleteAPIkey: async (apiName: string, address: any) => {
-        const data = { apiName, address };
-        const response = await axios.post(`${baseUrl}/api/delete`, data)
+    deleteAPIkey: async (apiKey: string) => {
+        apikeyService.setAuthentication();
+        const response = await axios.delete(`${baseUrl}/key/` + apiKey)
         return response.data;
     }
 }
