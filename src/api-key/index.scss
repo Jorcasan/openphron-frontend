@@ -42,33 +42,46 @@
     .api-keys-list {
         margin-top: 20px;
 
-        .api-key-item {
+        .api-keys-table {
             display: flex;
-            justify-content: space-between;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            margin-top: 10px;
+            justify-content: center;
 
-            button {
-                border: none;
-                background-color: #dc3545;
-                color: white;
-                padding: 5px 10px;
-                border-radius: 4px;
-                cursor: pointer;
+            table {
+                padding: 10px;
+                border-collapse: collapse;
+                border-radius: 6px;
+                margin-top: 20px;
+                border: 1px solid hsl(var(--primary));
+
+                tr {
+                    border-collapse: collapse;
+                    text-align: center;
+                }
+
+                th {
+                    background-color: #43208d;
+                    color: #fff;
+                }
+
+                th,
+                td {
+                    padding: 8px;
+                    text-align: center;
+                    min-width: 200px;
+                }
             }
         }
-    }
 
-    .api-key-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 20px;
-        border: 1px solid #aaa;
+        button {
+            border: none;
+            color: #43208d;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
 
-        tr {
-            border-collapse: collapse;
+        .no-apikeys {
+            padding: 10px;
         }
     }
 }

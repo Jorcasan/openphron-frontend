@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import './index.scss';
 import ApiCreationModal from './components/api-create-Modal';
 import { KeyOutlined, DeleteOutline } from '@mui/icons-material';
+import useAPIkey from './hooks/apikey';
+import { ApikeyContext } from './context';
 
 const quickstart_guide = `curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=GEMINI_API_KEY" \n
 -H 'Content-Type: application/json' \n
@@ -13,15 +15,15 @@ const quickstart_guide = `curl "https://generativelanguage.googleapis.com/v1beta
    }'`
 
 const ApiKey = () => {
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [apiKeys, setApiKeys] = useState<any>([
-        { id: '1', name: 'dfdf', api_key: 'sdfsf', created: 'dfef' },
-        { id: '2', name: 'dfdf', api_key: 'sdfsf', created: 'dfef' }
-    ]);
+    const { state } = useContext(ApikeyContext) as any;
+    const { apiKeys, getAPIkeys, deleteAPIkey } = useAPIkey();
 
-    const deleteApiKey = (id: string) => {
-        setApiKeys(apiKeys.filter((key: any) => key.id !== id));
-    };
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    // const [copyAPIkey, setCopyAPIkey] = useState<string>('');
+
+    useEffect(() => {
+        getAPIkeys();
+    }, [])
 
     return (
         <div className="api-key-container">
@@ -36,27 +38,39 @@ const ApiKey = () => {
             <ApiCreationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
             <div className="api-keys-list">
                 <h2>Your API keys are listed below. You can also view and manage your API keys here.</h2>
-                <table className="api-keys-table">
-                    <tr>
-                        <th>API key name</th>
-                        <th>API key</th>
-                        <th>created</th>
-                    </tr>
-                    {apiKeys.length === 0 ? (
-                        <tr>
-                            <p>No API keys generated yet.</p>
-                        </tr>
-                    ) : (
-                        apiKeys.map(({ id, name, key }) => (
-                            <tr key={id}>
-                                <span>{name}: {key}</span>
-                                <button onClick={() => deleteApiKey(id)}>
-                                    <DeleteOutline fontSize='small' />
-                                </button>
+                <div className="api-keys-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>API key name</th>
+                                <th>API key</th>
+                                <th>created</th>
+                                <th></th>
                             </tr>
-                        ))
-                    )}
-                </table>
+                        </thead>
+                        <tbody>
+                            {state.apiKeys?.length === 0 ? (
+                                <tr>
+                                    <td colSpan={4} className='no-apikeys'>No API keys generated yet.</td>
+                                </tr>
+                            ) : (
+                                state.apiKeys?.map((item, index) => (
+                                    <tr key={index}>
+                                        <td>{item.name}</td>
+                                        <td>{item.apiKey}</td>
+                                        <td>{item.createdAt}</td>
+                                        <td>
+                                            <button onClick={() => deleteAPIkey(item.apiKey)}>
+                                                <DeleteOutline fontSize='small' />
+                                            </button>
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
+                        </tbody>
+                    </table>
+
+                </div>
             </div>
         </div >
     );

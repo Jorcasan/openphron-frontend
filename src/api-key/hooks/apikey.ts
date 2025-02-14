@@ -1,29 +1,36 @@
-import { useAccount } from "wagmi";
-import apikeyService from "../service";
 import { useContext } from "react";
+
 import { ApikeyContext } from "../context";
+import apikeyService from "../service";
 
 const useAPIkey = () => {
-    const { address } = useAccount();
-    const { update } = useContext(ApikeyContext);
+    const { state, update } = useContext(ApikeyContext) as any;
 
-    const getAPIkey = async () => {
-        const apikeys = await apikeyService.getAPIkey(address)
-        update({ apikeys })
+    const getAPIkeys = async () => {
+        const result = await apikeyService.getAPIkeys();
+        console.log("result", result)
+        if (!result.status) return;
+        update({ apiKeys: result.data })
+    }
+
+    const _addApiKey = (apiKey: string) => {
+        update({ apiKeys: [...state.apiKeys, apiKey] })
     }
 
     const createAPIkey = async (apiName: string) => {
-        const result = await apikeyService.createAPIkey(apiName, address)
-        console.log('createAPIkey result: ', result)
+        const result = await apikeyService.createAPIkey(apiName);
+        if (!result.status) return;
+        // _addApiKey(result.data)
+        console.log("state", state)
     }
 
-    const deleteAPIkey = async (apiName: string) => {
-        const result = await apikeyService.deleteAPIkey(apiName, address)
-        console.log('deleteAPIkey result: ', result);
+    const deleteAPIkey = async (apiKey: string) => {
+        const result = await apikeyService.deleteAPIkey(apiKey)
     }
 
     return {
-        getAPIkey,
+        apiKeys: state.apiKeys,
+        getAPIkeys,
         createAPIkey,
         deleteAPIkey
     }

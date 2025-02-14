@@ -32,7 +32,6 @@ const serverProvider = {
   getOracleList: async (): Promise<any> => {
     serverProvider.setAuthentication();
     let response = await axios.get(serverProvider.serverUrl + "/oracle");
-    console.log('getOracleList service ', response);
     
     return response.data;
   },

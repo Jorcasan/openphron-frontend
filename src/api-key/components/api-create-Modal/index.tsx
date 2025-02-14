@@ -7,7 +7,7 @@ import { useApiKey } from '../../hooks';
 import { KeyOutlined } from '@mui/icons-material';
 
 const ApiCreationModal = ({ isOpen, onClose }) => {
-  // const { createAPIkey } = useApiKey()
+  const { createAPIkey } = useApiKey();
   const [apiName, setApiName] = useState('');
   const apiModalRef = useRef<HTMLDivElement>(null);
 
@@ -25,7 +25,7 @@ const ApiCreationModal = ({ isOpen, onClose }) => {
 
   const handleCreateAPIkey = async () => {
     if (apiName.length === 0) return;
-    // await createAPIkey(apiName)
+    await createAPIkey(apiName)
     onClose();
   }
 
