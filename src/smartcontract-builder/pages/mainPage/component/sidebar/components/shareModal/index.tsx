@@ -19,7 +19,9 @@ const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void 
                 onClose();
             }
         };
-
+        
+        setShareLink("");
+        setIsShared(false);
         document.addEventListener('mousedown', handleClickOutside);
         setIsShared(false)
         // return () => document.removeEventListener('mousedown', handleClickOutside);

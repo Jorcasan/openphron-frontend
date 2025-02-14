@@ -17,21 +17,11 @@ const ApiKey = () => {
     const { apiKeys, getAPIkeys, deleteAPIkey } = useAPIkey();
 
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [isCopied, setIsCopied] = useState<boolean>(false);
+    const [createdApiKey, setCreatedApiKey] = useState('');
 
     useEffect(() => {
         getAPIkeys();
     }, [])
-
-    const copyAPIkey = (apiKey: string) => {
-        try {
-            setIsCopied(true);
-            navigator.clipboard.writeText(apiKey);
-            setTimeout(() => setIsCopied(false), 2000);
-        } catch (error: any) {
-            console.log("Error copying API key:", error.message);
-        }
-    }
 
     return (
         <div className="api-key-container">
@@ -43,7 +33,7 @@ const ApiKey = () => {
                 <KeyOutlined fontSize='small' />
                 Create API key
             </button>
-            <ApiCreationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+            <ApiCreationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} createdApiKey={createdApiKey} setCreatedApiKey={setCreatedApiKey} />
             <div className="api-keys-list">
                 <h2>Your API keys are listed below. You can also view and manage your API keys here.</h2>
                 <div className="api-keys-table">
@@ -67,7 +57,7 @@ const ApiKey = () => {
                                         <td>{item.name}</td>
                                         <td
                                             className='api-key-text'
-                                            onClick={() => copyAPIkey(item.apiKey)}
+                                            onClick={() => { setIsModalOpen(true); setCreatedApiKey(item.apiKey); }}
                                         >{item.apiKey}</td>
                                         <td>{item.createdAt}</td>
                                         <td>

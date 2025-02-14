@@ -1,23 +1,56 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { TransitionProps } from "@mui/material/transitions";
+import { CopyAll, Done, KeyOutlined } from '@mui/icons-material';
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide } from '@mui/material';
 
 import './index.scss';
 import { useApiKey } from '../../hooks';
-import { KeyOutlined } from '@mui/icons-material';
+import { createNotification } from 'utils';
 
-const ApiCreationModal = ({ isOpen, onClose }) => {
+interface ApiCreationModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  createdApiKey: string;
+  setCreatedApiKey: (apiKey: string) => void;
+}
+
+const ApiCreationModal = (props: ApiCreationModalProps) => {
+  const { isOpen, onClose, createdApiKey, setCreatedApiKey } = props;
+
   const { createAPIkey } = useApiKey();
   const [apiName, setApiName] = useState('');
+  const [isCopied, setIsCopied] = useState<boolean>(false);
 
   useEffect(() => {
-    setApiName('')
+    if (isOpen) return;
+    setApiName('');
+    setCreatedApiKey('');
+    setIsCopied(false);
   }, [onClose]);
 
+  const copyAPIkey = () => {
+    try {
+      console.log("createdApiKey", createdApiKey)
+      if (!createdApiKey || isCopied) return;
+      navigator.clipboard.writeText(createdApiKey);
+      createNotification("success", "API key copied to clipboard");
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
+    } catch (error: any) {
+      console.log("Error copying API key:", error.message);
+    }
+  }
+
   const handleCreateAPIkey = async () => {
+    if (createdApiKey) {
+      copyAPIkey();
+      return;
+    }
     if (apiName.length === 0) return;
-    await createAPIkey(apiName)
-    onClose();
+    const data = await createAPIkey(apiName);
+    if (!data) return;
+    setCreatedApiKey(data.apiKey);
+    // onClose();
   }
 
   return (
@@ -31,15 +64,15 @@ const ApiCreationModal = ({ isOpen, onClose }) => {
       className="use-modal-dialog"
     >
       <DialogTitle id="use-dialog-title" className="use-modal-title">
-        Create API key
+        { !createdApiKey ? "Create API key" : "Created API key" }
       </DialogTitle>
       <DialogContent>
         <DialogContentText id="use-dialog-description" className="use-modal-description">
-          <label htmlFor="">API Name:</label>
+          <label htmlFor="">{!createdApiKey ? "API Name:" : ""}</label>
           <input
             className='api-name-input'
             type="text"
-            value={apiName}
+            value={!createdApiKey ? apiName : createdApiKey}
             onChange={(e) => setApiName(e.target.value)}
             placeholder='Enter API name'
           />
@@ -50,10 +83,10 @@ const ApiCreationModal = ({ isOpen, onClose }) => {
           Cancel
         </button>
         <button onClick={handleCreateAPIkey}
-          className={apiName ? 'api-create-btn' : 'none'}
+          className={apiName ? 'api-create-btn' : (!createdApiKey ? 'none' : 'api-create-btn')}
         >
-          <KeyOutlined />
-          Create API key
+          {!createdApiKey ? <KeyOutlined /> : (isCopied ? <Done /> : <CopyAll />)}
+          {!createdApiKey ? "Create API key" : (isCopied ? "Copied API key" : "Copy API key")}
         </button>
       </DialogActions>
     </Dialog >
