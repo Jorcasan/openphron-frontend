@@ -1,9 +1,8 @@
-import { useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import './index.scss';
 import ApiCreationModal from './components/createModal';
 import { KeyOutlined, DeleteOutline } from '@mui/icons-material';
 import useAPIkey from './hooks/apikey';
-import { ApikeyContext } from './context';
 
 const quickstart_guide = `curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=PHRON_API_KEY" \n
 -H 'Content-Type: application/json' \n
@@ -15,7 +14,6 @@ const quickstart_guide = `curl "https://generativelanguage.googleapis.com/v1beta
    }'`
 
 const ApiKey = () => {
-    const { state } = useContext(ApikeyContext) as any;
     const { apiKeys, getAPIkeys, deleteAPIkey } = useAPIkey();
 
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -59,12 +57,12 @@ const ApiKey = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {state.apiKeys?.length === 0 ? (
+                            {apiKeys?.length === 0 ? (
                                 <tr>
                                     <td colSpan={4} className='no-apikeys'>No API keys generated yet.</td>
                                 </tr>
                             ) : (
-                                state.apiKeys?.map((item, index) => (
+                                apiKeys?.map((item: any, index: number) => (
                                     <tr key={index}>
                                         <td>{item.name}</td>
                                         <td
