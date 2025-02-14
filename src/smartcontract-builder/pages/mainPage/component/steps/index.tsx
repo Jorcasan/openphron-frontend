@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useParams } from "react-router-dom";
 import { CheckIcon } from "lucide-react";
 
 import useContract from "../../../../hooks/contract";
@@ -7,12 +8,12 @@ import "./index.scss";
 
 const Steps = () => {
   const { workflow } = useWorkflow() as UseWorkflowReturn;
-  const { sharedContract } = useContract();
+  const { accessToken } = useParams();
 
   const steps: any = useMemo(() => {
     if (!workflow) return [];
     let _steps = workflow.assistors.map((assistor) => assistor.name);
-    if (sharedContract) _steps.pop();
+    if (accessToken) _steps.pop();
     return _steps;
   }, [workflow]);
 

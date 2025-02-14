@@ -16,6 +16,7 @@ import DashboardLayout from "./components/shared/CustomLayout";
 import "./App.css";
 import ShareContract from "./smartcontract-builder/pages/mainPage/component/sharedContract";
 import AdminDashboard from './pages/admin';
+import ApiKey from "./api-key";
 
 const App: React.FC = () => {
   return (
@@ -32,8 +33,9 @@ const App: React.FC = () => {
               <Route path="/agent" element={<MainPage />} />
               <Route path="/subscriptions" element={<Subscriptions />} />
               <Route path="/upgrade" element={<UpgradeModal />} />
-              <Route path="/contract/share/:accessToken" element={<ShareContract />} />
+              <Route path="/share/:accessToken" element={<ShareContract />} />
               <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/apikey" element={<ApiKey />} />
             </Routes>
           </DashboardLayout>
         </Router>

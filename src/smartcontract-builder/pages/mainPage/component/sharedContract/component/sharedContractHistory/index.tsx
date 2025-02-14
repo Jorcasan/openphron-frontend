@@ -2,15 +2,15 @@ import useContract from "../../../../../../hooks/contract";
 import ContentViewer from "../../../../../../components/contentViewer";
 import "./index.scss";
 import ToTopButton from "../../../../../../components/totop-button";
+import UseButton from "./useButton";
 
 const SharedHistory: React.FC = () => {
     const { currentMessages } = useContract();
 
-    console.log('currentContract ', currentMessages);
-
     return (
         <div className="share-history">
             <ToTopButton />
+            <UseButton />
             {currentMessages?.history?.map((msg: Message, index: number) =>
                 <ChatMessage key={index} message={msg} />
             )}

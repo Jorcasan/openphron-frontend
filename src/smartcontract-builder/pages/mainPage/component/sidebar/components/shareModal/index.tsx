@@ -27,7 +27,7 @@ const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void 
 
     const handleShare = async () => {
         const accessToken = await shareContract(currentContractId);
-        setShareLink(window.location.origin + "/contract/share/" + accessToken);
+        setShareLink(window.location.origin + "/share/" + accessToken);
         setIsShared(true);
     }
 

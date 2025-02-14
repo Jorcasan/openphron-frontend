@@ -292,6 +292,18 @@ const useContract = () => {
     }
   }
 
+  const addSharedContract = async () => {
+    try {
+      const result = await serverProvider.addSharedContract(state.sharedContract._id, address);
+      checkError(result);
+      update({ contracts: [...state.contracts, state.sharedContract], sharedContract: null });
+      return result;
+    } catch (error: any) {
+      console.log("create-new-contract-with-shared-contract-error: ", error.message);
+      checkError(error.message, true);
+    }
+  }
+
   return {
     currentMessages,
     currentContract,
@@ -313,6 +325,7 @@ const useContract = () => {
     testContract,
     shareContract,
     getSharedContract,
+    addSharedContract
   };
 };
 

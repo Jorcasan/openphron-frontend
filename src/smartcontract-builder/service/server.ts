@@ -49,8 +49,8 @@ const serverProvider = {
     },
     renameContract: async (name: string, contract_Id: string) => {
         serverProvider.setAuthentication();
-        const response = await axios.post(serverProvider.serverUrl + '/contract/rename', {name, contract_Id});
-        return response.data;   
+        const response = await axios.post(serverProvider.serverUrl + '/contract/rename', { name, contract_Id });
+        return response.data;
     },
     deleteContract: async (_id: string) => {
         serverProvider.setAuthentication();
@@ -91,6 +91,11 @@ const serverProvider = {
     getSharedContract: async (accessToken: string) => {
         serverProvider.setAuthentication();
         const response = await axios.get(serverProvider.serverUrl + "/contract/shared/" + accessToken);
+        return response.data;
+    },
+    addSharedContract: async (_id: string, address: any) => {
+        serverProvider.setAuthentication();
+        const response = await axios.post(serverProvider.serverUrl + "/contract/shared", { _id, address });
         return response.data;
     }
 }
