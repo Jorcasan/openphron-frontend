@@ -1,11 +1,11 @@
 import { useContext, useEffect, useState } from 'react';
 import './index.scss';
-import ApiCreationModal from './components/api-create-Modal';
+import ApiCreationModal from './components/createModal';
 import { KeyOutlined, DeleteOutline } from '@mui/icons-material';
 import useAPIkey from './hooks/apikey';
 import { ApikeyContext } from './context';
 
-const quickstart_guide = `curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=GEMINI_API_KEY" \n
+const quickstart_guide = `curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=PHRON_API_KEY" \n
 -H 'Content-Type: application/json' \n
 -X POST \n
 -d '{ \n
@@ -19,11 +19,21 @@ const ApiKey = () => {
     const { apiKeys, getAPIkeys, deleteAPIkey } = useAPIkey();
 
     const [isModalOpen, setIsModalOpen] = useState(false);
-    // const [copyAPIkey, setCopyAPIkey] = useState<string>('');
+    const [isCopied, setIsCopied] = useState<boolean>(false);
 
     useEffect(() => {
         getAPIkeys();
     }, [])
+
+    const copyAPIkey = (apiKey: string) => {
+        try {
+            setIsCopied(true);
+            navigator.clipboard.writeText(apiKey);
+            setTimeout(() => setIsCopied(false), 2000);
+        } catch (error: any) {
+            console.log("Error copying API key:", error.message);
+        }
+    }
 
     return (
         <div className="api-key-container">
@@ -57,7 +67,10 @@ const ApiKey = () => {
                                 state.apiKeys?.map((item, index) => (
                                     <tr key={index}>
                                         <td>{item.name}</td>
-                                        <td>{item.apiKey}</td>
+                                        <td
+                                            className='api-key-text'
+                                            onClick={() => copyAPIkey(item.apiKey)}
+                                        >{item.apiKey}</td>
                                         <td>{item.createdAt}</td>
                                         <td>
                                             <button onClick={() => deleteAPIkey(item.apiKey)}>
