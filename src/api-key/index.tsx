@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import './index.scss';
 import ApiCreationModal from './components/api-create-Modal';
-import { KeyOutlined, Delete, DeleteOutline } from '@mui/icons-material';
-import { Rabbit } from 'lucide-react';
+import { KeyOutlined, DeleteOutline } from '@mui/icons-material';
 
 const quickstart_guide = `curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=GEMINI_API_KEY" \n
 -H 'Content-Type: application/json' \n
@@ -23,10 +22,6 @@ const ApiKey = () => {
     const deleteApiKey = (id: string) => {
         setApiKeys(apiKeys.filter((key: any) => key.id !== id));
     };
-
-    useEffect(() => {
-        
-    },[])
 
     return (
         <div className="api-key-container">

@@ -1,67 +1,97 @@
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+.use-modal-title {
+  text-align: center;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 16px;
+}
+
+.use-modal-description {
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: #34495e;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-.modal-content {
-  background-color: white;
-  padding: 20px;
+.use-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+
+.api-create-btn {
+  background-color: hsl(var(--primary));
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+
+  &:hover {
+    opacity: 85%;
+  }
+
+  &.copied {
+    background-color: #48bb78;
+  }
+}
+
+.cancel-button {
+  padding: 10px 20px;
+  border: 1px solid #bdc3c7;
+  color: #7f8c8d;
   border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  width: 400px;
+  background-color: transparent;
+  text-transform: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
 
-  h2 {
-    margin: 0 0 20px;
+  &:hover {
+    border-color: #95a5a6;
+    background-color: #ecf0f1;
+    color: #2c3e50;
   }
+}
 
-  .form-group {
-    margin-bottom: 15px;
+.api-name-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #4a5568;
+  background-color: #f8f9fa;
 
-    label {
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    input {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-    }
+  &:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
   }
+}
 
-  .modal-actions {
-    display: flex;
-    justify-content: space-between;
-
-    .create-api-btn {
-      padding: 10px 15px;
-      border: none;
-      border-radius: 8px;
-    }
-
-    .active {
-      background-color: blueviolet;
-      cursor: pointer;
-
-      &:hover {
-        background-color: #0056b3;
-        color: white;
-        transition: background-color 0.3s ease;
-        transition: color 0.3s ease;
-      }
-    }
-
-    .disabled {
-      background-color: #ccc;
-    }
+.use-modal-dialog {
+  & .MuiDialog-paper {
+    width: 480px;
+    max-width: 90%;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    background-color: #ffffff;
+    padding: 20px;
   }
+}
+
+.none {
+  background-color: #b4b7b8;
+  color: #ecf0f1;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
 }
