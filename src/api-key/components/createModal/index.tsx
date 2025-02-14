@@ -9,18 +9,9 @@ import { KeyOutlined } from '@mui/icons-material';
 const ApiCreationModal = ({ isOpen, onClose }) => {
   const { createAPIkey } = useApiKey();
   const [apiName, setApiName] = useState('');
-  const apiModalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (apiModalRef.current && !apiModalRef.current.contains(event.target as Node)) {
-        onClose();
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
     setApiName('')
-    // return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [onClose]);
 
   const handleCreateAPIkey = async () => {
@@ -73,7 +64,7 @@ const Transition = React.forwardRef(function Transition(
   props: TransitionProps & { children: React.ReactElement<any, any> },
   ref: React.Ref<unknown>,
 ) {
-  return <Slide direction="up" ref={ref} {...props} />;
+  return <Slide direction="left" ref={ref} {...props} />;
 });
 
 

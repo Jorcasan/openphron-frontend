@@ -13,19 +13,26 @@ const useAPIkey = () => {
         update({ apiKeys: result.data })
     }
 
-    const _addApiKey = (apiKey: string) => {
-        update({ apiKeys: [...state.apiKeys, apiKey] })
-    }
 
     const createAPIkey = async (apiName: string) => {
         const result = await apikeyService.createAPIkey(apiName);
         if (!result.status) return;
-        // _addApiKey(result.data)
+        _addApiKey(result.data)
         console.log("state", state)
     }
 
     const deleteAPIkey = async (apiKey: string) => {
         const result = await apikeyService.deleteAPIkey(apiKey)
+        if (!result.status) return;
+        _removeApiKey(apiKey);
+    }
+
+    const _addApiKey = (apiKey: string) => {
+        update({ apiKeys: [...state.apiKeys, apiKey] })
+    }
+
+    const _removeApiKey = (apiKey: string) => {
+        update({ apiKeys: state.apiKeys.filter((item: any) => item.apiKey !== apiKey) })
     }
 
     return {

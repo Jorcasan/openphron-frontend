@@ -19,6 +19,7 @@
         border-radius: 10px;
         font-size: 14px;
         margin: 20px auto;
+        white-space: pre-wrap;
     }
 
     .api-creation-modal-btn {
@@ -65,9 +66,20 @@
 
                 th,
                 td {
-                    padding: 8px;
+                    padding: 8px 20px; 
                     text-align: center;
                     min-width: 200px;
+                    font-size: 0.9rem;
+                }
+
+                .api-key-text {
+                    font-family: monospace;
+
+                    &:hover {
+                        cursor: pointer;
+                        text-decoration: underline;
+                        color: #43208d;
+                    }
                 }
             }
         }
