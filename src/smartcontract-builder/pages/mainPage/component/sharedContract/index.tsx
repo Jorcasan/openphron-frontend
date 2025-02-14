@@ -20,7 +20,7 @@ const ShareContract = () => {
     }, []);
 
     return (
-        <div className="shared-container">
+        <div className="shared-container px-4 pb-4 md:px-32">
             <Steps />
             {isFinalStep ? <ResultPage results={results} /> : <SharedHistory />}
         </div>

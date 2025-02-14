@@ -39,7 +39,7 @@ const useAuth = () => {
       update({ isAuth: true });
     } catch (error: any) {
       console.error("Error signing message:", error.message);
-      showNotification("signature",error.message);
+      showNotification("signature", error.message);
     }
   };
 

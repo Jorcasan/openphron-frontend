@@ -22,26 +22,26 @@ const MainPage = () => {
 
   const content = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const updateMargin = () => {
-      const sidebar = document.getElementById("agent-sidebar");
+  // useEffect(() => {
+  //   const updateMargin = () => {
+  //     const sidebar = document.getElementById("agent-sidebar");
 
-      // if (sidebar && content.current) {
-      //   content.current.style.marginLeft = `${sidebar.offsetWidth}px`;
-      // }
-    };
+  //     // if (sidebar && content.current) {
+  //     //   content.current.style.marginLeft = `${sidebar.offsetWidth}px`;
+  //     // }
+  //   };
 
-    updateMargin();
+  //   updateMargin();
 
-    window.addEventListener("resize", updateMargin);
+  //   window.addEventListener("resize", updateMargin);
 
-    return () => {
-      window.removeEventListener("resize", updateMargin);
-    };
-  }, []);
+  //   return () => {
+  //     window.removeEventListener("resize", updateMargin);
+  //   };
+  // }, []);
 
   return (
-    <div className="w-full  ">
+    <div className="w-full">
       <ToTopButton />
       {/* {state.isLoading ? <Loader type={"normal"} /> : <></>} */}
       {upgradeModalVisible && (
@@ -49,7 +49,6 @@ const MainPage = () => {
       )}
       <div className="max-w-[1390px] mx-auto px-4 xl:px-0">
         <div className=" flex">
-          {/* <SideBar /> */}
           <div
             ref={content}
             className="relative flex flex-col justify-between pt-5 md:pl-4 w-full overflow-auto"
