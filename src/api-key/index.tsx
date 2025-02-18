@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import './index.scss';
 import { KeyOutlined, DeleteOutline } from '@mui/icons-material';
 import ApiCreationModal from './components/createModal';
 import useAPIkey from './hooks/apikey';
-import './index.scss';
+import { ApikeyContext } from './context';
 
 const quickstart_guide = `curl "http://localhost:9001/v1/models/mistral/updateData/?apiKey=yRAuH0Vb3PLrKk2l58AsdstNLZ58YD"
 -H 'Content-Type: application/json' 

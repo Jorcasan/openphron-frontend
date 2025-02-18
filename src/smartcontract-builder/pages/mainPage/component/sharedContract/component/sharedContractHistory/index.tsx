@@ -1,8 +1,8 @@
-import useContract from "../../../../../../hooks/contract";
-import ContentViewer from "../../../../../../components/contentViewer";
-import "./index.scss";
-import ToTopButton from "../../../../../../components/totop-button";
+import ContentViewer from "smartcontract-builder/components/contentViewer";
+import ToTopButton from "smartcontract-builder/components/totop-button";
+import useContract from "smartcontract-builder/hooks/contract";
 import UseButton from "./useButton";
+import "./index.scss";
 
 const SharedHistory: React.FC = () => {
     const { currentMessages } = useContract();

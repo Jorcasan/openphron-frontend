@@ -8,7 +8,7 @@ import {
   FormControl,
   FormMessage,
 } from "../ui/form";
-import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+import { Checkbox } from "../ui/checkbox";
 
 const scopes = [
   { id: "defi", label: "DeFi" },
@@ -20,33 +20,42 @@ const scopes = [
 ];
 
 export default function ContractScope() {
-  const { control } = useFormContext();
+  const { control, setValue, watch } = useFormContext();
+  const selectedScopes = watch("contractScope", []);
+
+  const handleCheckboxChange = (scopeId) => {
+    setValue(
+      "contractScope",
+      selectedScopes.includes(scopeId)
+        ? selectedScopes.filter((id) => id !== scopeId)
+        : [...selectedScopes, scopeId]
+    );
+  };
 
   return (
     <FormField
       control={control}
       name="contractScope"
-      render={({ field }) => (
+      render={() => (
         <FormItem className="space-y-3">
           <FormLabel>Select contract scope:</FormLabel>
           <FormControl>
-            <RadioGroup
-              onValueChange={field.onChange}
-              defaultValue={field.value}
-              className="flex flex-col space-y-1"
-            >
+            <div className="flex flex-col space-y-1">
               {scopes.map((scope) => (
                 <FormItem
                   className="flex items-center space-x-3 space-y-0"
                   key={scope.id}
                 >
                   <FormControl>
-                    <RadioGroupItem value={scope.id} />
+                    <Checkbox
+                      checked={selectedScopes.includes(scope.id)}
+                      onCheckedChange={() => handleCheckboxChange(scope.id)}
+                    />
                   </FormControl>
                   <FormLabel className="font-normal">{scope.label}</FormLabel>
                 </FormItem>
               ))}
-            </RadioGroup>
+            </div>
           </FormControl>
           <FormMessage />
         </FormItem>
