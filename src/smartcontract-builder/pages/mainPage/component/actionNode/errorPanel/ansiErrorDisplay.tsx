@@ -81,12 +81,16 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
                 <div className="status-badges">
                     {isComplete && errors.form === 'test' ? (
                         <>
-                            <span className={`badge ${errors?.message?.includes('FAIL') ? 'error' : 'success'}`}>
-                                {errors?.message?.includes('FAIL') ? 'Failed' : 'Passed'}
+                            <span className={`badge ${errors?.message?.includes('FAIL') ? 'error' : (errors?.message?.includes('PASS') ? 'success' : 'pended')}`}>
+                                {errors?.message?.includes('FAIL') ? 'Failed' : (errors?.message?.includes('PASS') ? 'Passed' : 'Pended')}
                             </span>
-                            <span className="badge time">
-                                {errors?.message?.match(/Time:\s*([\d.]+)\s*s/)?.[1] || '0.00'}s
-                            </span>
+                            {
+                                errors?.message?.includes('Time:') && (
+                                    <span className="badge time">
+                                        {errors?.message?.match(/Time:\s*([\d.]+)\s*s/)?.[1] || '0.00'}s
+                                    </span>
+                                )
+                            }
                             <span className="badge time modify" onClick={handleModify}>
                                 {isModifyLoading ? <Loader className="w-4 h-4 animate-spin" /> : 'Modify'}
                             </span>

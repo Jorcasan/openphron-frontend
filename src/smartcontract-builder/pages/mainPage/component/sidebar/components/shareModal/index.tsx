@@ -1,33 +1,37 @@
-import { useState, useRef, useEffect } from "react";
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide } from '@mui/material';
+import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide } from '@mui/material';
 import { TransitionProps } from "@mui/material/transitions";
+import React, { useState, useRef, useEffect } from "react";
 
 import useContract from "../../../../../../hooks/contract";
 import './index.scss'
-import React from "react";
+import { set } from 'react-hook-form';
 
 const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
     const { currentContractId, shareContract } = useContract();
     const [shareLink, setShareLink] = useState("");
     const [isShared, setIsShared] = useState(false);
+    const [isPublic, setIsPublic] = useState(false);
     const [isCopied, setIsCopied] = useState(false);
-    const modalRef = useRef<HTMLDivElement>(null);
+    const sharedModalRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
-            if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
+            if (sharedModalRef.current && !sharedModalRef.current.contains(event.target as Node)) {
                 onClose();
             }
         };
 
+        setShareLink("");
+        setIsShared(false);
+        setIsPublic(false);
         document.addEventListener('mousedown', handleClickOutside);
         setIsShared(false)
         // return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [onClose]);
 
     const handleShare = async () => {
-        const accessToken = await shareContract(currentContractId);
-        setShareLink(window.location.origin + "/contract/share/" + accessToken);
+        const accessToken = await shareContract(currentContractId, isPublic);
+        setShareLink(window.location.origin + "/share/" + accessToken);
         setIsShared(true);
     }
 
@@ -47,49 +51,51 @@ const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void 
             TransitionComponent={Transition}
             keepMounted
             onClose={onClose}
-            aria-labelledby="delete-dialog-title"
-            aria-describedby="delete-dialog-description"
-            className="delete-modal-dialog"
+            aria-labelledby="share-dialog-title"
+            aria-describedby="share-dialog-description"
+            className="share-modal-dialog"
         >
-            <DialogTitle id="delete-dialog-title" className="delete-modal-title">
+            <DialogTitle id="share-dialog-title" className="share-modal-title">
                 Share Contract
             </DialogTitle>
             <DialogContent>
-                <DialogContentText id="delete-dialog-description" className="delete-modal-description">
+                <DialogContentText id="share-dialog-description" className="share-modal-description">
                     Are you sure you want to share this contract?
                 </DialogContentText>
             </DialogContent>
-            <DialogActions className="delete-modal-actions">
+            <DialogActions className="share-modal-actions">
                 {isShared ? (
                     <>
-                        <div className="input-group">
-                            <input
-                                type="text"
-                                value={shareLink}
-                                readOnly
-                                className="share-input"
-                            />
-                            <button
-                                className={`share-button ${isCopied ? 'copied' : ''}`}
-                                onClick={handleCopy}
-                            >
-                                {isCopied ? 'Copied!' : 'Copy Link'}
-                            </button>
-                        </div>
+                        <input
+                            type="text"
+                            value={shareLink}
+                            readOnly
+                            className="share-modal-input"
+                        />
+                        <button
+                            className={`share-button ${isCopied ? 'copied' : ''}`}
+                            onClick={handleCopy}
+                        >
+                            {isCopied ? 'Copied!' : 'Copy Link'}
+                        </button>
                     </>
                 ) : (
-                    <button className="share-button" onClick={handleShare}>
-                        Generate Share Link
-                    </button>
+                    <>
+                        <label className="share-modal-checkbox">
+                            <input
+                                type="checkbox"
+                                checked={isPublic}
+                                onChange={(e) => setIsPublic(e.target.checked)}
+                                aria-label={'Public'}
+                            />
+                            <span className="checkbox-custom" aria-hidden="true" />
+                            <span className="checkbox-label">Public</span>
+                        </label>
+                        <button className="share-button" onClick={handleShare}>
+                            Generate Share Link
+                        </button>
+                    </>
                 )}
-                <Button
-                    onClick={onClose}
-                    color="secondary"
-                    variant="outlined"
-                    className="cancel-button"
-                >
-                    Cancel
-                </Button>
             </DialogActions>
         </Dialog>
     );

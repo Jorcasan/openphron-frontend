@@ -19,8 +19,8 @@ import {
 const libraries = [
   { value: "uniswapv2", label: "Uniswap v2" },
   { value: "uniswapv3", label: "Uniswap v3" },
-  { value: "chainlinkPriceFeed", label: "Chainlink PriceFeed" },
-  { value: "openzeppelin", label: "OpenZeppelin" },
+  { value: "chainlink price feed", label: "Oracle" },
+  // { value: "openzeppelin", label: "OpenZeppelin" },
 ];
 
 export default function ThirdPartyIntegration() {
