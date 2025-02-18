@@ -1,6 +1,6 @@
+import OracleHeader from "../../../AImarketplace/components/header";
 import useOracles from "../../hooks/useOracles";
 import Oracle from "./components/oracle";
-import OracleHeader from "../../../AImarketplace/components/header";
 import "./index.scss";
 
 const OracleList = () => {

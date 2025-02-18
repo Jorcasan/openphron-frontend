@@ -3,8 +3,8 @@ import { CopyAll, Done, KeyOutlined } from '@mui/icons-material';
 import { TransitionProps } from "@mui/material/transitions";
 import React, { useEffect, useState } from 'react';
 
-import { createNotification } from 'utils';
-import { useApiKey } from 'api-key/hooks';
+import { copyToClipboard } from 'utils';
+import { useApiKey } from '../../hooks';
 import './index.scss';
 
 interface ApiCreationModalProps {
@@ -28,22 +28,9 @@ const ApiCreationModal = (props: ApiCreationModalProps) => {
     setIsCopied(false);
   }, [onClose]);
 
-  const copyAPIkey = () => {
-    try {
-      console.log("createdApiKey", createdApiKey)
-      if (!createdApiKey || isCopied) return;
-      navigator.clipboard.writeText(createdApiKey);
-      createNotification("success", "API key copied to clipboard");
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000);
-    } catch (error: any) {
-      console.log("Error copying API key:", error.message);
-    }
-  }
-
   const handleCreateAPIkey = async () => {
     if (createdApiKey) {
-      copyAPIkey();
+      copyToClipboard(createdApiKey, setIsCopied, "API key copied to clipboard");
       return;
     }
     if (apiName.length === 0) return;

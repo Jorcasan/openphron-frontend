@@ -1,26 +1,38 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import { Copy } from "lucide-react";
+import { useAccount } from "wagmi";
 
 import { Button } from "../../../components/ui/button";
-import useOracle from "../../hooks/useOracle";
+import QuestionAnswer from "../../components/question";
 import useQuestions from "../../hooks/useQuestions";
 import TextField from "../../components/textField";
-import QuestionAnswer from "../../components/question";
-import Modal from "../../components/modal";
 import image from "../../assets/oracleImage.webp";
+import useOracle from "../../hooks/useOracle";
+import Modal from "../../components/modal";
+import { copyToClipboard } from "utils";
 import "./index.scss";
 
 const DetailOracle = () => {
   const { id } = useParams();
-  const { oracle, subscribe } = useOracle({ id }) as UseOracleReturn;
+  const { address } = useAccount();
+  const { oracle, subscribe, changeOracleId } = useOracle() as UseOracleReturn;
   const { questions } = useQuestions();
   const { name, description, subscriptionPrice } = oracle as Oracle;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isData, setIsData] = useState("Loading...");
+  const [isCopied, setIsCopied] = useState(false);
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
+
+  const isOwner = oracle?.owner === address;
+
+  useEffect(() => {
+    if (!id) return;
+    changeOracleId(id);
+  }, [id])
 
   useEffect(() => {
     setTimeout(() => {
@@ -44,7 +56,7 @@ const DetailOracle = () => {
             closeModal={closeModal}
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="w-full space-y-4 bg-white p-1 rounded-2xl">
+            <div className="w-full space-y-4 bg-white p-1 rounded-2xl max-h-[280px] ">
               <img
                 src={image}
                 alt="oracle-detail-image"
@@ -53,9 +65,18 @@ const DetailOracle = () => {
             </div>
             <div className="space-y-8 lg:col-span-2 w-full">
               <div className="bg-white w-full rounded-3xl p-5 md:p-8 shadow-lg">
-                <h2 className="text-3xl font-bold text-blue-800 mb-4">
-                  {name}
-                </h2>
+                <div className="flex justify-between items-center mb-4">
+                  <h2 className="text-3xl font-bold text-blue-800 mb-4">
+                    {name}
+                  </h2>
+                  {isOwner &&
+                    (isCopied ? (
+                      <span className="text-green-400">Copied!</span>
+                    ) : (
+                      <Copy size={15} className="cursor-pointer" onClick={() => isOwner && copyToClipboard(oracle.id, setIsCopied)} />
+                    ))
+                  }
+                </div>
                 <p className="text-gray-600 mb-4">{description} </p>
                 <div className="flex flex-wrap gap-4 justify-between items-center">
                   <span className="text-2xl font-bold text-teal-600">
@@ -91,7 +112,6 @@ const QuestionContrainer = ({ questions, oracle }) => {
               key={index}
               oracle={oracle}
               question={question}
-              questionId={question.id}
             />
           ) : (
             ""

@@ -2,32 +2,37 @@ import { useState } from "react";
 
 import {
   Accordion,
-  AccordionContent,
   AccordionItem,
+  AccordionContent,
   AccordionTrigger,
-} from "../../../components/ui/accordion";
-import { marketplaceContract } from "../../blockchain";
-import { capitalizeSentences } from "../../utils";
-import { useEthersSigner } from "../../../utils/useSigner";
-import { Button } from "../../../components/ui/button";
-import { Textarea } from "../../../components/ui/textarea";
+} from "components/ui/accordion";
+import { capitalizeSentences } from "AImarketplace/utils";
+import useOracle from "AImarketplace/hooks/useOracle";
+import { useEthersSigner } from "utils/useSigner";
+import { Textarea } from "components/ui/textarea";
+import { Button } from "components/ui/button";
 import "./index.scss";
 
-const QuestionAnswer = ({ question, questionId, oracle }: any) => {
+const QuestionAnswer = ({ question, oracle }: any) => {
   const { signer } = useEthersSigner();
+  const { updateQuestion } = useOracle();
 
   const [openPanel, setOpenPanel] = useState<number | null>(null);
-  const [isDisabled, setIsDisabled] = useState(true);
   const [answer, setAnswer] = useState<string>(question.answer);
+  const [isDisabled, setIsDisabled] = useState(true);
 
-  const updateQuestion = async () => {
+  const handleUpdateQuestion = async () => {
     if (!signer) return;
 
     try {
-      console.log("updateQuestion", oracle.id, questionId, answer);
-      await marketplaceContract
-        .connect(signer)
-        .updateQuestion(oracle.id, questionId, answer);
+      const data = {
+        id: question.id,
+        oracleId: oracle.id,
+        question: question.question,
+        answer,
+      };
+      await updateQuestion(data);
+      setIsDisabled(true);
     } catch (error) {
       console.error("Error updating question:", error);
     }
@@ -96,7 +101,7 @@ const QuestionAnswer = ({ question, questionId, oracle }: any) => {
           {question.question}
         </AccordionTrigger>
         <AccordionContent
-          onClick={editOnlyOwner}
+          onDoubleClick={editOnlyOwner}
           className="cursor-pointer flex flex-col space-y-3 px-6 pb-4 text-black/70"
         >
           {isDisabled ? (
@@ -111,10 +116,10 @@ const QuestionAnswer = ({ question, questionId, oracle }: any) => {
             />
           )}
 
-          {oracle && oracle.owner == (signer && signer._address) && (
+          {oracle && oracle.owner === (signer && signer._address) && (
             <>
               {!isDisabled && (
-                <Button onClick={updateQuestion}>Update Question</Button>
+                <Button onClick={handleUpdateQuestion}>Update Question</Button>
               )}
             </>
           )}

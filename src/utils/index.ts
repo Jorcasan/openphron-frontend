@@ -58,3 +58,24 @@ export const createNotification = (type: string, message: string) => {
             break;
     }
 };
+
+// copy notification
+
+export const copyToClipboard = (text: string, setIsCopid: any, message?: string) => {
+    try {
+        if (!navigator.clipboard) {
+            createNotification("error", "Clipboard access is not supported in this browser!");
+            return;
+        }
+        navigator.clipboard.writeText(text);
+        setIsCopid(true);
+        setTimeout(() => {
+            setIsCopid(false);
+        }, 2000);
+        message && createNotification("success", message);
+    } catch (error) {
+        createNotification("error", "Failed to copy text to clipboard!");
+        return;
+
+    }
+};

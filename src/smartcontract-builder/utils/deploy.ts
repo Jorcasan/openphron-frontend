@@ -79,7 +79,6 @@ export const cleanErrorMessage = (error: any): string => {
     const lines = error?.message?.split("\n") || [];
     if (lines.length === 0) return "";
     if (!lines.includes("PASS") || !lines.includes("FAIL")) return lines.join("\n");
-    let i = 0;
     while (!lines[0].startsWith("PASS") && !lines[0].startsWith("FAIL") && !lines[lines.length - 1].startsWith("Time:")) {
         if (!lines[lines.length - 1].startsWith("Time:")) {
             lines.pop();
@@ -87,7 +86,6 @@ export const cleanErrorMessage = (error: any): string => {
         if (lines.length === 0) return "";
         if (!lines[0].startsWith("PASS") && !lines[0].startsWith("FAIL")) {
             lines.shift();
-            i++;
         }
         if (lines.length === 0) return "";
     }

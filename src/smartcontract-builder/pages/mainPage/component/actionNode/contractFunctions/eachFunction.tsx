@@ -55,7 +55,7 @@ function EachFunction({ functionInfo, contractInStorage }) {
             {
                 showDetailInfo && inputInfos.length > 0 &&
                 <Button variant='contained' color='success' className='transact button' onClick={transact}>
-                    {stateMutability == "view" ? "call" : "transact"}
+                    {stateMutability === "view" ? "call" : "transact"}
                 </Button>
             }
         </div>

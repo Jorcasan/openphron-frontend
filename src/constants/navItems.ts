@@ -4,7 +4,6 @@ import {
   Library,
   Send,
   Triangle,
-  FileCheck2,
 } from "lucide-react";
 
 export const navItems = [
@@ -23,7 +22,7 @@ export const navItems = [
   {
     id: 2,
     label: "Contribute",
-    href: "/create-oracle",
+    href: "/contribute",
     icon: Send,
   },
   {

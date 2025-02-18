@@ -4,6 +4,7 @@ interface OracleState {
   questions: Question[];
   isLoadingOracle: boolean;
   someOracles: Oracle[];
+  oracleId: string | null;
 }
 
 
@@ -37,10 +38,12 @@ interface SubScription {
 
 
 interface UseOracleReturn {
+  oracleId: string | null;
   oracle: Oracle | undefined;
   subscribe: (userContract: string) => Promise<void>;
   addQuestion: (question: string, answer: string) => Promise<void>;
-  updateQuestion: (questionId: string, answer: string) => Promise<void>;
+  updateQuestion: (data: any) => Promise<void>;
+  changeOracleId: (id: string | null) => void;
 }
 
 interface UseOraclesReturn {

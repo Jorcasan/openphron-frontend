@@ -8,17 +8,16 @@ import { useAccount } from "wagmi";
 import LoadingButton from "smartcontract-builder/components/buttons";
 import { ContractContext } from "smartcontract-builder/context";
 import useContract from "smartcontract-builder/hooks/contract";
-import useCost from "smartcontract-builder/hooks/cost";
 import { Textarea } from "components/ui/textarea";
 import { Button } from "components/ui/button";
 import "./index.scss";
 
-function camelToNormal(text: string) {
-  return text
-    .replace(/([a-z])([A-Z])/g, "$1 $2") // Insert space before capital letters
-    .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2") // Handle consecutive uppercase letters properly
-    .replace(/^./, (str) => str.toUpperCase()); // Capitalize first letter
-}
+// function camelToNormal(text: string) {
+//   return text
+//     .replace(/([a-z])([A-Z])/g, "$1 $2") // Insert space before capital letters
+//     .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2") // Handle consecutive uppercase letters properly
+//     .replace(/^./, (str) => str.toUpperCase()); // Capitalize first letter
+// }
 
 interface WorkflowStepsProps {
   // requirements?: { [x: string]: string };
@@ -34,13 +33,10 @@ function WorkflowSteps(props: WorkflowStepsProps) {
   const navigate = useNavigate();
   const [idea, setIdea] = useState("");
   const { createContract } = useContract();
-  const { subscribeToken, openUpgradeModal } = useCost();
-  const { state, update } = useContext(ContractContext) as ContractContextValue;
+  const { state } = useContext(ContractContext) as ContractContextValue;
 
   const createIdea = async () => {
-    if (!idea.trim()) {
-      return;
-    }
+    if (!idea.trim()) return;
 
     if (!address) {
       alert("You must connect!");
@@ -61,9 +57,7 @@ function WorkflowSteps(props: WorkflowStepsProps) {
     //     }
 
     const result = await createContract(idea, state.chatMode);
-    if (!result) {
-      return;
-    }
+    if (!result) return;
     navigate(`/agent`);
   };
 

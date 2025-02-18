@@ -15,7 +15,6 @@ import DetailOracle from "AImarketplace/pages/detailOracle";
 import OracleContextProvider from "AImarketplace/context";
 import OracleList from "AImarketplace/pages/oracleLists";
 import ApikeyContextProvider from "./api-key/context";
-import AdminDashboard from './pages/admin';
 import ApiKey from "./api-key";
 import "./App.css";
 
@@ -36,7 +35,6 @@ const App: React.FC = () => {
                 <Route path="/subscriptions" element={<Subscriptions />} />
                 <Route path="/upgrade" element={<UpgradeModal />} />
                 <Route path="/share/:accessToken" element={<ShareContract />} />
-                <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/apikey" element={<ApiKey />} />
               </Routes>
             </DashboardLayout>

@@ -23,7 +23,7 @@ const ApprovePanel = () => {
   }, [state.contracts, currentMessages, stepId, state.isLoading]);
 
   useEffect(() => {
-    setAutoApproveTime((autoApproveTime) => (state.isLoading ? 100 : 20));
+    setAutoApproveTime(() => (state.isLoading ? 100 : 20));
   }, [stepId, state.isLoading]);
 
   useEffect(() => {
@@ -40,7 +40,7 @@ const ApprovePanel = () => {
 
   const isAutoApprovable = useMemo(() => {
     if (state.isUserActive) return false;
-    if (!workflow || workflow.assistors[stepId].isAuto == false) return false;
+    if (!workflow || workflow.assistors[stepId].isAuto === false) return false;
     if (state.isLoading) return false;
     return true;
   }, [autoApproveTime, state.isUserActive, workflow, state.isLoading]);
@@ -55,7 +55,7 @@ const ApprovePanel = () => {
     <div className="flex items-center justify-center mt-5">
       {!isAvailableToApprove ? (
         <></>
-      ) : isAutoApprovable == true ? (
+      ) : isAutoApprovable === true ? (
         <Button
           size="lg"
           className="approve-button w-fit"

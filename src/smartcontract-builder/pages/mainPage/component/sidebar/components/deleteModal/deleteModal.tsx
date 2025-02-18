@@ -44,7 +44,7 @@ const DeleteModal = ({ isOpen, onClose }: DeleteModalProps) => {
       <DialogActions className="delete-modal-actions">
         <Button
           onClick={() => {
-            // deleteContract();
+            deleteContract();
             onClose();
           }}
           color="primary"
