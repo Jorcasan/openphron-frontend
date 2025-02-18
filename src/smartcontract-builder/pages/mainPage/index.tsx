@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ContractContext } from "../../context";
 import useContract from "../../hooks/contract";
@@ -12,46 +12,43 @@ import { Button } from "../../../components/ui/button";
 import { FileText, Plus } from "lucide-react";
 import useContracts from "../../hooks/contracts";
 import ToTopButton from "../../components/totop-button";
-import Loader from "../../../smartcontract-builder/components/loader";
 
 const MainPage = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;
   const { isFinalStep, results } = useContract();
-  const { upgradeModalVisible, openUpgradeModal, closeUpgradeModal } =
-    useCost();
+  const { upgradeModalVisible, closeUpgradeModal } = useCost();
 
   const { contracts } = useContracts();
 
   const content = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const updateMargin = () => {
-      const sidebar = document.getElementById("agent-sidebar");
+  // useEffect(() => {
+  //   const updateMargin = () => {
+  //     const sidebar = document.getElementById("agent-sidebar");
 
-      // if (sidebar && content.current) {
-      //   content.current.style.marginLeft = `${sidebar.offsetWidth}px`;
-      // }
-    };
+  //     // if (sidebar && content.current) {
+  //     //   content.current.style.marginLeft = `${sidebar.offsetWidth}px`;
+  //     // }
+  //   };
 
-    updateMargin();
+  //   updateMargin();
 
-    window.addEventListener("resize", updateMargin);
+  //   window.addEventListener("resize", updateMargin);
 
-    return () => {
-      window.removeEventListener("resize", updateMargin);
-    };
-  }, []);
+  //   return () => {
+  //     window.removeEventListener("resize", updateMargin);
+  //   };
+  // }, []);
 
   return (
-    <div className="w-full  ">
+    <div className="w-full">
       <ToTopButton />
       {/* {state.isLoading ? <Loader type={"normal"} /> : <></>} */}
       {upgradeModalVisible && (
         <UpgradeModal visible={true} onClose={closeUpgradeModal} />
       )}
       <div className="max-w-[1390px] mx-auto px-4 xl:px-0">
-        <div className="flex">
-          {/* <SideBar /> */}
+        <div className=" flex">
           <div
             ref={content}
             className="relative h-full flex flex-col justify-between pt-5 md:pl-4 w-full"

@@ -3,7 +3,7 @@ interface OracleState {
   oracles: Oracle[];
   questions: Question[];
   isLoadingOracle: boolean;
-  someOracles: oracle[];
+  someOracles: Oracle[];
 }
 
 

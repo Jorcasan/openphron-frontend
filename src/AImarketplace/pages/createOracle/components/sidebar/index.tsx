@@ -54,7 +54,7 @@ const CSidebar = ({ setOracleId }) => {
         </div>
 
         <Button className="mt-auto" variant="outline" asChild>
-          <Link to="/create-oracle">
+          <Link to="/contribute">
             <Plus className="mr-2 w-4 h-4" />
             Add New Oracle
           </Link>
@@ -98,7 +98,7 @@ const CSidebar = ({ setOracleId }) => {
 
               <div className="p-4">
                 <Button className="w-full" variant="outline">
-                  <Link to="/create-oracle" className="flex gap-2">
+                  <Link to="/contribute" className="flex gap-2">
                     <Plus className="h-4 w-4" />
                     <span>Add New Oracle</span>
                   </Link>

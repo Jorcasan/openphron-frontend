@@ -1,16 +1,8 @@
-import React from "react";
-import {
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-  Slide,
-} from "@mui/material";
-import { TransitionProps } from "@mui/material/transitions";
-import useContract from "../../../../hooks/contract";
-import "./deleteModal.scss";
+import React from 'react';
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide } from '@mui/material';
+import { TransitionProps } from '@mui/material/transitions';
+import useContract from "../../../../../../hooks/contract";
+import './deleteModal.scss';
 
 interface DeleteModalProps {
   isOpen: boolean;

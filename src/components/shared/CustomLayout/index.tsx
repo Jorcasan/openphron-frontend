@@ -16,23 +16,16 @@ import useCost from "../../../smartcontract-builder/hooks/cost";
 import { saveAddress } from "../../../utils/useSigner";
 import useAuth from "smartcontract-builder/hooks/auth";
 import ContractSidebar from "./contractSidebar";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../ui/select";
-import { Label } from "../../ui/label";
-import { ContractContext } from "../../../smartcontract-builder/context";
+import ContributeSideBar from "./contributeSidebar";
+import { ContractContext } from "smartcontract-builder/context";
 
 const titles = {
   "/dashboard": "Dashboard",
   "/oracle": "AI Libraries",
-  "/create-oracle": "Contribute",
+  "/contribute": "Contribute",
   "/agent": "My Contracts",
   "/subscriptions": "Subscriptions",
-  "/deployed-contract": "Deployed Contracts",
+  "/admin": "Admin Dashboard"
 };
 
 export default function DashboardLayout({
@@ -141,17 +134,27 @@ export default function DashboardLayout({
     }
   };
 
+  // Check if user is admin
+  const isAdmin = useMemo(() => {
+    if (!address) return false;
+    const adminAddresses = process.env.REACT_APP_ADMIN_ADDRESSES?.split(',') || [];
+    return adminAddresses.includes(address.toLowerCase());
+  }, [address]);
+
+  // Filter nav items based on admin status
+  const filteredNavItems = useMemo(() => {
+    return navItems.filter(item => !item.adminOnly || (item.adminOnly && isAdmin));
+  }, [isAdmin]);
+
   const renderedItems = useMemo(() => {
-    return navItems.map((item) => (
+    return filteredNavItems.map((item) => (
       <Link key={item.id} to={item.href}>
         <motion.div
-          className={`flex items-center space-x-3 mx-3 my-1 px-3 py-2 rounded-md text-sm transition-colors duration-200 ${
-            isExpanded || isMobile ? "" : "justify-center"
-          } ${
-            pathname === item.href
+          className={`flex items-center space-x-3 mx-3 my-1 px-3 py-2 rounded-md text-sm transition-colors duration-200 ${isExpanded || isMobile ? "" : "justify-center"
+            } ${pathname === item.href
               ? "bg-[#e5e5ff] text-primary"
               : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-          }`}
+            }`}
           onClick={() => {
             setActiveLink(item.label);
             if (isMobile) setIsMobileMenuOpen(false);
@@ -178,14 +181,13 @@ export default function DashboardLayout({
         </motion.div>
       </Link>
     ));
-  }, [pathname, isExpanded, isMobile]);
+  }, [pathname, isExpanded, isMobile, activeLink, filteredNavItems]);
 
   const sidebarContent = (
     <>
       <div
-        className={`flex items-center justify-between p-4 ${
-          isExpanded ? "flex-row" : "flex-col"
-        } `}
+        className={`flex items-center justify-between p-4 ${isExpanded ? "flex-row" : "flex-col"
+          } `}
       >
         {isExpanded ? (
           <div className="max-w-[150px]">
@@ -223,6 +225,14 @@ export default function DashboardLayout({
             <ContractSidebar />
           </>
         ) : null}
+        {
+          isExpanded === true && pathname === "/contribute" ? (
+            <>
+              <hr />
+              <ContributeSideBar />
+            </>
+          ) : null
+        }
       </nav>
     </>
   );
@@ -251,9 +261,8 @@ export default function DashboardLayout({
       )}
       <main
         ref={mainRef}
-        className={`${
-          isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
-        } flex-1 bg-[#E5E5FF] dark:bg-gray-900`}
+        className={`${isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
+          } flex-1 bg-[#E5E5FF] dark:bg-gray-900`}
       >
         <div
           className=" top-0 z-10 bg-[#E5E5FF] dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-start xl:items-center"
@@ -299,11 +308,10 @@ export default function DashboardLayout({
           </div>
         </div>
         <div
-          className={`${
-            pathname === "/dashboard"
-              ? "h-[80vh] flex items-center justify-center"
-              : ""
-          } px-4 pb-4 md:px-8`}
+          className={`${pathname === "/dashboard"
+            ? "h-[80vh] flex items-center justify-center"
+            : ""
+            } px-4 pb-4 md:px-8`}
         >
           {children}
         </div>
@@ -325,7 +333,7 @@ export default function DashboardLayout({
         <div
           className="fixed inset-0 bg-black bg-opacity-50 z-10"
           onClick={() => setIsMobileMenuOpen(false)}
-        ></div>
+        />
       )}
     </div>
   );

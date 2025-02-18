@@ -6,7 +6,6 @@ import { MenuIcon } from "lucide-react";
 import { useAccount } from "wagmi";
 
 import "./index.scss";
-
 import {
   Sheet,
   SheetContent,
@@ -27,7 +26,7 @@ import useAuth from "smartcontract-builder/hooks/auth";
 const Header: React.FC = () => {
   const { address } = useAccount();
   const navigate = useNavigate();
-
+  
   const [isOpen, setIsOpen] = useState(false);
   const { updateContracts } = useContracts();
   const { updateOracles, updateSomeOracle } = useOracles();
@@ -76,9 +75,9 @@ const Header: React.FC = () => {
                   AI Library
                 </Link>
                 <Link
-                  to="/create-oracle"
+                  to="/contribute"
                   className={
-                    pathname === "/create-oracle" ? "font-semibold" : ""
+                    pathname === "/contribute" ? "font-semibold" : ""
                   }
                 >
                   Contribute
@@ -134,7 +133,7 @@ const Header: React.FC = () => {
                     {address ? (
                       <>
                         <Link to="/oracle">AI Library</Link>
-                        <Link to="/create-oracle">Contribute</Link>
+                        <Link to="/contribute">Contribute</Link>
                         <Link to="/agent">My Contracts</Link>
                         <Link to="/subscriptions">My Subscriptions</Link>
                       </>

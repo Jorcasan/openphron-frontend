@@ -18,7 +18,15 @@
     ],
     "baseUrl": "./src",
     "paths": {
-      "@/*": ["*"]
+      "@/*": [
+        "*"
+      ],
+      "@/smartcontract-builder": [
+        "smartcontract-builder/*"
+      ],
+      "@/AImarketplace": [
+        "AImarketplace/*"
+      ]
     },
     "typeRoots": [
       "src/@types", // Custom type declarations in this folder
@@ -28,6 +36,10 @@
   "ts-node": {
     "files": true
   },
-  "include": ["src/**/*"], // Specify the files to include
-  "exclude": ["node_modules"] // Specify files to exclude
+  "include": [
+    "src/**/*"
+  ], // Specify the files to include
+  "exclude": [
+    "node_modules"
+  ] // Specify files to exclude
 }

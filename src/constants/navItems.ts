@@ -37,6 +37,7 @@ export const navItems = [
     label: "Subscriptions",
     href: "/subscriptions",
     icon: Triangle,
+    adminOnly: false
   },
   // {
   //   id: 6,

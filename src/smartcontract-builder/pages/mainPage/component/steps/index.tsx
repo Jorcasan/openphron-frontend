@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useParams } from "react-router-dom";
 import { CheckIcon } from "lucide-react";
 
 import useContract from "../../../../hooks/contract";
@@ -7,21 +8,21 @@ import "./index.scss";
 
 const Steps = () => {
   const { workflow } = useWorkflow() as UseWorkflowReturn;
+  const { accessToken } = useParams();
 
   const steps: any = useMemo(() => {
     if (!workflow) return [];
-    return workflow.assistors.map((assistor) => assistor.name);
+    let _steps = workflow.assistors.map((assistor) => assistor.name);
+    if (accessToken) _steps.pop();
+    return _steps;
   }, [workflow]);
 
   return (
-    <div
-      className="sticky top-0 pt-4 bg bg-[#E5E5FF] z-50 w-full pb-3 place-content-center flex"
-      id="steps"
-    >
-      {steps.map((step: string, index: number) => (
+    <div className="container w-full pt-14 md:pt-0 pb-3 place-content-center flex overflow-auto" id="steps">
+      {steps?.map((step: string, index: number) => (
         <div className="flex gap-3 items-center w-full" key={index}>
           <Step
-            totalSteps={steps.length}
+            totalSteps={steps?.length}
             step={step}
             index={index}
             key={index}
@@ -29,7 +30,10 @@ const Steps = () => {
           <hr className="hidden lg:block w-[70px] border-primary" />
         </div>
       ))}
-      {steps.length > 0 && <FinalStep stepId={steps.length} />}
+      {
+        steps?.length > 0 &&
+        <FinalStep stepId={steps?.length} />
+      }
     </div>
   );
 };

@@ -6,7 +6,10 @@ export const checkError = (message: any, isCatchError: boolean = false) => {
         throw new Error(message.verifyError);
     }
     if (typeof message !== 'string') return false;
-    if (message.startsWith("Request") || message.startsWith("Network")) {
+    if (isCatchError && message.startsWith("Network")) {
+        createNotification("warning", "Server error, please try again later!")
+    }
+    if (message.startsWith("Request")) {
         createNotification("warning", "Server error, please try again later!");
         if (!isCatchError) throw new Error(message);
     }

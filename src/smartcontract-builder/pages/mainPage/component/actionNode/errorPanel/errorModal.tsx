@@ -47,11 +47,14 @@ const ErrorModal = (props: ErrorModalProps) => {
                                     <Code className="status-icon error" aria-label="Compilation Error" />
                                 ) : errors?.message?.includes('FAIL') ? (
                                     <ErrorOutline className="status-icon error" aria-label="Test Failed" />
-                                ) : (
+                                ) : errors?.message?.includes('PASS') ? (
                                     <CheckCircleOutline className="status-icon success" aria-label="Test Passed" />
+                                ) : (
+                                    <CheckCircleOutline className="status-icon pended" aria-label="Test Pended" />
                                 )}
                                 <h2 id="modal-results-title" tabIndex={0}>{modalTitle}</h2>
                             </div>
+
                             <button
                                 className="close-icon-button"
                                 onClick={() => setIsModalOpen(false)}

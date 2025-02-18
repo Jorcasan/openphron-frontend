@@ -7,6 +7,7 @@ interface ContractState {
   contracts: Contract[]; // Replace with a more specific type if available
   workflows: Workflow[]; // Replace with a more specific type if available
   workflowId: number;
+  sharedContract: any;
   isLoading: boolean;
   isUserActive: boolean;
   isUpgradeModalVisible: boolean;

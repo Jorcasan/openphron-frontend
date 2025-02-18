@@ -10,6 +10,7 @@ const initState: ContractState = {
   contractId: 0,
   contracts: [],
   workflows: [],
+  sharedContract: null,
   workflowId: 0,
   isLoading: true,
   isUserActive: true,

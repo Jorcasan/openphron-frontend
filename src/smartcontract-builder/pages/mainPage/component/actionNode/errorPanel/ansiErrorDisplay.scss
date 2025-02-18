@@ -41,10 +41,16 @@
                 font-size: 12px;
                 font-weight: 500;
 
+                &.pended {
+                    background: rgba(255, 85, 85, 0.1);
+                    color: #ff5555;
+                }
+
                 &.error {
                     background: rgba(255, 85, 85, 0.1);
                     color: #ff5555;
                 }
+
 
                 &.success {
                     background: rgba(80, 250, 123, 0.1);
@@ -143,4 +149,12 @@
             }
         }
     }
+}
+
+.badge.pended {
+    background-color: #f0ad4e;
+    color: #fff;
+    border-radius: 4px;
+    padding: 0.2em 0.5em;
+    font-weight: bold;
 }
