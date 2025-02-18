@@ -1,7 +1,8 @@
-import { Contract } from "ethers";
 import { useAccount } from "wagmi";
+import { Contract } from "ethers";
+
+import { useEthersSigner } from 'utils/useSigner'
 import serverProvider from "../service/server";
-import { useEthersSigner } from "../../utils/useSigner";
 import useContract from "./contract";
 
 const useToDeployContract = () => {

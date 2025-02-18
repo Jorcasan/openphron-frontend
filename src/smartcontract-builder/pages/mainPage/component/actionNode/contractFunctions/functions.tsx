@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { getAllFunctionsInfo } from '../../../../../utils/deploy';
+
+import { getAllFunctionsInfo } from 'smartcontract-builder/utils/deploy';
 import EachFunction from './eachFunction';
 import './index.scss';
 

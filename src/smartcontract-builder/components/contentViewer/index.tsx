@@ -1,12 +1,12 @@
-import { useState, useRef, useEffect } from "react";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import { useState, useRef, useEffect } from "react";
 import DoneIcon from "@mui/icons-material/Done";
-import AnsiToHtml from "ansi-to-html";
 
 import { formatText, parseMessage } from "../../utils";
 import { copyToClipboard } from "utils";
+import AnsiToHtml from "ansi-to-html";
 import "./index.scss";
 
 interface ContentViewerProps {

@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
 import { useParams } from "react-router-dom";
+import { useEffect } from 'react';
 
 import useContract from 'smartcontract-builder/hooks/contract';
 import SharedHistory from './component/sharedContractHistory';

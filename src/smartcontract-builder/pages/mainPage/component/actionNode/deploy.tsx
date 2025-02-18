@@ -1,14 +1,15 @@
-import { useState } from "react";
 import { Loader } from "lucide-react";
-import { useEthersSigner } from "../../../../../utils/useSigner";
-import { Button } from "../../../../../components/ui/button";
-import useToDeployContract from "../../../../hooks/deploy";
-import useContracts from "../../../../hooks/contracts";
-import useContract from "../../../../hooks/contract";
+import { useState } from "react";
+
+import useToDeployContract from "smartcontract-builder/hooks/deploy";
+import useContracts from "smartcontract-builder/hooks/contracts";
+import useContract from "smartcontract-builder/hooks/contract";
+import { Deploy } from "smartcontract-builder/utils/deploy";
 import ConstructorInputs from "./constructorInputs";
-import { Deploy } from "../../../../utils/deploy";
+import { useEthersSigner } from "utils/useSigner";
+import { Button } from "components/ui/button";
+import { Badge } from "components/ui/badge";
 import ErrorPanel from "./errorPanel";
-import { Badge } from "../../../../../components/ui/badge";
 
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setIsDeployed } = props;
@@ -85,7 +86,6 @@ function DeployContract(props: any) {
                   onClick={runTest}
                   variant="outline"
                   className="h-10"
-                  // className="test-button"
                 >
                   <span className="button-icon">🧪</span>
                   Test Contract

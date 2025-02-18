@@ -1,6 +1,5 @@
-// import { Input } from "@mui/material";
-import { Input } from "../../../../../components/ui/input";
-import { Label } from "../../../../../components/ui/label";
+import { Input } from "components/ui/input";
+import { Label } from "components/ui/label";
 
 const ConstructorInputs = ({ constructorInfo, onInputChange }) => {
   return (

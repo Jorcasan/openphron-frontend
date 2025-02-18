@@ -1,8 +1,9 @@
 import { useContext } from "react";
-import { ContractContext } from "../context";
-import { useEthersSigner } from "utils/useSigner";
 import { useAccount } from "wagmi";
-import { createNotification, showNotification } from "./../../utils";
+
+import { createNotification, showNotification } from "utils";
+import { useEthersSigner } from "utils/useSigner";
+import { ContractContext } from "../context";
 
 const useAuth = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;

@@ -126,14 +126,6 @@ const useContract = () => {
         chatMode: state.chatMode,
       });
 
-      // checkError(botResponse);
-      // typeWriteEffect
-      // updateTypingMessage(
-      //   _id,
-      //   stepId,
-      //   isApprove ? 1 : currentMessages?.history.length
-      // );
-
       checkError(botResponse);
       updateTypingMessage(
         _id,

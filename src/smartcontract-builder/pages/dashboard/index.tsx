@@ -1,12 +1,11 @@
-import React, { useEffect, useState } from "react";
-import useCost from "../../hooks/cost";
-import AILibraryGrid from "./component/aiLibraryGrid";
-import WorkflowSteps from "./component/workFlowSteps";
-import UpgradeModal from "../mainPage/component/upgrade";
-import "./index.scss";
-import useAuth from "smartcontract-builder/hooks/auth";
 import { useNavigate } from "react-router-dom";
-import RequirementsForm from "../../../components/RequirementsForm";
+import { useEffect } from "react";
+
+import UpgradeModal from "smartcontract-builder/pages/mainPage/component/upgrade";
+import useCost from "smartcontract-builder/hooks/cost";
+import useAuth from "smartcontract-builder/hooks/auth";
+import WorkflowSteps from "./component/workFlowSteps";
+import "./index.scss";
 
 const Dashboard = () => {
   const { upgradeModalVisible, closeUpgradeModal } = useCost();
@@ -24,7 +23,6 @@ const Dashboard = () => {
       {upgradeModalVisible && (
         <UpgradeModal visible={true} onClose={closeUpgradeModal} />
       )}
-      {/* <RequirementsForm /> */}
       <WorkflowSteps />
     </div>
   );

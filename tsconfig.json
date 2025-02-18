@@ -26,6 +26,9 @@
       ],
       "@/AImarketplace": [
         "AImarketplace/*"
+      ],
+      "@/config": [
+        "config/*"
       ]
     },
     "typeRoots": [

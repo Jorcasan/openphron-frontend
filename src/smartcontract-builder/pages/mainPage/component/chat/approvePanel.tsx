@@ -1,10 +1,10 @@
-import React, { useContext, useEffect, useMemo, useState } from "react";
-
-import { Button } from "../../../../../components/ui/button";
-import { ContractContext } from "../../../../context";
-import useContract from "../../../../hooks/contract";
-import useWorkflow from "../../../../hooks/workflow";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { Loader } from "lucide-react";
+
+import { ContractContext } from "smartcontract-builder/context";
+import useWorkflow from "smartcontract-builder/hooks/workflow";
+import useContract from "smartcontract-builder/hooks/contract";
+import { Button } from "components/ui/button";
 
 const ApprovePanel = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;

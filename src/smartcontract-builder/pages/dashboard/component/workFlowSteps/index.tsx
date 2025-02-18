@@ -1,19 +1,17 @@
+import {
+  MessageCircleMore,
+} from "lucide-react";
 import React, { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAccount } from "wagmi";
-import useContract from "../../../../hooks/contract";
-import LoadingButton from "../../../../components/buttons";
-import { Textarea } from "../../../../../components/ui/textarea";
-import useCost from "../../../../hooks/cost";
-import { Button } from "../../../../../components/ui/button";
+
+import LoadingButton from "smartcontract-builder/components/buttons";
+import { ContractContext } from "smartcontract-builder/context";
+import useContract from "smartcontract-builder/hooks/contract";
+import useCost from "smartcontract-builder/hooks/cost";
+import { Textarea } from "components/ui/textarea";
+import { Button } from "components/ui/button";
 import "./index.scss";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle,
-  MessageCircleMore,
-} from "lucide-react";
-import { ContractContext } from "../../../../context";
 
 function camelToNormal(text: string) {
   return text

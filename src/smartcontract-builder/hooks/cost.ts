@@ -1,8 +1,8 @@
 import { useContext } from 'react';
 
+import serverProvider from 'smartcontract-builder/service/server';
+import { useEthersSigner } from 'utils/useSigner';
 import { ContractContext } from '../context';
-import { useEthersSigner } from '../../utils/useSigner';
-import serverProvider from '../service/server';
 import { showNotification } from 'utils';
 
 const useCost = () => {
@@ -53,7 +53,7 @@ const useCost = () => {
             // await transactionResponse.wait();
 
 
-            
+
             // const tx = {
             //     to: process.env.REACT_APP_RECIPIENT,
             //     value: priceValue(id),
