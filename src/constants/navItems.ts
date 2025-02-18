@@ -1,41 +1,48 @@
-import { LayoutDashboard, Library, PlusCircle, FileCode2, Wallet, ShieldCheck } from 'lucide-react';
+import {
+  FileText,
+  Home,
+  Library,
+  Send,
+  Triangle,
+  FileCheck2,
+} from "lucide-react";
 
 export const navItems = [
-    {
-        id: 1,
-        label: "Dashboard",
-        href: "/dashboard",
-        icon: LayoutDashboard
-    },
-    {
-        id: 2,
-        label: "AI Libraries",
-        href: "/oracle",
-        icon: Library
-    },
-    {
-        id: 3,
-        label: "Contribute",
-        href: "/contribute",
-        icon: PlusCircle
-    },
-    {
-        id: 4,
-        label: "My Contracts",
-        href: "/agent",
-        icon: FileCode2
-    },
-    {
-        id: 5,
-        label: "Subscriptions",
-        href: "/subscriptions",
-        icon: Wallet
-    },
-    {
-        id: 6,
-        label: "Admin",
-        href: "/admin",
-        icon: ShieldCheck,
-        adminOnly: true // This will be used to conditionally show the item
-    }
+  {
+    id: 11,
+    label: "Home",
+    href: "/dashboard",
+    icon: Home,
+  },
+  {
+    id: 1,
+    label: "AI Library",
+    href: "/oracle",
+    icon: Library,
+  },
+  {
+    id: 2,
+    label: "Contribute",
+    href: "/create-oracle",
+    icon: Send,
+  },
+  {
+    id: 4,
+    label: "My Contract",
+    href: "/agent",
+    icon: FileText,
+  },
+  {
+    id: 5,
+    label: "Subscriptions",
+    href: "/subscriptions",
+    icon: Triangle,
+    adminOnly: false
+  },
+  // {
+  //   id: 6,
+  //   label: "Deployed Contracts",
+  //   href: "/deployed-contracts",
+  //   icon: FileCheck2,
+  // },
 ];

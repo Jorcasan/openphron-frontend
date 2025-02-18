@@ -27,7 +27,7 @@ OpenPhron Marketplace provides a platform for users to explore various AI oracle
 
    -**REACT_APP_SERVER_URL**: http://your-Ip-Address:9001/api. (http://localhost:9001/api).
 
-   -**REACT_APP_DEPLOY_URL**: http://your-Ip-Address:9002/deploy. (http://localhost:9002/deploy).
+   -**REACT_APP_DEPLOY_URL**: http://your-Ip-Address:9002/contract. (http://localhost:9002/contract).
 
    -**REACT_APP_RECIPIENT**: Recipient wallet address that receives the tokens.
 

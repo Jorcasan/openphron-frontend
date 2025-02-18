@@ -1,11 +1,12 @@
 import {
   MessageCircleMore,
 } from "lucide-react";
+import React, { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import React, { useState } from "react";
 import { useAccount } from "wagmi";
 
 import LoadingButton from "smartcontract-builder/components/buttons";
+import { ContractContext } from "smartcontract-builder/context";
 import useContract from "smartcontract-builder/hooks/contract";
 import useCost from "smartcontract-builder/hooks/cost";
 import { Textarea } from "components/ui/textarea";
@@ -19,12 +20,22 @@ function camelToNormal(text: string) {
     .replace(/^./, (str) => str.toUpperCase()); // Capitalize first letter
 }
 
-function WorkflowSteps() {
+interface WorkflowStepsProps {
+  // requirements?: { [x: string]: string };
+  // onStartAgain?: () => void;
+  // chatMode: string;
+}
+
+function WorkflowSteps(props: WorkflowStepsProps) {
+  // requirements, onStartAgain
+  // const { chatMode } = props;
 
   const { address } = useAccount();
   const navigate = useNavigate();
   const [idea, setIdea] = useState("");
   const { createContract } = useContract();
+  const { subscribeToken, openUpgradeModal } = useCost();
+  const { state, update } = useContext(ContractContext) as ContractContextValue;
 
   const createIdea = async () => {
     if (!idea.trim()) {
@@ -36,7 +47,20 @@ function WorkflowSteps() {
       return;
     }
 
-    const result = await createContract(idea);
+    // let _idea = "";
+
+    //     if (requirements) {
+    //       _idea =
+    //         idea +
+    //         `\n
+    // Scope:
+    // ${Object.entries(chatMode)
+    //   .map(([key, value]) => `- ${camelToNormal(key)}: ${value}`)
+    //   .join("\n")}
+    // `;
+    //     }
+
+    const result = await createContract(idea, state.chatMode);
     if (!result) {
       return;
     }
@@ -69,26 +93,30 @@ function WorkflowSteps() {
       ))} */}
 
       <div className="rounded-xl bg-white sm:rounded-[20px] w-full shadow-lg p-3">
-        {/* <Button variant="link" className="p-0" onClick={onStartAgain}>
-          <ArrowLeft className="w-4 h-4" />
-          Go Back
-        </Button> */}
+        {/* {requirements ? (
+          <>
+            <Button variant="link" className="p-0" onClick={onStartAgain}>
+              <ArrowLeft className="w-4 h-4" />
+              Go Back
+            </Button>
 
-        {/* <h2 className="font-bold mb-2">Initial Requirements:</h2>
+            <h2 className="font-bold mb-2">Initial Requirements:</h2>
 
-        <ul className="flex mb-4  gap-2 flex-wrap">
-          {Object.entries(requirements).map(([key, value]) => (
-            <li key={key} className="flex">
-              <p className="text-sm flex gap-2 items-center">
-                <span className="font-semibold">{camelToNormal(key)}:</span>
-                <span className="flex items-center gap-1">
-                  <CheckCircle className="h-3 w-3 text-green-500 flex-shrink-0" />
-                  <span>{value}</span>
-                </span>
-              </p>
-            </li>
-          ))}
-        </ul> */}
+            <ul className="flex mb-4  gap-2 flex-wrap">
+              {Object.entries(requirements).map(([key, value]) => (
+                <li key={key} className="flex">
+                  <p className="text-sm flex gap-2 items-center">
+                    <span className="font-semibold">{camelToNormal(key)}:</span>
+                    <span className="flex items-center gap-1">
+                      <CheckCircle className="h-3 w-3 text-green-500 flex-shrink-0" />
+                      <span>{value}</span>
+                    </span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null} */}
 
         <div>
           <Textarea

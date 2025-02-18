@@ -40,21 +40,33 @@ const useContract = () => {
     }));
   }, [currentContract, workflow]);
 
+  // const contractCode: string = useMemo(() => {
+  //   if (!workflow) return "";
+  //   if (!workflow.parameters) return "";
+  //   if (results.length < workflow.parameters.contractNode + 1) return "";
+  //   const code = results[workflow.parameters.contractNode].content;
+
+  //   return code;
+  // }, [results]);
+
   const contractCode: string = useMemo(() => {
-    if (!workflow) return "";
-    if (!workflow.parameters) return "";
-    if (results.length < workflow.parameters.contractNode + 1) return "";
-    return results[workflow.parameters.contractNode].content;
+    if (results.length < 3) return "";
+    return results[2].content;
   }, [results]);
 
   const testCode: string = useMemo(() => {
-    if (!workflow) return "";
-    if (!workflow.parameters) return "";
-    if (results.length < workflow.parameters.testNode + 1) return "";
-    return results[workflow.parameters.testNode].content;
+    if (results.length < 4) return "";
+    return results[3].content;
   }, [results]);
 
-  const createContract = async (idea: string) => {
+  // const testCode: string = useMemo(() => {
+  //   if (!workflow) return "";
+  //   if (!workflow.parameters) return "";
+  //   if (results.length < workflow.parameters.testNode + 1) return "";
+  //   return results[workflow.parameters.testNode].content;
+  // }, [results]);
+
+  const createContract = async (idea: string, chatMode: string) => {
     try {
       if (!state.isAuth) {
         createNotification("error", "Please sign in!");
@@ -64,6 +76,7 @@ const useContract = () => {
       let data = {
         userAddress: address,
         initMessage: idea,
+        chatMode: chatMode,
       };
       let contract = await serverProvider.createContract(data);
       checkError(contract);
@@ -107,7 +120,11 @@ const useContract = () => {
       const stepId = !_stepId ? state.stepId : _stepId;
       _addMessage(stepId, { role: "user", content: message });
       const data = { _id, stepId, content: message };
-      const botResponse = await serverProvider.sendMessage(data);
+
+      const botResponse = await serverProvider.sendMessage({
+        ...data,
+        chatMode: state.chatMode,
+      });
 
       checkError(botResponse);
       updateTypingMessage(
@@ -177,7 +194,10 @@ const useContract = () => {
         _id: currentContract._id,
         stepId: state.stepId,
       };
-      const result = await serverProvider.saveResult(data);
+      const result = await serverProvider.saveResult({
+        ...data,
+        chatMode: state.chatMode,
+      });
 
       return result;
     } catch (error: any) {
@@ -221,14 +241,14 @@ const useContract = () => {
     }
   }
 
-  const deleteContract = async (id: number = state.contractId) => {
+  const deleteContract = async (id: number | string = state.contractId) => {
     try {
       if (!window.confirm("Are you sure you want to delete this contract?"))
         return;
-      let _id = state.contracts[id]._id;
-      const result = await serverProvider.deleteContract(_id);
+      // let _id = state.contracts[id]._id;
+      const result = await serverProvider.deleteContract(String(id));
       checkError(result);
-      update({ contractId: id > 0 ? id - 1 : 0 });
+      // update({ contractId: id > 0 ? id - 1 : 0 });
       await updateContracts(address);
     } catch (error: any) {
       console.log("deleteContractError: ", error.message);
@@ -237,6 +257,7 @@ const useContract = () => {
 
   const compileContract = async (contractCode: string): Promise<any> => {
     try {
+      console.log("contractCode", contractCode);
       if (!contractCode) return null;
       let reply = await serverProvider.compileContract(contractCode);
       checkError(reply);
@@ -262,6 +283,39 @@ const useContract = () => {
     }
   };
 
+  const addDeployedContract = async (
+    contractAddress: string,
+    abi: any,
+    chainId: string,
+    contractId: string
+  ) => {
+    try {
+      if (!state.isAuth) {
+        createNotification("error", "Please sign in!");
+        return;
+      }
+      update({ isLoading: true });
+      let data = {
+        userAddress: address,
+        contractAddress: contractAddress,
+        abi: abi,
+        chainId: chainId,
+        contractId: contractId,
+      };
+      let contract = await serverProvider.addDeployedContract(data);
+      checkError(contract);
+      updateTypingMessage(contract._id, 0, 1);
+
+      await getToken();
+      //update({ contractId: state.contracts.length, stepId: 0 });
+      update({ isLoading: false });
+      return contract;
+    } catch (error: any) {
+      update({ isLoading: false, isUserActive: true });
+      checkError(error.message, true);
+      console.log("createContractError: ", error.message);
+    }
+  };
   const shareContract = async (id: string, isPublic: boolean) => {
     try {
       const accessToken = await serverProvider.shareContract(id, isPublic);
@@ -307,6 +361,7 @@ const useContract = () => {
     results,
     contractCode,
     testCode,
+    addDeployedContract,
     createContract,
     sendMessage,
     approve,

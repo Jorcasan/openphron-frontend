@@ -1,4 +1,5 @@
-import React, { useContext, useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
+import { Loader } from "lucide-react";
 
 import { ContractContext } from "smartcontract-builder/context";
 import useWorkflow from "smartcontract-builder/hooks/workflow";
@@ -12,7 +13,7 @@ const ApprovePanel = () => {
   const [autoApproveTime, setAutoApproveTime] = useState(15);
 
   const isAvailableToApprove = useMemo(() => {
-    if (state.isLoading) return false;
+    // if (!state.isLoading) return false;
     if (!workflow) return false;
     if (currentMessages.history.length === 0) return false;
 
@@ -51,19 +52,31 @@ const ApprovePanel = () => {
   }, [autoApproveTime, isAutoApprovable]);
 
   return (
-    <>
+    <div className="flex items-center justify-center mt-5">
       {!isAvailableToApprove ? (
         <></>
       ) : isAutoApprovable == true ? (
-        <Button className="approve-button" onClick={approve}>
+        <Button
+          size="lg"
+          className="approve-button w-fit"
+          onClick={approve}
+          disabled={state.isLoading}
+        >
+          {state.isLoading ? <Loader className="animate-spin" /> : null}
           Approve ({autoApproveTime})
         </Button>
       ) : (
-        <Button className="approve-button" onClick={approve}>
+        <Button
+          size="lg"
+          className="approve-button w-fit"
+          onClick={approve}
+          disabled={state.isLoading}
+        >
+          {state.isLoading ? <Loader className="animate-spin" /> : null}
           Approve
         </Button>
       )}
-    </>
+    </div>
   );
 };
 

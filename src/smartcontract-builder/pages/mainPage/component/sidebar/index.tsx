@@ -20,17 +20,19 @@ import { Logo } from "../../../../../components/ui/logo";
 import useContracts from "../../../../hooks/contracts";
 import phronEyeSrc from "../../../../../assets/phron-eye.png";
 import { formatText } from "../../../../utils";
+import useContract from "smartcontract-builder/hooks/contract";
 
 const SideBar = () => {
   const { contractId, contracts, changeContract } = useContracts();
+  const { deleteContract } = useContract();
 
   const [isOpen, setIsOpen] = useState(false);
   const [isDeleteModalVisible, setDeleteModalVisible] = useState(false);
 
-  const handleDeleteContract = async () => {
-    console.log("isDeleteModalVisible", isDeleteModalVisible)
-    setDeleteModalVisible(true);
-  };
+  // const handleDeleteContract = async () => {
+  //   console.log("isDeleteModalVisible", isDeleteModalVisible)
+  //   setDeleteModalVisible(true);
+  // };
 
   return (
     <>
@@ -97,7 +99,7 @@ const SideBar = () => {
                             className="h-6 w-2 text-muted-foreground hover:text-destructive flex items-center justify-center"
                             onClick={(e) => {
                               e.stopPropagation();
-                              handleDeleteContract();
+                              deleteContract(contract._id);
                             }}
                             aria-label="Delete Contract"
                           >
@@ -201,7 +203,7 @@ const SideBar = () => {
                                     className="h-8 w-8 text-muted-foreground hover:text-destructive flex items-center justify-center"
                                     onClick={(e) => {
                                       e.stopPropagation();
-                                      handleDeleteContract();
+                                      deleteContract(contract._id);
                                     }}
                                   >
                                     <Trash2 className="h-4 w-4" />

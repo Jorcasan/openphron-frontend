@@ -62,8 +62,9 @@ const Step = ({
       onClick={() => changeStepId(index)}
     >
       <div
-        className={`${isCompleted || isActive ? "bg-purple-600 text-white" : "bg-white"
-          } w-7 h-7 text-xs sm:text-sm sm:w-10 sm:h-10 grid cursor-pointer place-content-center mx-auto rounded-full mb-3`}
+        className={`${
+          isCompleted || isActive ? "bg-purple-600 text-white" : "bg-white"
+        } w-7 h-7 text-xs sm:text-sm sm:w-10 sm:h-10 grid cursor-pointer place-content-center mx-auto rounded-full mb-3`}
         data-state={isActive}
       >
         {isCompleted ? <CheckIcon className="w-4 h-4" /> : `0${stepNumber}`}
@@ -85,13 +86,16 @@ const FinalStep = ({ stepId }: { stepId: number }) => {
       onClick={() => changeToFinalStep()}
     >
       <div
-        className={`${isFinalStep ? "bg-purple-600 text-white" : "bg-white"
-          } w-7 h-7 text-xs sm:text-base sm:w-10 sm:h-10 grid cursor-pointer place-content-center mx-auto rounded-full mb-3 `}
+        className={`${
+          isFinalStep ? "bg-purple-600 text-white" : "bg-white"
+        } w-7 h-7 text-xs sm:text-base sm:w-10 sm:h-10 grid cursor-pointer place-content-center mx-auto rounded-full mb-3 `}
         data-state={isFinalStep}
       >
         0{stepNumber}
       </div>
-      <span className="text-[10px] sm:text-xs uppercase tracking-wider">result</span>
+      <span className="text-[10px] sm:text-xs uppercase tracking-wider">
+        result
+      </span>
     </div>
   );
 };

@@ -13,7 +13,7 @@ import ErrorPanel from "./errorPanel";
 
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setIsDeployed } = props;
-  const { testContract } = useContract();
+  const { testContract, addDeployedContract, currentContract } = useContract();
   const { isLoading, setIsLoading } = useContracts();
 
   const { signer, chainId } = useEthersSigner();
@@ -36,6 +36,7 @@ function DeployContract(props: any) {
       const address = await Deploy(constructorValues, abi, bytecode, signer);
       saveToLocalStorage({ address, abi, chainId });
       setIsDeployed(true);
+      addDeployedContract(address, abi, chainId, currentContract.id);
     } catch (error: any) {
       console.log("Deploy Error: ", error.message);
       setIsDeployed(false);
@@ -71,9 +72,7 @@ function DeployContract(props: any) {
             onInputChange={handleInputChange}
           />
           <div className="button-group">
-            <Button
-              onClick={deploy}
-            >
+            <Button className="h-10" onClick={deploy}>
               <span className="button-icon">🚀</span>
               Deploy Contract
             </Button>
@@ -86,11 +85,14 @@ function DeployContract(props: any) {
                 <Button
                   onClick={runTest}
                   variant="outline"
+                  className="h-10"
                 >
                   <span className="button-icon">🧪</span>
                   Test Contract
                 </Button>
-                <Badge variant="yellow">Beta</Badge>
+                <Badge variant="yellow" className="-mt-3 -mr-3">
+                  Beta
+                </Badge>
               </div>
             )}
           </div>

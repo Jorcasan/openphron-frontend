@@ -19,7 +19,8 @@ const initState: ContractState = {
   someOracles: [],
   total_token: 10000000000,
   isAuth: false,
-  newTypingMessage: undefined
+  newTypingMessage: undefined,
+  chatMode: localStorage.getItem("chatMode") || "Basic",
 };
 
 const ContractContextProvider: React.FC<{ children: ReactNode }> = ({
@@ -28,6 +29,9 @@ const ContractContextProvider: React.FC<{ children: ReactNode }> = ({
   const [state, setState] = useState<ContractState>(initState);
 
   const update = (newState: any) => {
+    if (newState.chatMode) {
+      localStorage.setItem("chatMode", newState.chatMode);
+    }
     setState((prevState) => ({ ...prevState, ...newState }));
   };
 

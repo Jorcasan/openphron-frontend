@@ -1,15 +1,6 @@
-import React, {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Menu,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Menu } from "lucide-react";
 import { navItems } from "../../../constants/navItems";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
@@ -26,6 +17,7 @@ import { saveAddress } from "../../../utils/useSigner";
 import useAuth from "smartcontract-builder/hooks/auth";
 import ContractSidebar from "./contractSidebar";
 import ContributeSideBar from "./contributeSidebar";
+import { ContractContext } from "smartcontract-builder/context";
 
 const titles = {
   "/dashboard": "Dashboard",
@@ -43,6 +35,7 @@ export default function DashboardLayout({
   title?: string;
   children: React.ReactNode;
 }) {
+  const { state, update } = useContext(ContractContext) as ContractContextValue;
 
   const { address } = useAccount();
   const { isLoading, updateContracts } = useContracts();
@@ -196,7 +189,6 @@ export default function DashboardLayout({
         className={`flex items-center justify-between p-4 ${isExpanded ? "flex-row" : "flex-col"
           } `}
       >
-
         {isExpanded ? (
           <div className="max-w-[150px]">
             <Logo />
@@ -273,12 +265,12 @@ export default function DashboardLayout({
           } flex-1 bg-[#E5E5FF] dark:bg-gray-900`}
       >
         <div
-          className="sticky top-0 z-10 bg-[#E5E5FF] dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-center"
+          className=" top-0 z-10 bg-[#E5E5FF] dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-start xl:items-center"
           style={{
             borderBottom: "1px solid rgb(67 32 141 / 14%)",
           }}
         >
-          <div className="flex gap-6 items-center">
+          <div className="flex w-full max-w-[400px] gap-6 items-center">
             {isMobile && (
               <button
                 onClick={toggleSidebar}
@@ -292,7 +284,26 @@ export default function DashboardLayout({
               {titles[titleKey]}
             </h2>
           </div>
-          <div className="flex items-center justify-end space-x-4">
+          <div className="flex flex-col-reverse xl:flex-row gap-4 items-end w-full justify-end space-x-4">
+            {/* {address ? (
+              <div className="w-full max-w-[180px]">
+                <Label className="font-bold">Select Chat Mode</Label>
+                <Select
+                  value={state.chatMode}
+                  onValueChange={(v) => {
+                    update({ chatMode: v });
+                  }}
+                >
+                  <SelectTrigger className="mt-1 bg-white rounded-xl">
+                    <SelectValue placeholder="Mode" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Basic">Basic</SelectItem>
+                    <SelectItem value="Advance">Advance</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            ) : null} */}
             <ConnectButton />
           </div>
         </div>

@@ -25,6 +25,8 @@ function ActionNode() {
       setIsModalOpen(true);
       setIsLoading(true);
       const result = await compileContract(contractCode);
+
+      console.log("result", result);
       if (!result) throw new Error("Server Error!");
       if (result.error) {
         setError({
@@ -36,6 +38,7 @@ function ActionNode() {
       setAbi(result.abi);
       setBytecode(result.bytecode);
       setConstructorInfo(getConstructorInfo(result.abi));
+      //   setIsDeployed(true);
       setIsModalOpen(false);
     } catch (error: any) {
       setIsModalOpen(false);
@@ -47,6 +50,9 @@ function ActionNode() {
   useEffect(() => {
     compile();
   }, []);
+
+  console.log("this is ran");
+  console.log("setIsDeployed", isDeployed);
 
   return (
     <div className="flex flex-col action-node">
@@ -65,6 +71,8 @@ function ActionNode() {
       )}
       {bytecode && <DeployedContracts isDeployed={isDeployed} />}
     </div>
+
+    //open a branch
   );
 }
 
