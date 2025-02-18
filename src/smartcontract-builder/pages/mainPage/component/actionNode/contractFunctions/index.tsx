@@ -1,7 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
-// import "./index.scss";
-import ContractFunctions from "./functions";
-import useToDeployContract from "../../../../../hooks/deploy";
+import { useEffect, useState } from "react";
 import {
   Close,
   CopyAll,
@@ -9,7 +6,12 @@ import {
   KeyboardArrowRight,
   Done,
 } from "@mui/icons-material";
-import { Button } from "../../../../../../components/ui/button";
+
+import useToDeployContract from "smartcontract-builder/hooks/deploy";
+import { Button } from "components/ui/button";
+import ContractFunctions from "./functions";
+import { copyToClipboard } from "utils";
+// import "./index.scss";
 
 function DeployedContracts({ isDeployed }) {
   const { getDeployedContracts } = useToDeployContract();
@@ -66,18 +68,6 @@ const EachContract = (props) => {
   const { deleteContract } = useToDeployContract();
 
   const selectContract = () => setSelectedContract((prev) => !prev);
-
-  const copyAddress = () => {
-    try {
-      navigator.clipboard.writeText(contractInStorage.address);
-      setCopied(true);
-      setTimeout(() => {
-        setCopied(false);
-      }, 2000);
-    } catch (error: any) {
-      console.log("Error copying address:", error.message);
-    }
-  };
 
   return (
     // <div key={index} className="deployed-contract">
@@ -156,13 +146,20 @@ const EachContract = (props) => {
           />
         )}
         {/* <span>Address: {contractInStorage.address}</span> */}
-        <Button className="px-5" variant="outline" onClick={copyAddress}>
+        <Button className="px-5" variant="outline" onClick={() => copyToClipboard(contractInStorage.address, setCopied, "Contract address is copied to clipboard")}>
           <span>
             Address: {contractInStorage.address.substring(0, 6)}...
             {contractInStorage.address.substring(12, 20)}
           </span>
           {!copied ? (
-            <CopyAll className="icon" onClick={copyAddress} />
+            <span
+              onClick={(e) => {
+                copyToClipboard(contractInStorage.address, setCopied, "Contract address is copied to clipboard");
+                e.stopPropagation();
+              }}
+            >
+              <CopyAll className="icon" />
+            </span>
           ) : (
             <Done className="icon" />
           )}
@@ -176,13 +173,15 @@ const EachContract = (props) => {
           <Close className="w-3 h-3 text-red-500" />
         </span>
       </div>
-      {selectedContract && (
-        <ContractFunctions
-          contractInStorage={contractInStorage}
-          abi={contractInStorage.abi}
-        />
-      )}
-    </div>
+      {
+        selectedContract && (
+          <ContractFunctions
+            contractInStorage={contractInStorage}
+            abi={contractInStorage.abi}
+          />
+        )
+      }
+    </div >
   );
 };
 

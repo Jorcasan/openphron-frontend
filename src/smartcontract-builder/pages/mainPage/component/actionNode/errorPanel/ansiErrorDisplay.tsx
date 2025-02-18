@@ -1,9 +1,11 @@
-import { useEffect, useState, useRef } from "react";
-import AnsiToHtml from "ansi-to-html";
 import { Copy, Loader, StopCircle } from "lucide-react";
-import { Button } from "@mui/material";
+import { useEffect, useState, useRef } from "react";
 import { Done } from "@mui/icons-material";
+import { Button } from "@mui/material";
+
 import { cleanErrorMessage } from "smartcontract-builder/utils/deploy";
+import { copyToClipboard } from "utils";
+import AnsiToHtml from "ansi-to-html";
 import "./ansiErrorDisplay.scss";
 
 interface AnsiErrorDisplayProps {
@@ -15,7 +17,7 @@ interface AnsiErrorDisplayProps {
 }
 
 const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
-    const { errors, className, handleModify, isLoading, isModifyLoading } = props;
+    const { errors, className, handleModify, isModifyLoading } = props;
     const outputRef = useRef<HTMLDivElement>(null);
     const ansiToHtml = new AnsiToHtml();
 
@@ -25,17 +27,6 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
     const [isTyping, setIsTyping] = useState(true);
     const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
     const [savedCurrentIndex, setSavedCurrentIndex] = useState(0);
-
-    const copyErrorToClipboard = (): void => {
-        try {
-            const cleanedError = cleanErrorMessage(errors);
-            navigator.clipboard.writeText(cleanedError);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
-        } catch (error) {
-            console.error("Error copying to clipboard:", error);
-        }
-    };
 
     useEffect(() => {
         if (!errors?.message) return;
@@ -56,14 +47,10 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
             }
         };
 
-        if (isTyping) {
-            typeWriter();
-        }
+        if (isTyping) typeWriter();
 
         return () => {
-            if (typingTimeoutRef.current) {
-                clearTimeout(typingTimeoutRef.current);
-            }
+            if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
         };
     }, [errors, isTyping]);
 
@@ -129,7 +116,7 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
                         copied ? (
                             <Done className="copy-icon success" />
                         ) : (
-                            <Copy className="copy-icon" onClick={copyErrorToClipboard} />
+                            <Copy className="copy-icon" onClick={() => copyToClipboard(errors, setCopied)} />
                         )
                     }
 

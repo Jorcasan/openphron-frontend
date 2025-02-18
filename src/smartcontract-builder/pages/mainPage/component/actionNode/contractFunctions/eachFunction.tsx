@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { Button, Input } from '@mui/material';
 import { East, South } from '@mui/icons-material';
-import { displayData, validateParameters } from '../../../../../utils';
+import { Button, Input } from '@mui/material';
+import { useState } from 'react';
+
+import { displayData, validateParameters } from 'smartcontract-builder/utils';
 
 function EachFunction({ functionInfo, contractInStorage }) {
     const { name, inputInfos, stateMutability } = functionInfo;
@@ -54,7 +55,7 @@ function EachFunction({ functionInfo, contractInStorage }) {
             {
                 showDetailInfo && inputInfos.length > 0 &&
                 <Button variant='contained' color='success' className='transact button' onClick={transact}>
-                    {stateMutability == "view" ? "call" : "transact"}
+                    {stateMutability === "view" ? "call" : "transact"}
                 </Button>
             }
         </div>

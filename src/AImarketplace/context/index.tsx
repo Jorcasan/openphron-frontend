@@ -5,6 +5,7 @@ const initState: OracleState = {
   questions: [],
   isLoadingOracle: true,
   someOracles: [],
+  oracleId: null,
 };
 
 export const GlobalContext = createContext<OracleContextValue | undefined>(undefined);
@@ -25,7 +26,7 @@ export const OracleContextProvider = ({ children }: any) => {
   }, []);
 
   return (
-    <GlobalContext.Provider value={{ state, update  }
+    <GlobalContext.Provider value={{ state, update }
     }>
       {children}
     </GlobalContext.Provider>

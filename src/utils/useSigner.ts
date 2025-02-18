@@ -1,5 +1,5 @@
-import { providers } from "ethers"
 import { Config, useConnectorClient } from "wagmi"
+import { providers } from "ethers"
 
 export const clientToSigner = (client: any): any => {
     const { account, chain, transport } = client

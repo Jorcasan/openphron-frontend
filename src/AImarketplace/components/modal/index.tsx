@@ -1,4 +1,7 @@
+import { Dialog } from '@radix-ui/react-dialog';
 import { useEffect, useState } from 'react';
+
+import { DialogContent, DialogHeader, DialogTitle } from 'components/ui/dialog';
 import './index.scss';
 
 const Modal = ({ isOpen, onClose, title, children }) => {
@@ -6,18 +9,22 @@ const Modal = ({ isOpen, onClose, title, children }) => {
 
     useEffect(() => {
         if (!title) return;
-        title == "Subscribe this Oracle" ? setModalStyle(true) : setModalStyle(false);
+        title === "Subscribe this Oracle" ? setModalStyle(true) : setModalStyle(false);
     }, [title])
 
     if (!isOpen) return null;
     return (
-        <div className="oracle-modal" onClick={onClose} >
-            <div className="modal-content" data-selected={modalstyle} onClick={(e => e.stopPropagation())} >
-                <span className="close" onClick={onClose}>&times;</span>
-                <h1 style={{ color: 'black' }}>{title}</h1>
-                {children}
-            </div>
-        </div>
+        <Dialog open={isOpen} onOpenChange={onClose}>
+            {/* <DialogTrigger>Open</DialogTrigger> */}
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Subscribe this Oracle</DialogTitle>
+                </DialogHeader>
+                <div className="space-y-3">
+                    {children}
+                </div>
+            </DialogContent>
+        </Dialog>
     );
 };
 

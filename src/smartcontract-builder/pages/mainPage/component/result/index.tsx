@@ -25,7 +25,7 @@ const ResultPage = ({ results }) => {
             onClick={() => handleCardClick(index)}
           />
         ))}
-        {showModal != -1 && (
+        {showModal !== -1 && (
           <Modal onClose={closeModal}>
             <h2 className="card-name">{results[showModal].name}</h2>
             <ContentViewer content={results[showModal].content} />

@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+
 import { cleanErrorMessage } from 'smartcontract-builder/utils/deploy';
 import useContracts from 'smartcontract-builder/hooks/contracts';
 import useContract from 'smartcontract-builder/hooks/contract';

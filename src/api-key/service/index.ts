@@ -1,7 +1,8 @@
 import axios from "axios"
-import { set } from "react-hook-form";
 
 const baseUrl = process.env.REACT_APP_SERVER_URL;
+
+console.log("baseUrl", baseUrl)
 
 const apikeyService = {
     setAuthentication: () => {

@@ -1,23 +1,22 @@
-import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Menu } from "lucide-react";
-import { navItems } from "../../../constants/navItems";
-import { useLocation, useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { motion } from "framer-motion";
 import { useAccount } from "wagmi";
-import { Logo } from "../../../components/ui/logo";
-import useWorkflow from "../../../smartcontract-builder/hooks/workflow";
-import useContracts from "../../../smartcontract-builder/hooks/contracts";
-import useOracles from "../../../AImarketplace/hooks/useOracles";
-import useQuestions from "../../../AImarketplace/hooks/useQuestions";
-import useTimer from "../../../utils/useTimer";
-import useCost from "../../../smartcontract-builder/hooks/cost";
-import { saveAddress } from "../../../utils/useSigner";
+
+import useContracts from "smartcontract-builder/hooks/contracts";
+import useWorkflow from "smartcontract-builder/hooks/workflow";
+import useQuestions from "AImarketplace/hooks/useQuestions";
+import useOracles from "AImarketplace/hooks/useOracles";
+import useCost from "smartcontract-builder/hooks/cost";
 import useAuth from "smartcontract-builder/hooks/auth";
-import ContractSidebar from "./contractSidebar";
 import ContributeSideBar from "./contributeSidebar";
-import { ContractContext } from "smartcontract-builder/context";
+import ContractSidebar from "./contractSidebar";
+import { saveAddress } from "utils/useSigner";
+import { navItems } from "constants/navItems";
+import { Logo } from "components/ui/logo";
+import useTimer from "utils/useTimer";
 
 const titles = {
   "/dashboard": "Dashboard",
@@ -35,8 +34,6 @@ export default function DashboardLayout({
   title?: string;
   children: React.ReactNode;
 }) {
-  const { state, update } = useContext(ContractContext) as ContractContextValue;
-
   const { address } = useAccount();
   const { isLoading, updateContracts } = useContracts();
   const { updateOracles, updateSomeOracle } = useOracles();
@@ -113,7 +110,6 @@ export default function DashboardLayout({
         } else {
           chatInputContainer.style.left = isExpanded ? "240px" : "80px";
         }
-
         observer.disconnect(); // Stop observing once found
       }
     });

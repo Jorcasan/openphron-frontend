@@ -18,6 +18,8 @@ const useQuestions = () => {
         }
     };
 
+    
+
     const questionForOracle = (oracleId: string): Question[] => {
         if (!oracleId) {
             throw new Error("Oracle ID cannot be empty");

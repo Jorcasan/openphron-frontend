@@ -1,21 +1,27 @@
-import { useEffect, useState } from 'react';
-import './index.scss';
-import ApiCreationModal from './components/createModal';
 import { KeyOutlined, DeleteOutline } from '@mui/icons-material';
-import useAPIkey from './hooks/apikey';
+import { useEffect, useState } from 'react';
 
-const quickstart_guide = `curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=PHRON_API_KEY" \n
--H 'Content-Type: application/json' \n
--X POST \n
--d '{ \n
-  "contents": [{ \n
-    "parts":[{"text": "Explain how AI works"}] \n
-    }] \n
-   }'`
+import ApiCreationModal from 'api-key/components/createModal';
+import useAPIkey from 'api-key/hooks/apikey';
+import './index.scss';
+
+const quickstart_guide = `curl "http://localhost:9001/v1/models/mistral/updateData/?apiKey=yRAuH0Vb3PLrKk2l58AsdstNLZ58YD"
+-H 'Content-Type: application/json' 
+-X POST 
+-d '{ 
+  "contents": [{ 
+    "address": "owner1",
+    "updateType": "question" // In addition this to, user can update data of other type,
+    "description": // Question Update Case,
+        "id": "1",
+        "oracleId": "1",
+        "question": "What is the capital of France?",
+        "answer": "Paris"
+        }] 
+   }'`;
 
 const ApiKey = () => {
     const { apiKeys, getAPIkeys, deleteAPIkey } = useAPIkey();
-
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [createdApiKey, setCreatedApiKey] = useState('');
 
@@ -26,9 +32,7 @@ const ApiKey = () => {
     return (
         <div className="api-key-container">
             <h1 className='api-key-title'>API Keys</h1>
-            <div className='quickstart-guide'>
-                {quickstart_guide}
-            </div>
+            <div className='quickstart-guide'>{quickstart_guide}</div>
             <button className='api-creation-modal-btn' onClick={() => setIsModalOpen(true)}>
                 <KeyOutlined fontSize='small' />
                 Create API key
@@ -58,7 +62,9 @@ const ApiKey = () => {
                                         <td
                                             className='api-key-text'
                                             onClick={() => { setIsModalOpen(true); setCreatedApiKey(item.apiKey); }}
-                                        >{item.apiKey}</td>
+                                        >{item.apiKey.substring(0, 5)}...
+                                            {item.apiKey.substring(item.apiKey.length - 5)}
+                                        </td>
                                         <td>{item.createdAt}</td>
                                         <td>
                                             <button onClick={() => deleteAPIkey(item.apiKey)}>
@@ -70,7 +76,6 @@ const ApiKey = () => {
                             )}
                         </tbody>
                     </table>
-
                 </div>
             </div>
         </div >

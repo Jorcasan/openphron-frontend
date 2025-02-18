@@ -26,6 +26,12 @@
       ],
       "@/AImarketplace": [
         "AImarketplace/*"
+      ],
+      "@/config": [
+        "config/*"
+      ],
+      "@/api-key": [
+        "api-key/*"
       ]
     },
     "typeRoots": [

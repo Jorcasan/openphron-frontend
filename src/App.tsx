@@ -1,23 +1,22 @@
-import React from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "@rainbow-me/rainbowkit/styles.css";
+import React from "react";
 
-import Dashboard from "./smartcontract-builder/pages/dashboard";
-import OracleList from "./AImarketplace/pages/oracleLists";
-import MainPage from "./smartcontract-builder/pages/mainPage";
-import CreateOracle from "./AImarketplace/pages/createOracle";
-import DetailOracle from "./AImarketplace/pages/detailOracle";
-import Subscriptions from "./AImarketplace/pages/subscriptions";
-import ContractContextProvider from "./smartcontract-builder/context";
-import OracleContextProvider from "./AImarketplace/context";
-import Signature from "./smartcontract-builder/components/authentication";
-import UpgradeModal from "./smartcontract-builder/pages/mainPage/component/upgrade";
-import DashboardLayout from "./components/shared/CustomLayout";
-import "./App.css";
-import ShareContract from "./smartcontract-builder/pages/mainPage/component/sharedContract";
-import AdminDashboard from './pages/admin';
-import ApiKey from "./api-key";
+import ShareContract from "smartcontract-builder/pages/mainPage/component/sharedContract";
+import UpgradeModal from "smartcontract-builder/pages/mainPage/component/upgrade";
+import Signature from "smartcontract-builder/components/authentication";
+import ContractContextProvider from "smartcontract-builder/context";
+import Dashboard from "smartcontract-builder/pages/dashboard";
+import Subscriptions from "AImarketplace/pages/subscriptions";
+import DashboardLayout from "components/shared/CustomLayout";
+import MainPage from "smartcontract-builder/pages/mainPage";
+import CreateOracle from "AImarketplace/pages/createOracle";
+import DetailOracle from "AImarketplace/pages/detailOracle";
+import OracleContextProvider from "AImarketplace/context";
+import OracleList from "AImarketplace/pages/oracleLists";
 import ApikeyContextProvider from "./api-key/context";
+import ApiKey from "./api-key";
+import "./App.css";
 
 const App: React.FC = () => {
   return (
@@ -36,7 +35,6 @@ const App: React.FC = () => {
                 <Route path="/subscriptions" element={<Subscriptions />} />
                 <Route path="/upgrade" element={<UpgradeModal />} />
                 <Route path="/share/:accessToken" element={<ShareContract />} />
-                <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/apikey" element={<ApiKey />} />
               </Routes>
             </DashboardLayout>

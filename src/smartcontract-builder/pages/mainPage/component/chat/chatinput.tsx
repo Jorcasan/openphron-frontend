@@ -1,17 +1,15 @@
 import { useContext, useState } from "react";
 import { Send } from "lucide-react";
-import { useAccount } from "wagmi";
 
+import LoadingButton from "smartcontract-builder/components/buttons";
 import useContracts from "smartcontract-builder/hooks/contracts";
-import { Textarea } from "../../../../../components/ui/textarea";
-import LoadingButton from "../../../../components/buttons";
-import { ContractContext } from "../../../../context";
-import useContract from "../../../../hooks/contract";
-import useCost from "../../../../hooks/cost";
+import { ContractContext } from "smartcontract-builder/context";
+import useContract from "smartcontract-builder/hooks/contract";
+import { Textarea } from "components/ui/textarea";
 import "./chatinput.scss";
 
 const ChatInput = () => {
-  const { state, update } = useContext(ContractContext) as ContractContextValue;
+  const { state } = useContext(ContractContext) as ContractContextValue;
   const { currentContract, sendMessage } = useContract() as UseContractReturn;
   const { setIsUserActive } = useContracts();
 

@@ -1,10 +1,10 @@
+import React, { useState, useRef, useEffect } from "react";
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide } from '@mui/material';
 import { TransitionProps } from "@mui/material/transitions";
-import React, { useState, useRef, useEffect } from "react";
 
 import useContract from "../../../../../../hooks/contract";
+import { copyToClipboard } from "utils";
 import './index.scss'
-import { set } from 'react-hook-form';
 
 const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
     const { currentContractId, shareContract } = useContract();
@@ -25,24 +25,18 @@ const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void 
         setIsShared(false);
         setIsPublic(false);
         document.addEventListener('mousedown', handleClickOutside);
-        setIsShared(false)
+        setIsShared(false);
         // return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [onClose]);
+
+    useEffect(() => {
+        console.log("isShared: ", isShared)
+    }, [isShared])
 
     const handleShare = async () => {
         const accessToken = await shareContract(currentContractId, isPublic);
         setShareLink(window.location.origin + "/share/" + accessToken);
         setIsShared(true);
-    }
-
-    const handleCopy = () => {
-        try {
-            navigator.clipboard.writeText(shareLink);
-            setIsCopied(true);
-            setTimeout(() => setIsCopied(false), 2000);
-        } catch (error: any) {
-            console.log('copy error: ', error.message)
-        }
     }
 
     return (
@@ -74,7 +68,7 @@ const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void 
                         />
                         <button
                             className={`share-button ${isCopied ? 'copied' : ''}`}
-                            onClick={handleCopy}
+                            onClick={() => copyToClipboard(shareLink, setIsCopied)}
                         >
                             {isCopied ? 'Copied!' : 'Copy Link'}
                         </button>

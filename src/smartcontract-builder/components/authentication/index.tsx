@@ -1,9 +1,10 @@
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+
 import useAuth from "smartcontract-builder/hooks/auth";
 import { useEthersSigner } from "utils/useSigner";
-import { Button } from "../../../components/ui/button";
+import { Button } from "components/ui/button";
 import "./index.scss";
 
 const Signature = () => {

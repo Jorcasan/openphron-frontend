@@ -1,15 +1,17 @@
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 
-import ApprovePanel from "./approvePanel";
-import useContract from "../../../../hooks/contract";
-import ContentViewer from "../../../../components/contentViewer";
-import "./chathistory.scss";
+import ContentViewer from "smartcontract-builder/components/contentViewer";
 import useTypeWriterEffect from "smartcontract-builder/hooks/typewriter";
+import { TypewriterEffect } from "components/shared/TypewriterEffect";
+import useContracts from "smartcontract-builder/hooks/contracts";
 import { ContractContext } from "smartcontract-builder/context";
-import { TypewriterEffect } from "../../../../../components/shared/TypewriterEffect";
+import useContract from "smartcontract-builder/hooks/contract";
+import ApprovePanel from "./approvePanel";
+import "./chathistory.scss";
 
 const ChatHistory: React.FC = () => {
   const { currentContract, currentMessages, stepId } = useContract();
+  const { contractId } = useContracts();
   const { newTypingMessage } = useTypeWriterEffect();
 
   const contentRef = useRef<any>(null);
@@ -19,7 +21,7 @@ const ChatHistory: React.FC = () => {
       top: document.documentElement.scrollHeight,
       behavior: "smooth",
     });
-  }, [currentMessages.history.length, stepId]);
+  }, [currentMessages.history.length, stepId, contractId]);
 
   const newTypingMessageId = useMemo(() => {
     if (!newTypingMessage) return;
@@ -27,7 +29,7 @@ const ChatHistory: React.FC = () => {
     if (newTypingMessage.contractId !== currentContract._id) return;
     if (newTypingMessage.stepId !== stepId) return;
     return newTypingMessage.index;
-  }, [currentMessages, newTypingMessage, currentContract, stepId]);
+  }, [newTypingMessage, currentContract, stepId]);
 
   return (
     <div ref={contentRef} className="chat-history">
@@ -35,7 +37,7 @@ const ChatHistory: React.FC = () => {
         <ChatMessage
           key={index}
           message={msg}
-          isTypingMessage={index == newTypingMessageId}
+          isTypingMessage={index === newTypingMessageId}
         />
       ))}
       <ApprovePanel />
