@@ -27,7 +27,6 @@ const useContract = () => {
   const currentMessages = useMemo(() => {
     if (!currentContract || !currentContract.steps[state.stepId])
       return { history: [] };
-    console.log("final currentMessage ", currentContract.steps[state.stepId]);
     return currentContract.steps[state.stepId];
   }, [state.stepId, currentContract]);
 
