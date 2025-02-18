@@ -1,20 +1,15 @@
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
-import { useState, useRef, useEffect } from "react";
 import DoneIcon from "@mui/icons-material/Done";
+import { useState, useRef } from "react";
 
-import { formatText, parseMessage } from "../../utils";
+import { formatText, parseMessage } from "smartcontract-builder/utils";
 import { copyToClipboard } from "utils";
 import AnsiToHtml from "ansi-to-html";
 import "./index.scss";
 
-interface ContentViewerProps {
-  content: any;
-  isTypingMessage?: boolean;
-}
-
-const ContentViewer = ({ content, isTypingMessage = false }: ContentViewerProps) => {
+const ContentViewer = ({ content }: { content: any }) => {
   const [isCopied, setIsCopied] = useState<boolean>(false);
 
   const outputRef = useRef<HTMLDivElement>(null);
@@ -22,12 +17,12 @@ const ContentViewer = ({ content, isTypingMessage = false }: ContentViewerProps)
 
   return (
     <div className="overflow-auto">
-      {parseContent.map((part, index) => {
+      {parseContent.map((part: any, index: number) => {
         if (part.type === "code") {
           return (
             <div key={index}>
               {" "}
-              {isCopied == false ? (
+              {isCopied === false ? (
                 <div
                   className="copy-button-container"
                   onClick={() => copyToClipboard(part.content, setIsCopied, "Code copied to clipboard")}

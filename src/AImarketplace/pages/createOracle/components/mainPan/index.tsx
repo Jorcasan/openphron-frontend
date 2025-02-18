@@ -1,16 +1,15 @@
 import { useState } from "react";
 
-import { Button } from "../../../../../components/ui/button";
-import QuestionAnswer from "../../../../components/question";
-import Oracle from "../../../oracleLists/components/oracle";
-import { Input } from "../../../../../components/ui/input";
-import useQuestions from "../../../../hooks/useQuestions";
-import useOracle from "../../../../hooks/useOracle";
+import Oracle from "AImarketplace/pages/oracleLists/components/oracle";
+import QuestionAnswer from "AImarketplace/components/question";
+import useQuestions from "AImarketplace/hooks/useQuestions";
+import useOracle from "AImarketplace/hooks/useOracle";
 import Modal from "AImarketplace/components/modal";
+import { Button } from "components/ui/button";
+import { Input } from "components/ui/input";
 import "./index.scss";
 
 const MainPanel = ({ oracle }) => {
-  const { id } = oracle;
   const { questions } = useQuestions();
   const { addQuestion } = useOracle();
 

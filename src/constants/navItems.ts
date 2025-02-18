@@ -4,7 +4,6 @@ import {
   Library,
   Send,
   Triangle,
-  FileCheck2,
 } from "lucide-react";
 
 export const navItems = [

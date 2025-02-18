@@ -89,10 +89,10 @@ export const tokenize = (message: string) => {
 }
 
 export const priceValue = (id: number) => {
-    if (id == 1) {
+    if (id === 1) {
         return 9.99;
     }
-    if (id == 2) {
+    if (id === 2) {
         return 24.99;
     }
     return 99.99

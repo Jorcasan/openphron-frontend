@@ -31,7 +31,7 @@ const useCost = () => {
         try {
             await transferEther(id);
             const response = await serverProvider.subscribeToken(id);
-            if (response.success == true) showNotification("Subscribe Success", response.message);
+            if (response.success === true) showNotification("Subscribe Success", response.message);
             await getToken();
         } catch (error: any) {
             console.log("subscribe-Error:", error.message)

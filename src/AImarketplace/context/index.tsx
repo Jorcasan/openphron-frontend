@@ -1,5 +1,4 @@
 import { createContext, useContext, useState, useCallback } from 'react';
-import { string } from 'zod';
 
 const initState: OracleState = {
   oracles: [],
@@ -27,7 +26,7 @@ export const OracleContextProvider = ({ children }: any) => {
   }, []);
 
   return (
-    <GlobalContext.Provider value={{ state, update  }
+    <GlobalContext.Provider value={{ state, update }
     }>
       {children}
     </GlobalContext.Provider>

@@ -4,9 +4,9 @@ import { Done } from "@mui/icons-material";
 import { Button } from "@mui/material";
 
 import { cleanErrorMessage } from "smartcontract-builder/utils/deploy";
+import { copyToClipboard } from "utils";
 import AnsiToHtml from "ansi-to-html";
 import "./ansiErrorDisplay.scss";
-import { copyToClipboard } from "utils";
 
 interface AnsiErrorDisplayProps {
     errors: any;
@@ -17,7 +17,7 @@ interface AnsiErrorDisplayProps {
 }
 
 const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
-    const { errors, className, handleModify, isLoading, isModifyLoading } = props;
+    const { errors, className, handleModify, isModifyLoading } = props;
     const outputRef = useRef<HTMLDivElement>(null);
     const ansiToHtml = new AnsiToHtml();
 
@@ -47,14 +47,10 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
             }
         };
 
-        if (isTyping) {
-            typeWriter();
-        }
+        if (isTyping) typeWriter();
 
         return () => {
-            if (typingTimeoutRef.current) {
-                clearTimeout(typingTimeoutRef.current);
-            }
+            if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
         };
     }, [errors, isTyping]);
 

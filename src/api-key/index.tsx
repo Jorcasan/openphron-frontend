@@ -1,9 +1,9 @@
-import { useContext, useEffect, useState } from 'react';
-import './index.scss';
 import { KeyOutlined, DeleteOutline } from '@mui/icons-material';
-import ApiCreationModal from './components/createModal';
-import useAPIkey from './hooks/apikey';
-import { ApikeyContext } from './context';
+import { useEffect, useState } from 'react';
+
+import ApiCreationModal from 'api-key/components/createModal';
+import useAPIkey from 'api-key/hooks/apikey';
+import './index.scss';
 
 const quickstart_guide = `curl "http://localhost:9001/v1/models/mistral/updateData/?apiKey=yRAuH0Vb3PLrKk2l58AsdstNLZ58YD"
 -H 'Content-Type: application/json'        
@@ -18,11 +18,10 @@ const quickstart_guide = `curl "http://localhost:9001/v1/models/mistral/updateDa
         "question": "What is the capital of France?",
         "answer": "Paris"
         }] 
-   }'`
+   }'`;
 
 const ApiKey = () => {
     const { apiKeys, getAPIkeys, deleteAPIkey } = useAPIkey();
-
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [createdApiKey, setCreatedApiKey] = useState('');
 
@@ -33,9 +32,7 @@ const ApiKey = () => {
     return (
         <div className="api-key-container">
             <h1 className='api-key-title'>API Keys</h1>
-            <div className='quickstart-guide'>
-                {quickstart_guide}
-            </div>
+            <div className='quickstart-guide'>{quickstart_guide}</div>
             <button className='api-creation-modal-btn' onClick={() => setIsModalOpen(true)}>
                 <KeyOutlined fontSize='small' />
                 Create API key
@@ -59,7 +56,7 @@ const ApiKey = () => {
                                     <td colSpan={4} className='no-apikeys'>No API keys generated yet.</td>
                                 </tr>
                             ) : (
-                                apiKeys?.map((item, index) => (
+                                apiKeys?.map((item: any, index: number) => (
                                     <tr key={index}>
                                         <td>{item.name}</td>
                                         <td
@@ -79,7 +76,6 @@ const ApiKey = () => {
                             )}
                         </tbody>
                     </table>
-
                 </div>
             </div>
         </div >

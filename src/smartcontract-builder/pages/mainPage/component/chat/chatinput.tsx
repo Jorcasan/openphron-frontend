@@ -9,7 +9,7 @@ import { Textarea } from "components/ui/textarea";
 import "./chatinput.scss";
 
 const ChatInput = () => {
-  const { state, update } = useContext(ContractContext) as ContractContextValue;
+  const { state } = useContext(ContractContext) as ContractContextValue;
   const { currentContract, sendMessage } = useContract() as UseContractReturn;
   const { setIsUserActive } = useContracts();
 

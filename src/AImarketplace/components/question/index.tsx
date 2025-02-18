@@ -1,31 +1,30 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import {
   Accordion,
-  AccordionContent,
   AccordionItem,
+  AccordionContent,
   AccordionTrigger,
-} from "../../../components/ui/accordion";
-import { marketplaceContract } from "../../blockchain";
-import { capitalizeSentences } from "../../utils";
-import { useEthersSigner } from "../../../utils/useSigner";
-import { Button } from "../../../components/ui/button";
-import { Textarea } from "../../../components/ui/textarea";
-import "./index.scss";
+} from "components/ui/accordion";
+import { capitalizeSentences } from "AImarketplace/utils";
 import useOracle from "AImarketplace/hooks/useOracle";
 import { Copy } from "lucide-react";
 import { copyToClipboard } from "utils";
 import { Input } from "components/ui/input";
+import { useEthersSigner } from "utils/useSigner";
+import { Textarea } from "components/ui/textarea";
+import { Button } from "components/ui/button";
+import "./index.scss";
 
 const QuestionAnswer = ({ question, oracle }: any) => {
   const { signer } = useEthersSigner();
   const { updateQuestion } = useOracle();
 
   const [openPanel, setOpenPanel] = useState<number | null>(null);
-  const [isDisabled, setIsDisabled] = useState(true);
   const [answer, setAnswer] = useState<string>(question.answer);
   const [ques, setQues] = useState<string>(question.question);
   const [isCopied, setIsCopied] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(true);
 
   const handleUpdateQuestion = async () => {
     if (!signer) return;
@@ -143,7 +142,7 @@ const QuestionAnswer = ({ question, oracle }: any) => {
             </>
           )}
 
-          {oracle && oracle.owner == (signer && signer._address) && (
+          {oracle && oracle.owner === (signer && signer._address) && (
             <>
               {!isDisabled && (
                 <Button onClick={handleUpdateQuestion}>Update Question</Button>
