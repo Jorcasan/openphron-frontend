@@ -1,10 +1,12 @@
 import { createContext, useContext, useState, useCallback } from 'react';
+import { string } from 'zod';
 
 const initState: OracleState = {
   oracles: [],
   questions: [],
   isLoadingOracle: true,
   someOracles: [],
+  oracleId: null,
 };
 
 export const GlobalContext = createContext<OracleContextValue | undefined>(undefined);

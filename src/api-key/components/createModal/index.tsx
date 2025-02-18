@@ -5,7 +5,7 @@ import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, S
 
 import './index.scss';
 import { useApiKey } from '../../hooks';
-import { createNotification } from 'utils';
+import { copyToClipboard, createNotification } from 'utils';
 
 interface ApiCreationModalProps {
   isOpen: boolean;
@@ -28,22 +28,9 @@ const ApiCreationModal = (props: ApiCreationModalProps) => {
     setIsCopied(false);
   }, [onClose]);
 
-  const copyAPIkey = () => {
-    try {
-      console.log("createdApiKey", createdApiKey)
-      if (!createdApiKey || isCopied) return;
-      navigator.clipboard.writeText(createdApiKey);
-      createNotification("success", "API key copied to clipboard");
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000);
-    } catch (error: any) {
-      console.log("Error copying API key:", error.message);
-    }
-  }
-
   const handleCreateAPIkey = async () => {
     if (createdApiKey) {
-      copyAPIkey();
+      copyToClipboard(createdApiKey, setIsCopied, "API key copied to clipboard");
       return;
     }
     if (apiName.length === 0) return;

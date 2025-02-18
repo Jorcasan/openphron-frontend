@@ -230,8 +230,6 @@ const useContract = () => {
 
   const deleteContract = async (id: number = state.contractId) => {
     try {
-      if (!window.confirm("Are you sure you want to delete this contract?"))
-        return;
       let _id = state.contracts[id]._id;
       const result = await serverProvider.deleteContract(_id);
       checkError(result);

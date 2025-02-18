@@ -1,21 +1,25 @@
-import { useContext, useEffect, useState } from 'react';
-import './index.scss';
-import ApiCreationModal from './components/createModal';
+import { useEffect, useState } from 'react';
 import { KeyOutlined, DeleteOutline } from '@mui/icons-material';
+import ApiCreationModal from './components/createModal';
 import useAPIkey from './hooks/apikey';
-import { ApikeyContext } from './context';
+import './index.scss';
 
-const quickstart_guide = `curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=PHRON_API_KEY" \n
--H 'Content-Type: application/json' \n
--X POST \n
--d '{ \n
-  "contents": [{ \n
-    "parts":[{"text": "Explain how AI works"}] \n
-    }] \n
+const quickstart_guide = `curl "http://localhost:9001/v1/models/mistral/updateData/?apiKey=yRAuH0Vb3PLrKk2l58AsdstNLZ58YD"
+-H 'Content-Type: application/json' 
+-X POST 
+-d '{ 
+  "contents": [{ 
+    "address": "owner1",
+    "updateType": "question" // In addition this to, user can update data of other type,
+    "description": // Question Update Case,
+        "id": "1",
+        "oracleId": "1",
+        "question": "What is the capital of France?",
+        "answer": "Paris"
+        }] 
    }'`
 
 const ApiKey = () => {
-    const { state } = useContext(ApikeyContext) as any;
     const { apiKeys, getAPIkeys, deleteAPIkey } = useAPIkey();
 
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -49,18 +53,20 @@ const ApiKey = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {state.apiKeys?.length === 0 ? (
+                            {apiKeys?.length === 0 ? (
                                 <tr>
                                     <td colSpan={4} className='no-apikeys'>No API keys generated yet.</td>
                                 </tr>
                             ) : (
-                                state.apiKeys?.map((item, index) => (
+                                apiKeys?.map((item, index) => (
                                     <tr key={index}>
                                         <td>{item.name}</td>
                                         <td
                                             className='api-key-text'
                                             onClick={() => { setIsModalOpen(true); setCreatedApiKey(item.apiKey); }}
-                                        >{item.apiKey}</td>
+                                        >{item.apiKey.substring(0, 5)}...
+                                            {item.apiKey.substring(item.apiKey.length - 5)}
+                                        </td>
                                         <td>{item.createdAt}</td>
                                         <td>
                                             <button onClick={() => deleteAPIkey(item.apiKey)}>

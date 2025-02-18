@@ -10,6 +10,7 @@ import {
   Done,
 } from "@mui/icons-material";
 import { Button } from "../../../../../../components/ui/button";
+import { copyToClipboard } from "utils";
 
 function DeployedContracts({ isDeployed }) {
   const { getDeployedContracts } = useToDeployContract();
@@ -45,18 +46,6 @@ const EachContract = (props) => {
 
   const selectContract = () => setSelectedContract((prev) => !prev);
 
-  const copyAddress = () => {
-    try {
-      navigator.clipboard.writeText(contractInStorage.address);
-      setCopied(true);
-      setTimeout(() => {
-        setCopied(false);
-      }, 2000);
-    } catch (error: any) {
-      console.log("Error copying address:", error.message);
-    }
-  };
-
   return (
     <div key={index} className="deployed-contract">
       <div className="flex mb-5 items-center gap-6 justify-center">
@@ -80,7 +69,7 @@ const EachContract = (props) => {
           {!copied ? (
             <span
               onClick={(e) => {
-                copyAddress();
+                copyToClipboard(contractInStorage.address, setCopied, "Contract address is copied to clipboard");
                 e.stopPropagation();
               }}
             >

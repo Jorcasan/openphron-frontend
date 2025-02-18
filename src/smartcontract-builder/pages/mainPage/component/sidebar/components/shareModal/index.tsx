@@ -5,6 +5,7 @@ import { TransitionProps } from "@mui/material/transitions";
 import useContract from "../../../../../../hooks/contract";
 import './index.scss'
 import React from "react";
+import { copyToClipboard } from "utils";
 
 const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
     const { currentContractId, shareContract } = useContract();
@@ -23,24 +24,18 @@ const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void 
         setShareLink("");
         setIsShared(false);
         document.addEventListener('mousedown', handleClickOutside);
-        setIsShared(false)
+        setIsShared(false);
         // return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [onClose]);
+
+    useEffect(() => {
+        console.log("isShared: ", isShared)
+    }, [isShared])
 
     const handleShare = async () => {
         const accessToken = await shareContract(currentContractId);
         setShareLink(window.location.origin + "/share/" + accessToken);
         setIsShared(true);
-    }
-
-    const handleCopy = () => {
-        try {
-            navigator.clipboard.writeText(shareLink);
-            setIsCopied(true);
-            setTimeout(() => setIsCopied(false), 2000);
-        } catch (error: any) {
-            console.log('copy error: ', error.message)
-        }
     }
 
     return (
@@ -72,7 +67,7 @@ const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void 
                         />
                         <button
                             className={`share-button ${isCopied ? 'copied' : ''}`}
-                            onClick={handleCopy}
+                            onClick={() => copyToClipboard(shareLink, setIsCopied)}
                         >
                             {isCopied ? 'Copied!' : 'Copy Link'}
                         </button>

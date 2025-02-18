@@ -5,6 +5,7 @@ import { Button } from "@mui/material";
 import { Done } from "@mui/icons-material";
 import { cleanErrorMessage } from "smartcontract-builder/utils/deploy";
 import "./ansiErrorDisplay.scss";
+import { copyToClipboard } from "utils";
 
 interface AnsiErrorDisplayProps {
     errors: any;
@@ -25,17 +26,6 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
     const [isTyping, setIsTyping] = useState(true);
     const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
     const [savedCurrentIndex, setSavedCurrentIndex] = useState(0);
-
-    const copyErrorToClipboard = (): void => {
-        try {
-            const cleanedError = cleanErrorMessage(errors);
-            navigator.clipboard.writeText(cleanedError);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
-        } catch (error) {
-            console.error("Error copying to clipboard:", error);
-        }
-    };
 
     useEffect(() => {
         if (!errors?.message) return;
@@ -129,7 +119,7 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
                         copied ? (
                             <Done className="copy-icon success" />
                         ) : (
-                            <Copy className="copy-icon" onClick={copyErrorToClipboard} />
+                            <Copy className="copy-icon" onClick={() => copyToClipboard(errors, setCopied)} />
                         )
                     }
 

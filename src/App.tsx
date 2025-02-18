@@ -13,11 +13,10 @@ import OracleContextProvider from "./AImarketplace/context";
 import Signature from "./smartcontract-builder/components/authentication";
 import UpgradeModal from "./smartcontract-builder/pages/mainPage/component/upgrade";
 import DashboardLayout from "./components/shared/CustomLayout";
-import "./App.css";
 import ShareContract from "./smartcontract-builder/pages/mainPage/component/sharedContract";
-import AdminDashboard from './pages/admin';
-import ApiKey from "./api-key";
 import ApikeyContextProvider from "./api-key/context";
+import ApiKey from "./api-key";
+import "./App.css";
 
 const App: React.FC = () => {
   return (
@@ -36,7 +35,6 @@ const App: React.FC = () => {
                 <Route path="/subscriptions" element={<Subscriptions />} />
                 <Route path="/upgrade" element={<UpgradeModal />} />
                 <Route path="/share/:accessToken" element={<ShareContract />} />
-                <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/apikey" element={<ApiKey />} />
               </Routes>
             </DashboardLayout>

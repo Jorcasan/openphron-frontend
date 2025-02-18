@@ -237,7 +237,7 @@ export default function DashboardLayout({
           isExpanded === true && pathname === "/contribute" ? (
             <>
               <hr />
-              <ContributeSideBar />
+              <ContributeSideBar  />
             </>
           ) : null
         }
