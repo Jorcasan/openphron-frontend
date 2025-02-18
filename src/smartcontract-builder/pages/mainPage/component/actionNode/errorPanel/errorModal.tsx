@@ -1,7 +1,8 @@
-import React from "react";
-import { XCircle } from 'lucide-react';
-import { Dialog, DialogContent } from "@mui/material";
 import { ErrorOutline, CheckCircleOutline, Code } from '@mui/icons-material';
+import { Dialog, DialogContent } from "@mui/material";
+import { XCircle } from 'lucide-react';
+import React from "react";
+
 import AnsiErrorDisplay from "./ansiErrorDisplay";
 import "./errorModal.scss";
 

@@ -109,14 +109,6 @@ const useContract = () => {
       const data = { _id, stepId, content: message };
       const botResponse = await serverProvider.sendMessage(data);
 
-      // checkError(botResponse);
-      // typeWriteEffect
-      // updateTypingMessage(
-      //   _id,
-      //   stepId,
-      //   isApprove ? 1 : currentMessages?.history.length
-      // );
-
       checkError(botResponse);
       updateTypingMessage(
         _id,

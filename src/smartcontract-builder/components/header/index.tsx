@@ -1,32 +1,31 @@
-import React, { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
+import React, { useEffect, useState } from "react";
 import { MenuIcon } from "lucide-react";
 import { useAccount } from "wagmi";
 
-import "./index.scss";
 import {
   Sheet,
   SheetContent,
   SheetTitle,
   SheetTrigger,
-} from "../../../components/ui/sheet";
-import { Logo } from "../../../components/ui/logo";
-import { Button } from "../../../components/ui/button";
-import useWorkflow from "../../hooks/workflow";
-import useContracts from "../../hooks/contracts";
-import useOracles from "../../../AImarketplace/hooks/useOracles";
-import useQuestions from "../../../AImarketplace/hooks/useQuestions";
-import useTimer from "../../../utils/useTimer";
-import useCost from "../../hooks/cost";
-import { saveAddress } from "../../../utils/useSigner";
+} from "components/ui/sheet";
+import useContracts from "smartcontract-builder/hooks/contracts";
+import useWorkflow from "smartcontract-builder/hooks/workflow";
+import useQuestions from "AImarketplace/hooks/useQuestions";
+import useOracles from "AImarketplace/hooks/useOracles";
 import useAuth from "smartcontract-builder/hooks/auth";
+import useCost from "smartcontract-builder/hooks/cost";
+import { Button } from "components/ui/button";
+import { saveAddress } from "utils/useSigner";
+import { Logo } from "components/ui/logo";
+import useTimer from "utils/useTimer";
+import "./index.scss";
 
 const Header: React.FC = () => {
   const { address } = useAccount();
   const navigate = useNavigate();
-  
+
   const [isOpen, setIsOpen] = useState(false);
   const { updateContracts } = useContracts();
   const { updateOracles, updateSomeOracle } = useOracles();

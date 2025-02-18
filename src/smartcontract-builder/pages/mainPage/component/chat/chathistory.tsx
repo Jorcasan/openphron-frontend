@@ -1,12 +1,12 @@
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 
-import ApprovePanel from "./approvePanel";
-import useContract from "../../../../hooks/contract";
-import ContentViewer from "../../../../components/contentViewer";
-import "./chathistory.scss";
+import ContentViewer from "smartcontract-builder/components/contentViewer";
 import useTypeWriterEffect from "smartcontract-builder/hooks/typewriter";
+import { TypewriterEffect } from "components/shared/TypewriterEffect";
 import { ContractContext } from "smartcontract-builder/context";
-import { TypewriterEffect } from "../../../../../components/shared/TypewriterEffect";
+import useContract from "smartcontract-builder/hooks/contract";
+import ApprovePanel from "./approvePanel";
+import "./chathistory.scss";
 
 const ChatHistory: React.FC = () => {
   const { currentContract, currentMessages, stepId } = useContract();

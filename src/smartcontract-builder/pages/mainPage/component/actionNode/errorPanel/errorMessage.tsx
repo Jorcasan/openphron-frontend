@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   AlertTriangle,
   CheckCircle,
@@ -6,6 +5,8 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
+import { useState } from "react";
+
 import LoadingButton from "smartcontract-builder/components/buttons";
 import AnsiToHtml from "ansi-to-html";
 import "./errorMessage.scss";

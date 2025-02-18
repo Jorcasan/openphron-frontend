@@ -1,9 +1,9 @@
-import { useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { CheckIcon } from "lucide-react";
+import { useMemo } from "react";
 
-import useContract from "../../../../hooks/contract";
-import useWorkflow from "../../../../hooks/workflow";
+import useContract from "smartcontract-builder/hooks/contract";
+import useWorkflow from "smartcontract-builder/hooks/workflow";
 import "./index.scss";
 
 const Steps = () => {

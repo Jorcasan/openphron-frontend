@@ -1,17 +1,18 @@
-import { useContext, useEffect, useRef } from "react";
+import { FileText, Plus } from "lucide-react";
+import { useContext, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ContractContext } from "../../context";
-import useContract from "../../hooks/contract";
+
+import ToTopButton from "smartcontract-builder/components/totop-button";
+import useContracts from "smartcontract-builder/hooks/contracts";
+import { ContractContext } from "smartcontract-builder/context";
+import useContract from "smartcontract-builder/hooks/contract";
+import useCost from "smartcontract-builder/hooks/cost";
+import UpgradeModal from "./component/upgrade";
+import { Button } from "components/ui/button";
 import ResultPage from "./component/result";
 import Steps from "./component/steps";
 import Chat from "./component/chat";
 import "./index.scss";
-import UpgradeModal from "./component/upgrade";
-import useCost from "../../hooks/cost";
-import { Button } from "../../../components/ui/button";
-import { FileText, Plus } from "lucide-react";
-import useContracts from "../../hooks/contracts";
-import ToTopButton from "../../components/totop-button";
 
 const MainPage = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;

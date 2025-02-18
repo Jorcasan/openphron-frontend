@@ -1,9 +1,10 @@
-import { useEffect, useState, useRef } from "react";
-import AnsiToHtml from "ansi-to-html";
 import { Copy, Loader, StopCircle } from "lucide-react";
-import { Button } from "@mui/material";
+import { useEffect, useState, useRef } from "react";
 import { Done } from "@mui/icons-material";
+import { Button } from "@mui/material";
+
 import { cleanErrorMessage } from "smartcontract-builder/utils/deploy";
+import AnsiToHtml from "ansi-to-html";
 import "./ansiErrorDisplay.scss";
 
 interface AnsiErrorDisplayProps {

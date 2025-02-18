@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import useContract from "../../../../hooks/contract";
-import { getConstructorInfo } from "../../../../utils/deploy";
+
+import { getConstructorInfo } from "smartcontract-builder/utils/deploy";
+import useContracts from "smartcontract-builder/hooks/contracts";
+import useContract from "smartcontract-builder/hooks/contract";
 import DeployedContracts from "./contractFunctions";
 import DeployContract from "./deploy";
 import ErrorPanel from "./errorPanel";
 import "./index.scss";
-import useContracts from "smartcontract-builder/hooks/contracts";
 
 function ActionNode() {
   const { contractCode, compileContract } = useContract();

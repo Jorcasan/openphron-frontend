@@ -1,8 +1,8 @@
+import useContract from "smartcontract-builder/hooks/contract";
+import useWorkflow from "smartcontract-builder/hooks/workflow";
 import ChatHistory from "./chathistory";
-import ChatInput from "./chatinput";
-import useContract from "../../../../hooks/contract";
-import useWorkflow from "../../../../hooks/workflow";
 import ActionNode from "../actionNode";
+import ChatInput from "./chatinput";
 import "./index.scss";
 
 const Chat = () => {
@@ -12,8 +12,8 @@ const Chat = () => {
   return (
     <div className="w-full">
       {workflow &&
-      workflow.assistors[stepId] &&
-      workflow.assistors[stepId].action ? (
+        workflow.assistors[stepId] &&
+        workflow.assistors[stepId].action ? (
         <ActionNode />
       ) : (
         <>

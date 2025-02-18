@@ -1,9 +1,8 @@
-import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
-import image from "../../../../../AImarketplace/assets/oracleImage.webp";
-import useOracles from "../../../../../AImarketplace/hooks/useOracles";
+import image from ".AImarketplace/assets/oracleImage.webp";
+import useOracles from "AImarketplace/hooks/useOracles";
 import "./index.scss";
 
 const AILibrary = () => {

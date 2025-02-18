@@ -1,5 +1,6 @@
 import { useContext } from "react";
-import { ContractContext } from "../context";
+
+import { ContractContext } from "smartcontract-builder/context";
 
 const useTypeWriterEffect = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;

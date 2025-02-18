@@ -1,8 +1,8 @@
-import { Plus } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
+import { Plus } from "lucide-react";
 
+import useContract from "smartcontract-builder/hooks/contract";
 import './index.scss';
-import useContract from "../../../../../../../hooks/contract";
 
 const UseButton = () => {
     const { addSharedContract } = useContract();

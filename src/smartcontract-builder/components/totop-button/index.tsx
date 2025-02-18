@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
 import { ArrowUpward } from "@mui/icons-material";
-import "./style.scss";
+import { useEffect, useState } from "react";
+
+import "./index.scss";
 
 const ToTopButton = () => {
     const [isVisible, setIsVisible] = useState(false);

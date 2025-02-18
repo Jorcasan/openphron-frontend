@@ -1,7 +1,3 @@
-import { useEffect, useMemo, useState } from "react";
-// import "./index.scss";
-import ContractFunctions from "./functions";
-import useToDeployContract from "../../../../../hooks/deploy";
 import {
   Close,
   CopyAll,
@@ -9,7 +5,12 @@ import {
   KeyboardArrowRight,
   Done,
 } from "@mui/icons-material";
-import { Button } from "../../../../../../components/ui/button";
+import { useMemo, useState } from "react";
+
+import useToDeployContract from "smartcontract-builder/hooks/deploy";
+import { Button } from "components/ui/button";
+import ContractFunctions from "./functions";
+// import "./index.scss";
 
 function DeployedContracts({ isDeployed }) {
   const { getDeployedContracts } = useToDeployContract();

@@ -1,18 +1,16 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useAccount } from "wagmi";
-import useContract from "../../../../hooks/contract";
-import LoadingButton from "../../../../components/buttons";
-import { Textarea } from "../../../../../components/ui/textarea";
-import useCost from "../../../../hooks/cost";
-import { Button } from "../../../../../components/ui/button";
-import "./index.scss";
 import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle,
   MessageCircleMore,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { useAccount } from "wagmi";
+
+import LoadingButton from "smartcontract-builder/components/buttons";
+import useContract from "smartcontract-builder/hooks/contract";
+import useCost from "smartcontract-builder/hooks/cost";
+import { Textarea } from "components/ui/textarea";
+import { Button } from "components/ui/button";
+import "./index.scss";
 
 function camelToNormal(text: string) {
   return text
@@ -21,21 +19,12 @@ function camelToNormal(text: string) {
     .replace(/^./, (str) => str.toUpperCase()); // Capitalize first letter
 }
 
-// interface WorkflowStepsProps {
-//   requirements: { [x: string]: string };
-//   onStartAgain: () => void;
-// }
-
-// props: WorkflowStepsProps
-
 function WorkflowSteps() {
-  // const { requirements, onStartAgain } = props;
 
   const { address } = useAccount();
   const navigate = useNavigate();
   const [idea, setIdea] = useState("");
   const { createContract } = useContract();
-  const { subscribeToken, openUpgradeModal } = useCost();
 
   const createIdea = async () => {
     if (!idea.trim()) {
@@ -46,15 +35,6 @@ function WorkflowSteps() {
       alert("You must connect!");
       return;
     }
-
-    //     const _idea =
-    //       idea +
-    //       `\n
-    // Scope:
-    // ${Object.entries(requirements)
-    //   .map(([key, value]) => `- ${camelToNormal(key)}: ${value}`)
-    //   .join("\n")}
-    // `;
 
     const result = await createContract(idea);
     if (!result) {
