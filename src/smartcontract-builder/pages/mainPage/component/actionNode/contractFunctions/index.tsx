@@ -5,7 +5,7 @@ import {
   KeyboardArrowRight,
   Done,
 } from "@mui/icons-material";
-import { useMemo, useState } from "react";
+import { useState, useEffect } from "react";
 
 import useToDeployContract from "smartcontract-builder/hooks/deploy";
 import { Button } from "components/ui/button";

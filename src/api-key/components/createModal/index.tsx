@@ -1,11 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { TransitionProps } from "@mui/material/transitions";
-import { CopyAll, Done, KeyOutlined } from '@mui/icons-material';
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide } from '@mui/material';
+import { CopyAll, Done, KeyOutlined } from '@mui/icons-material';
+import { TransitionProps } from "@mui/material/transitions";
+import React, { useEffect, useState } from 'react';
 
-import './index.scss';
-import { useApiKey } from '../../hooks';
 import { createNotification } from 'utils';
+import { useApiKey } from 'api-key/hooks';
+import './index.scss';
 
 interface ApiCreationModalProps {
   isOpen: boolean;
@@ -64,7 +64,7 @@ const ApiCreationModal = (props: ApiCreationModalProps) => {
       className="use-modal-dialog"
     >
       <DialogTitle id="use-dialog-title" className="use-modal-title">
-        { !createdApiKey ? "Create API key" : "Created API key" }
+        {!createdApiKey ? "Create API key" : "Created API key"}
       </DialogTitle>
       <DialogContent>
         <DialogContentText id="use-dialog-description" className="use-modal-description">
@@ -99,6 +99,5 @@ const Transition = React.forwardRef(function Transition(
 ) {
   return <Slide direction="left" ref={ref} {...props} />;
 });
-
 
 export default ApiCreationModal;
