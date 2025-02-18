@@ -1,14 +1,14 @@
 import { useContext, useMemo } from "react";
 import { useAccount } from "wagmi";
 
-import { ContractContext } from "../context";
+import { checkError, createNotification } from "utils";
 import serverProvider from "../service/server";
+import useTypeWriterEffect from "./typewriter";
+import { ContractContext } from "../context";
 import useContracts from "./contracts";
 import useWorkflow from "./workflow";
-import useCost from "./cost";
 import { tokenize } from "../utils";
-import { checkError, createNotification } from "utils";
-import useTypeWriterEffect from "./typewriter";
+import useCost from "./cost";
 
 const useContract = () => {
   const { address } = useAccount();
@@ -27,6 +27,7 @@ const useContract = () => {
   const currentMessages = useMemo(() => {
     if (!currentContract || !currentContract.steps[state.stepId])
       return { history: [] };
+    console.log("final currentMessage ", currentContract.steps[state.stepId]);
     return currentContract.steps[state.stepId];
   }, [state.stepId, currentContract]);
 
@@ -269,10 +270,10 @@ const useContract = () => {
     }
   };
 
-  const shareContract = async (id: string) => {
+  const shareContract = async (id: string, isPublic: boolean) => {
     try {
-      const accessToken = await serverProvider.shareContract(id);
-      console.log("accessToken", accessToken);
+      const accessToken = await serverProvider.shareContract(id, isPublic);
+      // console.log("accessToken", accessToken);
       return accessToken;
     } catch (error: any) {
       console.log("share-contract-error: ", error.message);
@@ -283,8 +284,8 @@ const useContract = () => {
   const getSharedContract = async (accessToken: string) => {
     try {
       const contract = await serverProvider.getSharedContract(accessToken);
-      console.log('contract', contract)
-      update({ ...state, sharedContract: contract })
+      // console.log('contract', contract)
+      update({ ...state, sharedContract: contract[0] })
       return;
     } catch (error: any) {
       console.log("get-shared-contract-error: ", error.message);

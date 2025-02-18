@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { useParams } from "react-router-dom";
 
-import useContract from '../../../../hooks/contract';
-import './index.scss';
+import useContract from 'smartcontract-builder/hooks/contract';
+import SharedHistory from './component/sharedContractHistory';
+import ResultPage from '../result';
 import Steps from '../steps';
-import ResultPage from '../result'
-import SharedHistory from './component/sharedContractHistory'
+import './index.scss';
 
 const ShareContract = () => {
     const { accessToken } = useParams();

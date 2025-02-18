@@ -1,15 +1,16 @@
-import { useState, useRef, useEffect } from "react";
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide } from '@mui/material';
 import { TransitionProps } from "@mui/material/transitions";
+import React, { useState, useRef, useEffect } from "react";
 
 import useContract from "../../../../../../hooks/contract";
 import './index.scss'
-import React from "react";
+import { set } from 'react-hook-form';
 
 const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
     const { currentContractId, shareContract } = useContract();
     const [shareLink, setShareLink] = useState("");
     const [isShared, setIsShared] = useState(false);
+    const [isPublic, setIsPublic] = useState(false);
     const [isCopied, setIsCopied] = useState(false);
     const sharedModalRef = useRef<HTMLDivElement>(null);
 
@@ -19,16 +20,17 @@ const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void 
                 onClose();
             }
         };
-        
+
         setShareLink("");
         setIsShared(false);
+        setIsPublic(false);
         document.addEventListener('mousedown', handleClickOutside);
         setIsShared(false)
         // return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [onClose]);
 
     const handleShare = async () => {
-        const accessToken = await shareContract(currentContractId);
+        const accessToken = await shareContract(currentContractId, isPublic);
         setShareLink(window.location.origin + "/share/" + accessToken);
         setIsShared(true);
     }
@@ -78,9 +80,21 @@ const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void 
                         </button>
                     </>
                 ) : (
-                    <button className="share-button" onClick={handleShare}>
-                        Generate Share Link
-                    </button>
+                    <>
+                        <label className="share-modal-checkbox">
+                            <input
+                                type="checkbox"
+                                checked={isPublic}
+                                onChange={(e) => setIsPublic(e.target.checked)}
+                                aria-label={'Public'}
+                            />
+                            <span className="checkbox-custom" aria-hidden="true" />
+                            <span className="checkbox-label">Public</span>
+                        </label>
+                        <button className="share-button" onClick={handleShare}>
+                            Generate Share Link
+                        </button>
+                    </>
                 )}
             </DialogActions>
         </Dialog>

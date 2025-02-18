@@ -82,10 +82,9 @@ const serverProvider = {
         const response = await axios.post(serverProvider.serverUrl + "/token/subscribe", { id });
         return response.data;
     },
-    shareContract: async (id: string) => {
+    shareContract: async (id: string, isPublic: boolean) => {
         serverProvider.setAuthentication();
-        console.log("shareContract", id);
-        const response = await axios.post(serverProvider.serverUrl + "/contract/share/" + id);
+        const response = await axios.post(serverProvider.serverUrl + "/contract/share", { id, isPublic });
         return response.data;
     },
     getSharedContract: async (accessToken: string) => {
