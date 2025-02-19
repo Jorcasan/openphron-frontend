@@ -1,38 +1,32 @@
-import { useState } from "react";
 import { Trash2, Plus, MenuIcon } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useState } from "react";
 
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "../../../../../components/ui/tooltip";
+} from "components/ui/tooltip";
 import {
   Sheet,
   SheetContent,
   SheetTitle,
   SheetTrigger,
-} from "../../../../../components/ui/sheet";
-import { Button } from "../../../../../components/ui/button";
-import { ScrollArea } from "../../../../../components/ui/scroll-area";
-import { Link } from "react-router-dom";
-import { Logo } from "../../../../../components/ui/logo";
-import useContracts from "../../../../hooks/contracts";
-import phronEyeSrc from "../../../../../assets/phron-eye.png";
-import { formatText } from "../../../../utils";
+} from "components/ui/sheet";
+import useContracts from "smartcontract-builder/hooks/contracts";
 import useContract from "smartcontract-builder/hooks/contract";
+import { formatText } from "smartcontract-builder/utils";
+import { ScrollArea } from "components/ui/scroll-area";
+import phronEyeSrc from "assets/phron-eye.png";
+import { Button } from "components/ui/button";
+import { Logo } from "components/ui/logo";
 
 const SideBar = () => {
   const { contractId, contracts, changeContract } = useContracts();
   const { deleteContract } = useContract();
 
   const [isOpen, setIsOpen] = useState(false);
-  const [isDeleteModalVisible, setDeleteModalVisible] = useState(false);
-
-  // const handleDeleteContract = async () => {
-  //   console.log("isDeleteModalVisible", isDeleteModalVisible)
-  //   setDeleteModalVisible(true);
-  // };
 
   return (
     <>

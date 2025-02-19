@@ -1,8 +1,8 @@
-import React, { useState, useRef, useEffect } from "react";
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide } from '@mui/material';
 import { TransitionProps } from "@mui/material/transitions";
+import React, { useState, useRef, useEffect } from "react";
 
-import useContract from "../../../../../../hooks/contract";
+import useContract from "smartcontract-builder/hooks/contract";
 import { copyToClipboard } from "utils";
 import './index.scss'
 

@@ -1,9 +1,9 @@
 import { useContext } from "react";
 import { useAccount } from "wagmi";
 
+import { ContractContext } from "smartcontract-builder/context";
 import { createNotification, showNotification } from "utils";
 import { useEthersSigner } from "utils/useSigner";
-import { ContractContext } from "../context";
 
 const useAuth = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;

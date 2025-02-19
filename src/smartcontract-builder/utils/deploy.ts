@@ -1,6 +1,6 @@
 import { ethers } from "ethers";
 
-import { validateParameters } from "./index";
+import { validateParameters } from "./";
 
 export const Deploy = async (constructorValues: any, abi: any, bytecode: any, signer: any): Promise<any> => {
     console.log("depolystart!")

@@ -1,5 +1,6 @@
-import './index.scss'
 import { useState, useRef, useEffect } from 'react';
+
+import './index.scss'
 
 interface RenameModalProps {
     onClose: () => void;
@@ -52,15 +53,15 @@ const RenameModal = ({ onClose, onRename, currentName }: RenameModalProps) => {
                             />
                         </div>
                         <div className="button-group">
-                            <button 
-                                type="button" 
+                            <button
+                                type="button"
                                 className="cancel-button"
                                 onClick={onClose}
                             >
                                 Cancel
                             </button>
-                            <button 
-                                type="submit" 
+                            <button
+                                type="submit"
                                 className="rename-button"
                                 disabled={!newName.trim() || newName.trim() === currentName}
                             >

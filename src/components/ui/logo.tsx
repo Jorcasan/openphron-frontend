@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import logoSrc from "../../assets/logo.png";
-import logoIconSrc from "../../assets/logo-icon.png";
+
+import logoIconSrc from "assets/logo-icon.png";
+import logoSrc from "assets/logo.png";
 
 export function Logo({ showOnlyHead = false }: { showOnlyHead?: boolean }) {
   return (

@@ -1,13 +1,13 @@
 import { useContext, useMemo } from "react";
 import { useAccount } from "wagmi";
 
+import serverProvider from "smartcontract-builder/service/server";
+import { ContractContext } from "smartcontract-builder/context";
 import { checkError, createNotification } from "utils";
-import serverProvider from "../service/server";
+import { tokenize } from "smartcontract-builder/utils";
 import useTypeWriterEffect from "./typewriter";
-import { ContractContext } from "../context";
 import useContracts from "./contracts";
 import useWorkflow from "./workflow";
-import { tokenize } from "../utils";
 import useCost from "./cost";
 
 const useContract = () => {

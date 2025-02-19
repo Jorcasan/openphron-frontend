@@ -6,9 +6,8 @@ export const checkError = (message: any, isCatchError: boolean = false) => {
         throw new Error(message.verifyError);
     }
     if (typeof message !== 'string') return false;
-    if (isCatchError && message.startsWith("Network")) {
+    if (isCatchError && message.startsWith("Network"))
         createNotification("warning", "Server error, please try again later!")
-    }
     if (message.startsWith("Request")) {
         createNotification("warning", "Server error, please try again later!");
         if (!isCatchError) throw new Error(message);
@@ -21,9 +20,8 @@ export const checkError = (message: any, isCatchError: boolean = false) => {
 }
 
 export const requestNotificationPermission = async () => {
-    if (Notification.permission !== "granted") {
+    if (Notification.permission !== "granted")
         await Notification.requestPermission();
-    }
 };
 
 export const showNotification = (title: string, message?: string) => {
@@ -58,8 +56,6 @@ export const createNotification = (type: string, message: string) => {
             break;
     }
 };
-
-// copy notification
 
 export const copyToClipboard = (text: string, setIsCopid: any, message?: string) => {
     try {

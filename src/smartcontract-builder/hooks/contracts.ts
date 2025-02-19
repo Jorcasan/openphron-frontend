@@ -1,6 +1,7 @@
 import { useContext } from "react";
-import { ContractContext } from "../context";
-import serverProvider from "../service/server";
+
+import serverProvider from "smartcontract-builder/service/server";
+import { ContractContext } from "smartcontract-builder/context";
 
 const useContracts = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;
