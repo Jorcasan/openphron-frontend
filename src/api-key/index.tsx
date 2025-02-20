@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import ApiCreationModal from 'api-key/components/createModal';
 import useAPIkey from 'api-key/hooks/apikey';
 import './index.scss';
+import { Button } from 'components/ui/button';
+import CodeModal from './components/codeModal';
 
 const quickstart_guide = `curl "http://localhost:9001/v1/models/mistral/updateData/?apiKey=yRAuH0Vb3PLrKk2l58AsdstNLZ58YD"
 -H 'Content-Type: application/json'        
@@ -22,7 +24,8 @@ const quickstart_guide = `curl "http://localhost:9001/v1/models/mistral/updateDa
 
 const ApiKey = () => {
     const { apiKeys, getAPIkeys, deleteAPIkey } = useAPIkey();
-    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isApiModalOpen, setIsApiModalOpen] = useState(false);
+    const [isCodeModalOpen, setIsCodeModalOpen] = useState(false);
     const [createdApiKey, setCreatedApiKey] = useState('');
 
     useEffect(() => {
@@ -32,12 +35,18 @@ const ApiKey = () => {
     return (
         <div className="api-key-container">
             <h1 className='api-key-title'>API Keys</h1>
-            <div className='quickstart-guide'>{quickstart_guide}</div>
-            <button className='api-creation-modal-btn' onClick={() => setIsModalOpen(true)}>
+            <div className='quickstart-guide'>
+                <h3>{quickstart_guide}</h3>
+                <Button variant={'outline'} onClick={() => setIsCodeModalOpen(true)}>
+                    How to use the API key?
+                </Button>
+            </div>
+            <Button variant={'default'} className='api-creation-modal-btn' onClick={() => setIsApiModalOpen(true)}>
                 <KeyOutlined fontSize='small' />
                 Create API key
-            </button>
-            <ApiCreationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} createdApiKey={createdApiKey} setCreatedApiKey={setCreatedApiKey} />
+            </Button>
+            <CodeModal isOpen={isCodeModalOpen} onClose={() => setIsCodeModalOpen(false)} title='How to use the API key' content={quickstart_guide} />
+            <ApiCreationModal isOpen={isApiModalOpen} onClose={() => setIsApiModalOpen(false)} createdApiKey={createdApiKey} setCreatedApiKey={setCreatedApiKey} />
             <div className="api-keys-list">
                 <h2>Your API keys are listed below. You can also view and manage your API keys here.</h2>
                 <div className="api-keys-table">
@@ -61,7 +70,7 @@ const ApiKey = () => {
                                         <td>{item.name}</td>
                                         <td
                                             className='api-key-text'
-                                            onClick={() => { setIsModalOpen(true); setCreatedApiKey(item.apiKey); }}
+                                            onClick={() => { setIsApiModalOpen(true); setCreatedApiKey(item.apiKey); }}
                                         >{item.apiKey.substring(0, 5)}...
                                             {item.apiKey.substring(item.apiKey.length - 5)}
                                         </td>

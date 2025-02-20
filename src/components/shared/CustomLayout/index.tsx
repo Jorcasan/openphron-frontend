@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Menu } from "lucide-react";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
@@ -17,6 +17,9 @@ import { saveAddress } from "utils/useSigner";
 import { navItems } from "constants/navItems";
 import { Logo } from "components/ui/logo";
 import useTimer from "utils/useTimer";
+import { Label } from "components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "components/ui/select";
+import { ContractContext } from "smartcontract-builder/context";
 
 const titles = {
   "/dashboard": "Dashboard",
@@ -35,6 +38,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const { address } = useAccount();
+  const { state, update } = useContext(ContractContext) as ContractContextValue ;
   const { isLoading, updateContracts } = useContracts();
   const { updateOracles, updateSomeOracle } = useOracles();
   const { updateQuestions } = useQuestions();
@@ -281,7 +285,7 @@ export default function DashboardLayout({
             </h2>
           </div>
           <div className="flex flex-col-reverse xl:flex-row gap-4 items-end w-full justify-end space-x-4">
-            {/* {address ? (
+            {address ? (
               <div className="w-full max-w-[180px]">
                 <Label className="font-bold">Select Chat Mode</Label>
                 <Select
@@ -299,7 +303,7 @@ export default function DashboardLayout({
                   </SelectContent>
                 </Select>
               </div>
-            ) : null} */}
+            ) : null}
             <ConnectButton />
           </div>
         </div>
