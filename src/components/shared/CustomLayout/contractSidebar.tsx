@@ -1,22 +1,23 @@
+import { Menu, MenuItem, IconButton, Checkbox } from "@mui/material";
+import { Edit, Delete, Share } from "@mui/icons-material";
+import { MoreVertical, Plus } from "lucide-react";
+import { purple } from "@mui/material/colors";
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { MoreVertical, Plus } from "lucide-react";
-import { Menu, MenuItem, IconButton } from "@mui/material";
-import { Edit, Delete, Share } from "@mui/icons-material";
 
 import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
-} from "../../../components/ui/tooltip";
-import { Button } from "../../../components/ui/button";
-import phronEyeSrc from "../../../assets/phron-eye.png";
-import { formatText } from "../../../smartcontract-builder/utils";
-import useContracts from "../../../smartcontract-builder/hooks/contracts";
-import DeleteModal from "../../../smartcontract-builder/pages/mainPage/component/sidebar/components/deleteModal/deleteModal";
-import ShareModal from "../../../smartcontract-builder/pages/mainPage/component/sidebar/components/shareModal";
-import useContract from "../../../smartcontract-builder/hooks/contract";
+  TooltipProvider,
+} from "components/ui/tooltip";
+import DeleteModal from "smartcontract-builder/pages/mainPage/component/sidebar/components/deleteModal/deleteModal";
+import ShareModal from "smartcontract-builder/pages/mainPage/component/sidebar/components/shareModal";
+import useContracts from "smartcontract-builder/hooks/contracts";
+import useContract from "smartcontract-builder/hooks/contract";
+import { formatText } from "smartcontract-builder/utils";
+import phronEyeSrc from "assets/phron-eye.png";
+import { Button } from "components/ui/button";
 
 function ContractSidebar() {
   const { contracts, contractId, changeContract } = useContracts();
@@ -188,6 +189,19 @@ function ContractSidebar() {
           Add New Contract
         </Link>
       </Button>
+      {/* <div className="mode-selection flex items-center mt-4">
+        <Checkbox id="mode-checkbox"
+          sx={{
+            color: purple[800],
+            '&.Mui-checked': {
+              color: purple[600],
+            },
+          }}
+          defaultChecked className="mode-selection-checkbox"
+          onChange={handleChatModeChange}
+        />
+        <label htmlFor="mode-checkbox" className="mode-selection-text cursor-pointer" >Common Mode</label>
+      </div> */}
     </div>
   );
 }

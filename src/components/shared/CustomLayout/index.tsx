@@ -222,7 +222,7 @@ export default function DashboardLayout({
           </>
         ) : null}
         {
-          isExpanded === true && pathname === "/contribute" ? (
+          isExpanded === true && (pathname === "/contribute" || pathname === "/apikey") ? (
             <>
               <hr />
               <ContributeSideBar />
