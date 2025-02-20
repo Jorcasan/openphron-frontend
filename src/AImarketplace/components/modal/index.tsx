@@ -18,7 +18,7 @@ const Modal = ({ isOpen, onClose, title, children }) => {
             {/* <DialogTrigger>Open</DialogTrigger> */}
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Subscribe this Oracle</DialogTitle>
+                    <DialogTitle>{title}</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-3">
                     {children}

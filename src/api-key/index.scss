@@ -14,12 +14,26 @@
     }
 
     .quickstart-guide {
-        background-color: #ccc;
-        padding: 20px;
-        border-radius: 10px;
-        font-size: 14px;
-        margin: 20px auto;
-        white-space: pre-wrap;
+
+        h3 {
+            background-color: #ccc;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 20px auto;
+            white-space: pre-wrap;
+        }
+
+        button {
+            float: right;
+
+            &:hover {
+                color: #ffffff;
+                cursor: pointer;
+                background-color: #43208d;
+            }
+        }
     }
 
     .api-creation-modal-btn {
@@ -66,7 +80,7 @@
 
                 th,
                 td {
-                    padding: 8px 20px; 
+                    padding: 8px 20px;
                     text-align: center;
                     min-width: 200px;
                     font-size: 0.9rem;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   Accordion,
@@ -25,6 +25,7 @@ const QuestionAnswer = ({ question, oracle }: any) => {
   const [ques, setQues] = useState<string>(question.question);
   const [isCopied, setIsCopied] = useState(false);
   const [isDisabled, setIsDisabled] = useState(true);
+  const [isChanged, setIsChanged] = useState(false);
 
   const handleUpdateQuestion = async () => {
     if (!signer) return;
@@ -36,7 +37,7 @@ const QuestionAnswer = ({ question, oracle }: any) => {
         question: ques,
         answer,
       };
-      await updateQuestion(data);
+      isChanged && await updateQuestion(data);
       setIsDisabled(true);
     } catch (error) {
       console.error("Error updating question:", error);
@@ -55,6 +56,14 @@ const QuestionAnswer = ({ question, oracle }: any) => {
     setOpenPanel(openPanel === panel ? null : panel);
     setIsDisabled(true);
   };
+
+  useEffect(() => {
+    if (ques !== question.question || answer !== question.answer) {
+      setIsChanged(true);
+    } else {
+      setIsChanged(false);
+    }
+  }, [ques, answer]);
 
   return (
     // <div className="accordion-container">
@@ -145,7 +154,9 @@ const QuestionAnswer = ({ question, oracle }: any) => {
           {oracle && oracle.owner === (signer && signer._address) && (
             <>
               {!isDisabled && (
-                <Button onClick={handleUpdateQuestion}>Update Question</Button>
+                <Button onClick={handleUpdateQuestion}>
+                  {isChanged ? "Update Question" : "Close"}
+                </Button>
               )}
             </>
           )}

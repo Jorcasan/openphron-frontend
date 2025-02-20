@@ -1,0 +1,33 @@
+ .code-modal {
+     padding: 10px;
+
+     .MuiDialog-paper {
+         max-height: 70%;
+         width: 80%;
+         max-width: 950px;
+     }
+
+     .modal-content {
+         height: 90%;
+
+         .title {
+             text-align: center;
+
+             .dark-mode-switch {
+                 float: right;
+             }
+         }
+
+         .copy-icon{
+            float: right;
+            cursor: pointer;
+         }
+
+         .code {
+             height: 500px;
+             margin-top: 10px;
+             overflow-y: scroll;
+
+         }
+     }
+ }
