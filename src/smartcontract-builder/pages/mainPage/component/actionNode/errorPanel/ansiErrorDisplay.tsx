@@ -116,7 +116,7 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
                         copied ? (
                             <Done className="copy-icon success" />
                         ) : (
-                            <Copy className="copy-icon" onClick={() => copyToClipboard(errors, setCopied)} />
+                            <Copy className="copy-icon" onClick={() => copyToClipboard(errors.message, setCopied)} />
                         )
                     }
 

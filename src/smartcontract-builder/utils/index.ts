@@ -1,10 +1,24 @@
 export function formatText(text: string): string {
     return text
-        .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
-        .replace(/__(.+?)__/g, '<i>$1</i>')
-        .replace(/\* (.+)/g, '<ul><li>$1</li></ul>')
-        .replace(/^\d+\. (.+)/gm, '<ol><li>$1</li></ol>')
-        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+        .replace(/\\\*/g, "&ast;") // Escape literal *
+        .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') // Bold (**text**)
+        .replace(/(^|[\s])\*(.+?)\*([\s.,!?]|$)/g, '$1<i>$2</i>$3') // Italic (*text*)
+        .replace(/^###### (.+)$/gm, '<h6>$1</h6>') // H6 (###### Title)
+        .replace(/^##### (.+)$/gm, '<h5>$1</h5>') // H5 (##### Title)
+        .replace(/^#### (.+)$/gm, '<h4>$1</h4>') // H4 (#### Title)
+        .replace(/^### (.+)$/gm, '<h3>$1</h3>') // H3 (### Title)
+        .replace(/^## (.+)$/gm, '<h2>$1</h2>') // H2 (## Title)
+        .replace(/^# (.+)$/gm, '<h1>$1</h1>') // H1 (# Title)
+        .replace(/(?:\n|^)\* (.+)/g, '<ul><li>$1</li></ul>') // Convert * item to unordered list
+        .replace(/(?:\n|^)    \* (.+)/g, '<ul><ul><li>$1</li></ul></ul>') // Handle nested bullet points
+        .replace(/<\/ul>\n<ul>/g, '') // Merge consecutive <ul> lists
+        .replace(/^\d+\. (.+)/gm, '<ol><li>$1</li></ol>') // Convert numbered list (1. item)
+        .replace(/<\/ol>\n<ol>/g, '') // Merge consecutive <ol> lists
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>') // Convert markdown links [text](url)
+        .replace(/`([^`]+)`/g, '<code>$1</code>') // Inline code (`code`)
+        .replace(/```([\s\S]+?)```/g, '<pre><code>$1</code></pre>') // Code blocks (```code```)
+        .replace(/"(.+?)"/g, '<b>$1</b>') // Bold text ("text")
+        .replace(/\n/g, '<br>'); // Convert newlines to <br> for better formatting
 }
 
 export const parseMessage = (message: string) => {

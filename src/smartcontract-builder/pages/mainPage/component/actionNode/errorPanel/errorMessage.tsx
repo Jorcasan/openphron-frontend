@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+import { cleanErrorMessage } from "smartcontract-builder/utils/deploy";
 import LoadingButton from "smartcontract-builder/components/buttons";
 import AnsiToHtml from "ansi-to-html";
 import "./errorMessage.scss";
@@ -79,7 +80,7 @@ const ErrorMessage = (props: ErrorMessageProps) => {
               onClick={() => setIsModalOpen(true)}
               className="error-details"
               dangerouslySetInnerHTML={{
-                __html: ansiToHtml.toHtml(errors?.message || ""),
+                __html: ansiToHtml.toHtml(cleanErrorMessage(errors) || ""),
               }}
             />
           )}

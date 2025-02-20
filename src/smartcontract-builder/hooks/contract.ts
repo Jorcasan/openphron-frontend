@@ -129,7 +129,8 @@ const useContract = () => {
       updateTypingMessage(
         _id,
         stepId,
-        isApprove ? 1 : currentMessages?.history.length
+        isApprove ? 1 : state.contracts[state.contractId].steps[stepId].history.length,
+        // isApprove ? 1 : currentMessages?.history.length
       );
 
       _addMessage(stepId, botResponse.responseMessage);
@@ -213,7 +214,6 @@ const useContract = () => {
       createNotification("error", "There are no messages in this step.");
       return;
     }
-
     update({
       stepId: id,
       isFinalStep: false,
@@ -245,7 +245,7 @@ const useContract = () => {
       let _id = state.contracts[id]._id;
       const result = await serverProvider.deleteContract(_id);
       checkError(result);
-      // update({ contractId: id > 0 ? id - 1 : 0 });
+      update({ contractId: Number(id) > 0 ? Number(id) - 1 : 0 });
       await updateContracts(address);
     } catch (error: any) {
       console.log("deleteContractError: ", error.message);
@@ -254,7 +254,6 @@ const useContract = () => {
 
   const compileContract = async (contractCode: string): Promise<any> => {
     try {
-      console.log("contractCode", contractCode);
       if (!contractCode) return null;
       let reply = await serverProvider.compileContract(contractCode);
       checkError(reply);

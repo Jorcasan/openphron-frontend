@@ -37,10 +37,6 @@ function DeployedContracts({ isDeployed }) {
     fetchContracts();
   }, [isDeployed]);
 
-  console.log("check build", deployedContracts);
-
-  console.log("DeployedContracts Component", deployedContracts);
-
   return (
     <>
       {deployedContracts.length > 0 && (

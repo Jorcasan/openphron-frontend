@@ -64,7 +64,6 @@ const useToDeployContract = () => {
       //   currentContract.id
       // );
 
-      console.log("deployedContracts", deployedContracts);
       if (!deployedContracts) {
         deployedContracts = await serverProvider.getDeployedContract(
           currentContract.id

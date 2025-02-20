@@ -75,19 +75,20 @@ export const getAllFunctionsInfo = (abi: any) => {
 }
 
 export const cleanErrorMessage = (error: any): string => {
-    if (error.form === 'compile') return error.message;
+    if (error.form !== 'test') return error.message;
     const lines = error?.message?.split("\n") || [];
+
     if (lines.length === 0) return "";
-    if (!lines.includes("PASS") || !lines.includes("FAIL")) return lines.join("\n");
-    while (!lines[0].startsWith("PASS") && !lines[0].startsWith("FAIL") && !lines[lines.length - 1].startsWith("Time:")) {
-        if (!lines[lines.length - 1].startsWith("Time:")) {
-            lines.pop();
+    if (error.message.includes("FAIL") || error.message.includes("PASS")) {
+        while ((!lines[0].startsWith("PASS") || !lines[0].startsWith("FAIL")) && !lines[lines.length - 1].startsWith("Time:")) {
+            if (!lines[lines.length - 1].startsWith("Time:")) {
+                lines.pop();
+            }
+            if (!lines[0].startsWith("PASS") && !lines[0].startsWith("FAIL")) {
+                lines.shift();
+            }
+            if (lines.length === 0) return error.message;
         }
-        if (lines.length === 0) return "";
-        if (!lines[0].startsWith("PASS") && !lines[0].startsWith("FAIL")) {
-            lines.shift();
-        }
-        if (lines.length === 0) return "";
     }
     return lines.join("\n");
 };

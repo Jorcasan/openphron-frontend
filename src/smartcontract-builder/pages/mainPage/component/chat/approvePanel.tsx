@@ -13,7 +13,7 @@ const ApprovePanel = () => {
   const [autoApproveTime, setAutoApproveTime] = useState(15);
 
   const isAvailableToApprove = useMemo(() => {
-    // if (!state.isLoading) return false;
+    if (state.isLoading) return false;
     if (!workflow) return false;
     if (currentMessages.history.length === 0) return false;
 

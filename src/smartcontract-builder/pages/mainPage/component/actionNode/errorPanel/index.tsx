@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 
 import { cleanErrorMessage } from 'smartcontract-builder/utils/deploy';
 import useContracts from 'smartcontract-builder/hooks/contracts';
@@ -26,10 +26,10 @@ function ErrorPanel(props: ErrorPanelProps) {
 
     useEffect(() => {
         const saveError = async () => {
-            if(errors.message!=""){
-                if(!errors?.message?.includes('PASS')) {
+            if (errors.message != "") {
+                if (!errors?.message?.includes('PASS')) {
                     console.log("saveError");
-                    const result = await serverProvider.saveError({contractId:currentContract._id, error:errors});
+                    const result = await serverProvider.saveError({ contractId: currentContract._id, error: errors });
                 }
             }
         }
