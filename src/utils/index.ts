@@ -72,6 +72,5 @@ export const copyToClipboard = (text: string, setIsCopid: any, message?: string)
     } catch (error) {
         createNotification("error", "Failed to copy text to clipboard!");
         return;
-
     }
 };

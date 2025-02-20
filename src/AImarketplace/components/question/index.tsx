@@ -8,6 +8,9 @@ import {
 } from "components/ui/accordion";
 import { capitalizeSentences } from "AImarketplace/utils";
 import useOracle from "AImarketplace/hooks/useOracle";
+import { Copy } from "lucide-react";
+import { copyToClipboard } from "utils";
+import { Input } from "components/ui/input";
 import { useEthersSigner } from "utils/useSigner";
 import { Textarea } from "components/ui/textarea";
 import { Button } from "components/ui/button";
@@ -19,6 +22,8 @@ const QuestionAnswer = ({ question, oracle }: any) => {
 
   const [openPanel, setOpenPanel] = useState<number | null>(null);
   const [answer, setAnswer] = useState<string>(question.answer);
+  const [ques, setQues] = useState<string>(question.question);
+  const [isCopied, setIsCopied] = useState(false);
   const [isDisabled, setIsDisabled] = useState(true);
 
   const handleUpdateQuestion = async () => {
@@ -28,7 +33,7 @@ const QuestionAnswer = ({ question, oracle }: any) => {
       const data = {
         id: question.id,
         oracleId: oracle.id,
-        question: question.question,
+        question: ques,
         answer,
       };
       await updateQuestion(data);
@@ -94,12 +99,22 @@ const QuestionAnswer = ({ question, oracle }: any) => {
         value="item-1"
         className="bg-gradient-to-r from-purple-100 to-blue-100 rounded-2xl shadow-md overflow-hidden"
       >
-        <AccordionTrigger
-          onCanPlay={() => togglePanel(1)}
-          className="px-6 py-4 text-left text-primary hover:text-purple-600 font-semibold"
-        >
-          {question.question}
-        </AccordionTrigger>
+        {
+          isDisabled ? (
+            <AccordionTrigger
+              onCanPlay={() => togglePanel(1)}
+              className="px-6 py-4 text-left text-primary hover:text-purple-600 font-semibold"
+            >
+              {ques}
+            </AccordionTrigger>
+          ) : (
+            <Input
+              value={ques}
+              onChange={(e) => setQues(e.target.value)}
+              className="answer border-gray-300 bg-white"
+            />
+          )
+        }
         <AccordionContent
           onDoubleClick={editOnlyOwner}
           className="cursor-pointer flex flex-col space-y-3 px-6 pb-4 text-black/70"
@@ -107,13 +122,24 @@ const QuestionAnswer = ({ question, oracle }: any) => {
           {isDisabled ? (
             <div className="answer div">{capitalizeSentences(answer)}</div>
           ) : (
-            <Textarea
-              disabled={isDisabled}
-              rows={5}
-              value={answer}
-              onChange={(e) => setAnswer(e.target.value)}
-              className="answer border-gray-300 bg-white"
-            />
+            <>
+              {
+                signer?._address === oracle.owner && (
+                  isCopied ? (
+                    <div className="text-green-500">Copied!</div>
+                  ) : (
+                    <Copy size={15} onClick={() => copyToClipboard(question.id, setIsCopied)} />
+                  )
+                )
+              }
+              <Textarea
+                disabled={isDisabled}
+                rows={5}
+                value={answer}
+                onChange={(e) => setAnswer(e.target.value)}
+                className="answer border-gray-300 bg-white"
+              />
+            </>
           )}
 
           {oracle && oracle.owner === (signer && signer._address) && (

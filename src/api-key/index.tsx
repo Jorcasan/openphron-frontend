@@ -6,11 +6,11 @@ import useAPIkey from 'api-key/hooks/apikey';
 import './index.scss';
 
 const quickstart_guide = `curl "http://localhost:9001/v1/models/mistral/updateData/?apiKey=yRAuH0Vb3PLrKk2l58AsdstNLZ58YD"
--H 'Content-Type: application/json' 
+-H 'Content-Type: application/json'        
+-H 'Authentication: YOUR_ADDRESS'
 -X POST 
 -d '{ 
-  "contents": [{ 
-    "address": "owner1",
+  "contents": [{
     "updateType": "question" // In addition this to, user can update data of other type,
     "description": // Question Update Case,
         "id": "1",

@@ -1,10 +1,9 @@
-import { useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import ContentViewer from "smartcontract-builder/components/contentViewer";
 import useTypeWriterEffect from "smartcontract-builder/hooks/typewriter";
 import { TypewriterEffect } from "components/shared/TypewriterEffect";
 import useContracts from "smartcontract-builder/hooks/contracts";
-import { ContractContext } from "smartcontract-builder/context";
 import useContract from "smartcontract-builder/hooks/contract";
 import ApprovePanel from "./approvePanel";
 import "./chathistory.scss";
@@ -53,21 +52,18 @@ const ChatMessage = ({
   isTypingMessage: boolean;
 }) => {
   const { cleanTypingMessage } = useTypeWriterEffect();
-  const { update } = useContext(ContractContext) as ContractContextValue;
+  const { setIsLoading, isLoading } = useContracts();
   const [isTyping, setIsTyping] = useState(false);
 
   useEffect(() => {
     if (isTypingMessage) {
-      update({ isLoading: true });
+      setIsLoading(true);
       setIsTyping(true);
       cleanTypingMessage();
-
-      setTimeout(() => {
-        setIsTyping(false);
-        update({ isLoading: false });
-      }, 5000);
+      console.log("typing...")
     }
-  }, [isTypingMessage]);
+    !isTyping && isLoading && setIsLoading(false);
+  }, [isTypingMessage, isTyping]);
 
   return (
     <div
@@ -78,7 +74,7 @@ const ChatMessage = ({
     >
       <div className="message-content px-4 py-1">
         {isTyping ? (
-          <TypewriterEffect text={message.content} speed={50} />
+          <TypewriterEffect text={message?.content} speed={50} setIsTyping={setIsTyping} />
         ) : (
           <ContentViewer content={message?.content} />
         )}

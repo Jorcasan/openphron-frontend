@@ -108,10 +108,14 @@ const serverProvider = {
   },
   getDeployedContract: async (id: any) => {
     serverProvider.setAuthentication();
-
     const response = await axios.get(
       serverProvider.serverUrl + `/contract/user/deployed/${id}`
     );
+    return response.data;
+  },
+  saveError: async (error: any) => {
+    serverProvider.setAuthentication();
+    const response = await axios.post(serverProvider.serverUrl + "/contract/save-error", error);
     return response.data;
   }
 };
