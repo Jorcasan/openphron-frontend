@@ -84,7 +84,7 @@ function DeployContract(props: any) {
 
   useEffect(() => {
     if (!isGenerated) return;
-    setTimeout(() => runTest(), 2000);
+    setTimeout(() => runTest(), 1000);
   }, [isGenerated])
 
   return (

@@ -40,27 +40,28 @@ const ChatHistory = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: b
           key={index}
           message={msg}
           isTypingMessage={index === newTypingMessageId}
+          isAvailableToShowMessage={isAvailableToShowMessage}
         />
       ))}
-      <ApprovePanel />
+      <ApprovePanel isAvailableToShowMessage={isAvailableToShowMessage} />
     </div>
   );
 };
 
-const ChatMessage = ({
-  message,
-  isTypingMessage,
-}: {
+interface ChatMessageProps {
   message: Message;
   isTypingMessage: boolean;
-}) => {
-  const { state } = useContext(ContractContext) as ContractContextValue;
+  isAvailableToShowMessage: boolean;
+}
+
+const ChatMessage = (props: ChatMessageProps) => {
+  const { message, isTypingMessage, isAvailableToShowMessage } = props;
   const { cleanTypingMessage } = useTypeWriterEffect();
   const { setIsLoading, isLoading } = useContracts();
   const [isTyping, setIsTyping] = useState(false);
 
   useEffect(() => {
-    if (isTypingMessage && state.chatMode !== 'Basic') {
+    if (isTypingMessage && isAvailableToShowMessage) {
       setIsLoading(true);
       setIsTyping(true);
       cleanTypingMessage();

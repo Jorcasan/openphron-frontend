@@ -4,13 +4,14 @@ import { Loader } from "lucide-react";
 import { ContractContext } from "smartcontract-builder/context";
 import useWorkflow from "smartcontract-builder/hooks/workflow";
 import useContract from "smartcontract-builder/hooks/contract";
+import Loading from "smartcontract-builder/components/loader";
 import { Button } from "components/ui/button";
 
-const ApprovePanel = () => {
+const ApprovePanel = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: boolean }) => {
   const { state } = useContext(ContractContext) as ContractContextValue;
   const { stepId, currentMessages, approve } = useContract();
   const { workflow } = useWorkflow();
-  
+
   const [autoApproveTime, setAutoApproveTime] = useState(15);
 
   const isAvailableToApprove = useMemo(() => {
@@ -24,7 +25,7 @@ const ApprovePanel = () => {
   }, [state.contracts, currentMessages, stepId, state.isLoading]);
 
   useEffect(() => {
-    setAutoApproveTime(() => (state.isLoading ? 100 : state.chatMode === 'Basic' ? 5 : 20));
+    setAutoApproveTime(() => (state.isLoading ? 100 : state.chatMode === 'Basic' ? 1 : 20));
   }, [stepId, state.isLoading]);
 
   useEffect(() => {
@@ -40,6 +41,7 @@ const ApprovePanel = () => {
   }, []);
 
   const isAutoApprovable = useMemo(() => {
+    if (!isAvailableToShowMessage) return true;
     if (state.isUserActive) return false;
     if (!workflow || workflow.assistors[stepId].isAuto === false) return false;
     if (state.isLoading) return false;
@@ -54,29 +56,32 @@ const ApprovePanel = () => {
 
   return (
     <div className="flex items-center justify-center mt-5">
-      {!isAvailableToApprove ? (
-        <></>
-      ) : isAutoApprovable === true ? (
-        <Button
-          size="lg"
-          className="approve-button w-fit"
-          onClick={() => approve()}
-          disabled={state.isLoading}
-        >
-          {state.isLoading ? <Loader className="animate-spin" /> : null}
-          Approve ({autoApproveTime})
-        </Button>
-      ) : (
-        <Button
-          size="lg"
-          className="approve-button w-fit"
-          onClick={() => approve()}
-          disabled={state.isLoading}
-        >
-          {state.isLoading ? <Loader className="animate-spin" /> : null}
-          Approve
-        </Button>
-      )}
+      {
+        !isAvailableToShowMessage ? <Loading /> :
+          !isAvailableToApprove ? (
+            <></>
+          ) : isAutoApprovable === true ? (
+            <Button
+              size="lg"
+              className="approve-button w-fit"
+              onClick={() => approve()}
+              disabled={state.isLoading}
+            >
+              {state.isLoading ? <Loader className="animate-spin" /> : null}
+              Approve ({autoApproveTime})
+            </Button>
+          ) : (
+            <Button
+              size="lg"
+              className="approve-button w-fit"
+              onClick={() => approve()}
+              disabled={state.isLoading}
+            >
+              {state.isLoading ? <Loader className="animate-spin" /> : null}
+              Approve
+            </Button>
+          )
+      }
     </div>
   );
 };
