@@ -59,7 +59,7 @@ const ApprovePanel = () => {
         <Button
           size="lg"
           className="approve-button w-fit"
-          onClick={approve}
+          onClick={() => approve()}
           disabled={state.isLoading}
         >
           {state.isLoading ? <Loader className="animate-spin" /> : null}
@@ -69,7 +69,7 @@ const ApprovePanel = () => {
         <Button
           size="lg"
           className="approve-button w-fit"
-          onClick={approve}
+          onClick={() => approve()}
           disabled={state.isLoading}
         >
           {state.isLoading ? <Loader className="animate-spin" /> : null}

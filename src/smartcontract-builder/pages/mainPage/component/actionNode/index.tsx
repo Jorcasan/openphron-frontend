@@ -10,7 +10,7 @@ import "./index.scss";
 
 function ActionNode() {
   const { contractCode, compileContract } = useContract();
-  const { setIsLoading } = useContracts();
+  const { setIsLoading, isLoading } = useContracts();
 
   const [abi, setAbi] = useState<any>(null);
   const [bytecode, setBytecode] = useState<string>("");

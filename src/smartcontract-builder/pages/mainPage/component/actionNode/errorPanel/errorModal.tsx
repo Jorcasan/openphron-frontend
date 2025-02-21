@@ -39,7 +39,7 @@ const ErrorModal = (props: ErrorModalProps) => {
         >
             <DialogContent className="error-content" tabIndex={-1} >
                 {isLoading ? (
-                    <ModalLoading isCompileError={isCompileError} isModifyLoading={isModifyLoading} />
+                    <ModalLoading errors={errors} isModifyLoading={isModifyLoading} />
                 ) : (
                     <>
                         <div className={`modal-header ${isCompileError ? 'compile-header' : 'test-header'}`}>
@@ -78,13 +78,9 @@ const ErrorModal = (props: ErrorModalProps) => {
     );
 }
 
-const ModalLoading = ({ isCompileError, isModifyLoading }: { isCompileError: boolean, isModifyLoading: boolean }) => {
-    const loadingText = isModifyLoading ? 'Modifying' : isCompileError ? 'Compiling' : 'Running Tests';
-    const loadingMessage = isModifyLoading
-        ? 'Please wait while we modify your contract...'
-        : isCompileError
-            ? 'Please wait while we compile your contract...'
-            : 'Please wait while we verify your contract...';
+const ModalLoading = ({ errors, isModifyLoading }: { errors: any, isModifyLoading: boolean }) => {
+    const loadingText = isModifyLoading ? 'Modifying' : (errors.form === 'compile' ? 'Compiling' : (!errors.message ? 'Generating' : 'Testing'));
+    const loadingMessage = `Please wait while we are ${loadingText.toLowerCase()} your ${errors.form === 'test' ? "test script" : "contract" }...`;
 
     return (
         <div className="loading-container" role="status" aria-live="polite">
