@@ -38,7 +38,6 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const { address } = useAccount();
-  const { state, update } = useContext(ContractContext) as ContractContextValue ;
   const { isLoading, updateContracts } = useContracts();
   const { updateOracles, updateSomeOracle } = useOracles();
   const { updateQuestions } = useQuestions();
@@ -47,6 +46,7 @@ export default function DashboardLayout({
   const { getSignature } = useAuth();
   const { timer } = useTimer(30);
   const { pathname } = useLocation();
+  const { state, update } = useContext(ContractContext) as ContractContextValue;
 
   const mainRef = useRef<HTMLDivElement>(null);
   const [isExpanded, setIsExpanded] = useState(true);

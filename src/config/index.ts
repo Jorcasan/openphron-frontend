@@ -44,7 +44,7 @@ import {
   hyperledgerBesu,
   phronAI,
   starknet,
-} from "../AImarketplace/blockchain/thirdweb-networks";
+} from "AImarketplace/blockchain/thirdweb-networks";
 
 export const config = {
   server: process.env.REACT_APP_SERVER_URL,
