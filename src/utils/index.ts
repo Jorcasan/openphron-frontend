@@ -12,6 +12,10 @@ export const checkError = (message: any, isCatchError: boolean = false) => {
         createNotification("warning", "Server error, please try again later!");
         if (!isCatchError) throw new Error(message);
     }
+    if (message.startsWith("TestScript")) {
+        createNotification("warning", "Test Script has not been generated yet., please try again later!");
+        if (!isCatchError) throw new Error(message);
+    }
     if (message === "You must subscribe tokens!" || message === "Not enough tokens!" || message === "Subscribe already finished!") {
         createNotification("warning", message);
         throw new Error(message);

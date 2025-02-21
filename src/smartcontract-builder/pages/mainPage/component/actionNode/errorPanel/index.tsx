@@ -13,11 +13,12 @@ interface ErrorPanelProps {
         message: string;
     };
     isModalOpen: boolean;
+    generateTestScript?: (message: string, stepId?: number, isTest?: boolean) => Promise<boolean>;
     setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 function ErrorPanel(props: ErrorPanelProps) {
-    const { errors, isModalOpen, setIsModalOpen } = props;
+    const { errors, isModalOpen, generateTestScript, setIsModalOpen } = props;
     const { currentContract, sendMessage, changeStepId } = useContract();
     const { setIsUserActive, isLoading } = useContracts();
 
@@ -34,21 +35,33 @@ function ErrorPanel(props: ErrorPanelProps) {
         }
         saveError();
     }, [errors]);
+
     const handleModify = async () => {
         try {
             if (!currentContract || isLoading) return;
+            console.log("modify...");
             setIsModifyLoading(true);
             const stepId = errors.form === 'compile' ? 2 : 3; //if compile error, go to step 2(reviewer), if test error, go to step 3(tester)
-            await sendMessage(currentContract._id, cleanErrorMessage(errors), stepId);
-            changeStepId(stepId);
+            const isTest = errors.form === 'test';
+
+            if (generateTestScript) {
+                await generateTestScript(cleanErrorMessage(errors), stepId, isTest);
+            } else {
+                await sendMessage(currentContract._id, cleanErrorMessage(errors), stepId);
+                changeStepId(stepId);
+            }
             setIsUserActive(false);
             setIsModifyLoading(false);
-            console.log("Modify");
+            console.log("modify end!")
         } catch (error: any) {
             console.error("Error modifying contract:", error.message);
-        } finally {
         }
     };
+
+    // useEffect(() => {
+    //     if(errors?.message?.includes('PASS')) return;
+    //     setTimeout(() => handleModify(), 5000)
+    // },[isModifyLoading])
 
     return (
         <>
@@ -60,7 +73,7 @@ function ErrorPanel(props: ErrorPanelProps) {
                 handleModify={handleModify}
                 isModifyLoading={isModifyLoading}
             />
-            {errors.message && (
+            {errors.message && !errors.message.includes('Running') && (
                 <ErrorMessage
                     errors={errors}
                     handleModify={handleModify}

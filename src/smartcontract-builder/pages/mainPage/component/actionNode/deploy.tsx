@@ -1,5 +1,5 @@
 import { Loader } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import useToDeployContract from "smartcontract-builder/hooks/deploy";
 import useContracts from "smartcontract-builder/hooks/contracts";
@@ -13,17 +13,18 @@ import ErrorPanel from "./errorPanel";
 
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setIsDeployed } = props;
-  const { testContract, addDeployedContract, currentContract } = useContract();
+  const { testContract, addDeployedContract, sendMessage, approve, currentContract } = useContract();
   const { isLoading, setIsLoading } = useContracts();
+  const { saveToLocalStorage } = useToDeployContract();
 
   const { signer, chainId } = useEthersSigner();
 
-  const { saveToLocalStorage } = useToDeployContract();
   const [constructorValues, setConstructorValues] = useState(
     Array(constructorInfo.length).fill("")
   );
   const [result, setResult] = useState<any>({ form: "test", message: "" });
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isGenerated, setIsGenerated] = useState(false);
 
   const handleInputChange = (index: number, value: string) => {
     const newValues = [...constructorValues];
@@ -44,8 +45,9 @@ function DeployContract(props: any) {
   };
 
   const runTest = async () => {
+    console.log("Running Tests...");
     try {
-      setResult({ form: "test", message: "" });
+      setResult({ form: "test", message: "Running tests..." });
       setIsLoading(true);
       setIsModalOpen(true);
       const _result = await testContract();
@@ -55,12 +57,35 @@ function DeployContract(props: any) {
         message: _result.success ? _result.output : _result.error,
       });
     } catch (error: any) {
-      setIsModalOpen(false);
       console.log("Test Error: ", error.message);
     } finally {
       setIsLoading(false);
+      setIsGenerated(false);
     }
   };
+
+  const generateTestScript = async (message: string, stepId?: number, isTest: boolean = true) => {
+    console.log("Generating TestScript...");
+    try {
+      setIsModalOpen(true);
+      const reply = await sendMessage(currentContract._id, message, stepId);
+      if (!reply) return false;
+      await approve(true);
+
+      setIsGenerated(true);
+      setIsModalOpen(false);
+      console.log("TestScript is generated!")
+      return true;
+    } catch (error: any) {
+      console.log("Test Error: ", error.message);
+      return false;
+    }
+  };
+
+  useEffect(() => {
+    if (!isGenerated) return;
+    setTimeout(() => runTest(), 2000);
+  }, [isGenerated])
 
   return (
     <div className="deploy-contract text-black">
@@ -83,14 +108,14 @@ function DeployContract(props: any) {
             ) : (
               <div className="flex flex-col items-end gap-1">
                 <Button
-                  onClick={runTest}
+                  onClick={() => !isGenerated ? generateTestScript("test") : runTest()}
                   variant="outline"
                   className="h-10"
                 >
                   <span className="button-icon">🧪</span>
-                  Test Contract
+                  {isGenerated ? "Run Tests" : "Generate TestScript"}
                 </Button>
-                <Badge variant="yellow" className="-mt-3 -mr-3">
+                <Badge variant="yellow" className="-mt-3 -mr-3"  >
                   Beta
                 </Badge>
               </div>
@@ -100,6 +125,7 @@ function DeployContract(props: any) {
         <ErrorPanel
           errors={result}
           isModalOpen={isModalOpen}
+          generateTestScript={generateTestScript}
           setIsModalOpen={setIsModalOpen}
         />
       </div>

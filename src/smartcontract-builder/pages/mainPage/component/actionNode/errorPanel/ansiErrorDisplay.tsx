@@ -54,13 +54,18 @@ const AnsiErrorDisplay = (props: AnsiErrorDisplayProps) => {
         };
     }, [errors, isTyping]);
 
+    // useEffect(() => {
+    //     if(!isComplete || errors?.message?.includes("PASS")) return;
+    //     setTimeout(() => handleModify(), 5000);
+    // },[isComplete]);
+
     useEffect(() => {
         if (outputRef.current) {
             outputRef.current.scrollTop = outputRef.current.scrollHeight;
         }
     }, [displayText]);
 
-    const htmlContent = ansiToHtml.toHtml(displayText);
+    const htmlContent = ansiToHtml.toHtml(displayText || "Results is not found!");
 
     return (
         <div className={`ansi-error-display ${className || ''}`}>

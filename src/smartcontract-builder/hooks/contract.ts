@@ -13,7 +13,7 @@ import useCost from "./cost";
 const useContract = () => {
   const { address } = useAccount();
   const { state, update } = useContext(ContractContext) as ContractContextValue;
-  const { updateContracts }: any = useContracts();
+  const { updateContracts, contracts }: any = useContracts();
   const { workflow } = useWorkflow();
   const { getToken, reduceToken } = useCost();
   const { updateTypingMessage } = useTypeWriterEffect();
@@ -129,7 +129,7 @@ const useContract = () => {
       updateTypingMessage(
         _id,
         stepId,
-        isApprove ? 1 : state.contracts[state.contractId].steps[stepId].history.length,
+        isApprove ? 1 : state.contracts[state.contractId].steps[stepId]?.history.length,
         // isApprove ? 1 : currentMessages?.history.length
       );
 
@@ -157,7 +157,8 @@ const useContract = () => {
     update({ contracts: [...state.contracts, contract] });
   };
 
-  const approve = async () => {
+  const approve = async (isTest: boolean = false) => {
+    console.log("approve");
     try {
       update({ isLoading: true });
 
@@ -165,21 +166,21 @@ const useContract = () => {
 
       checkError(result);
 
-      if (state.stepId === currentContract.steps.length - 1) {
-        update({ isFinalStep: true });
-        await updateContracts(address);
-        update({ isLoading: false });
-        return;
-      }
+      // if (state.stepId === currentContract.steps.length - 1) {
+      //   update({ isFinalStep: true });
+      //   await updateContracts(address);
+      //   update({ isLoading: false });
+      //   return;
+      // }
 
       const response = await sendMessage(
         currentContract._id,
         result,
-        state.stepId + 1,
+        isTest ? state.stepId : state.stepId + 1,
         true
       );
 
-      update({ stepId: state.stepId + 1 });
+      !isTest && update({ stepId: state.stepId + 1 });
       update({ isLoading: false, isUserActive: !response });
     } catch (error: any) {
       update({ isLoading: false, isUserActive: true });
