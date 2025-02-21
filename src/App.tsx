@@ -14,8 +14,8 @@ import CreateOracle from "AImarketplace/pages/createOracle";
 import DetailOracle from "AImarketplace/pages/detailOracle";
 import OracleContextProvider from "AImarketplace/context";
 import OracleList from "AImarketplace/pages/oracleLists";
-import ApikeyContextProvider from "./api-key/context";
-import ApiKey from "./api-key";
+import ApikeyContextProvider from "api-key/context";
+import ApiKey from "api-key";
 import "./App.css";
 
 const App: React.FC = () => {
@@ -39,7 +39,6 @@ const App: React.FC = () => {
               </Routes>
             </DashboardLayout>
           </Router>
-
         </ContractContextProvider>
       </OracleContextProvider>
     </ApikeyContextProvider>

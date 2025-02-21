@@ -1,8 +1,8 @@
 import { useAccount } from "wagmi";
 import { Contract } from "ethers";
 
+import serverProvider from "smartcontract-builder/service/server";
 import { useEthersSigner } from 'utils/useSigner'
-import serverProvider from "../service/server";
 import useContract from "./contract";
 
 const useToDeployContract = () => {

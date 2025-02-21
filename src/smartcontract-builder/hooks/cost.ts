@@ -1,8 +1,8 @@
 import { useContext } from 'react';
 
 import serverProvider from 'smartcontract-builder/service/server';
+import { ContractContext } from 'smartcontract-builder/context';
 import { useEthersSigner } from 'utils/useSigner';
-import { ContractContext } from '../context';
 import { showNotification } from 'utils';
 
 const useCost = () => {

@@ -5,7 +5,6 @@ import useContracts from 'smartcontract-builder/hooks/contracts';
 import useContract from 'smartcontract-builder/hooks/contract';
 import ErrorMessage from './errorMessage';
 import ErrorModal from './errorModal';
-import { useAccount } from 'wagmi';
 import serverProvider from 'smartcontract-builder/service/server';
 
 interface ErrorPanelProps {
