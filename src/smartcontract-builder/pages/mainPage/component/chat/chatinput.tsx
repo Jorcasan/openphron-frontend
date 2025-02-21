@@ -8,7 +8,7 @@ import useContract from "smartcontract-builder/hooks/contract";
 import { Textarea } from "components/ui/textarea";
 import "./chatinput.scss";
 
-const ChatInput = () => {
+const ChatInput = ({isAvailableToShowMessage}: {isAvailableToShowMessage: boolean}) => {
   const { state } = useContext(ContractContext) as ContractContextValue;
   const { currentContract, sendMessage } = useContract() as UseContractReturn;
   const { setIsUserActive } = useContracts();

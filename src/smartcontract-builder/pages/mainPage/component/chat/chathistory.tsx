@@ -1,17 +1,19 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import ContentViewer from "smartcontract-builder/components/contentViewer";
 import useTypeWriterEffect from "smartcontract-builder/hooks/typewriter";
 import { TypewriterEffect } from "components/shared/TypewriterEffect";
 import useContracts from "smartcontract-builder/hooks/contracts";
+import { ContractContext } from "smartcontract-builder/context";
 import useContract from "smartcontract-builder/hooks/contract";
 import ApprovePanel from "./approvePanel";
 import "./chathistory.scss";
 
-const ChatHistory: React.FC = () => {
+const ChatHistory = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: boolean }) => {
+  const { state } = useContext(ContractContext) as ContractContextValue;
   const { currentContract, currentMessages, stepId } = useContract();
-  const { contractId } = useContracts();
   const { newTypingMessage } = useTypeWriterEffect();
+  const { contractId } = useContracts();
 
   const contentRef = useRef<any>(null);
 
@@ -30,9 +32,10 @@ const ChatHistory: React.FC = () => {
     return newTypingMessage.index;
   }, [newTypingMessage, currentContract, stepId]);
 
+
   return (
     <div ref={contentRef} className="chat-history">
-      {currentMessages.history.map((msg: Message, index: number) => (
+      {isAvailableToShowMessage && currentMessages.history.map((msg: Message, index: number) => (
         <ChatMessage
           key={index}
           message={msg}
@@ -51,12 +54,13 @@ const ChatMessage = ({
   message: Message;
   isTypingMessage: boolean;
 }) => {
+  const { state } = useContext(ContractContext) as ContractContextValue;
   const { cleanTypingMessage } = useTypeWriterEffect();
   const { setIsLoading, isLoading } = useContracts();
   const [isTyping, setIsTyping] = useState(false);
 
   useEffect(() => {
-    if (isTypingMessage) {
+    if (isTypingMessage && state.chatMode !== 'Basic') {
       setIsLoading(true);
       setIsTyping(true);
       cleanTypingMessage();

@@ -10,6 +10,7 @@ const ApprovePanel = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;
   const { stepId, currentMessages, approve } = useContract();
   const { workflow } = useWorkflow();
+  
   const [autoApproveTime, setAutoApproveTime] = useState(15);
 
   const isAvailableToApprove = useMemo(() => {
@@ -23,7 +24,7 @@ const ApprovePanel = () => {
   }, [state.contracts, currentMessages, stepId, state.isLoading]);
 
   useEffect(() => {
-    setAutoApproveTime(() => (state.isLoading ? 100 : 20));
+    setAutoApproveTime(() => (state.isLoading ? 100 : state.chatMode === 'Basic' ? 5 : 20));
   }, [stepId, state.isLoading]);
 
   useEffect(() => {
