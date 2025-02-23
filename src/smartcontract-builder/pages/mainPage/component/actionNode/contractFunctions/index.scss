@@ -1,5 +1,6 @@
 .deployed-contracts {
     width: 100%;
+    max-height: 300px;
     background-color: #fff;
     padding: 10px;
     margin-right: -10%;
@@ -15,6 +16,8 @@
     }
 
     .deployed-contract-list {
+
+        height: 40%;
 
         .deployed-contract {
 
@@ -76,14 +79,14 @@
 
                     }
 
-                    .labels-inputs{
+                    .labels-inputs {
                         display: flex;
 
-                        .labels{
+                        .labels {
                             flex: 1;
                             margin-right: 10px;
 
-                            h4{
+                            h4 {
                                 width: 100%;
                                 margin: 13px 0 0 0;
                                 font-size: 0.9em;
@@ -93,12 +96,12 @@
 
                         }
 
-                        .inputs{
+                        .inputs {
                             flex: 1.5;
                             margin-left: 10px;
 
-                            input{
-                            font-size: 0.9em;
+                            input {
+                                font-size: 0.9em;
                             }
                         }
                     }

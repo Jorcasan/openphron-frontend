@@ -6,21 +6,7 @@ import useAPIkey from 'api-key/hooks/apikey';
 import './index.scss';
 import { Button } from 'components/ui/button';
 import CodeModal from './components/codeModal';
-
-const quickstart_guide = `curl "http://localhost:9001/v1/models/mistral/updateData/?apiKey=yRAuH0Vb3PLrKk2l58AsdstNLZ58YD"
--H 'Content-Type: application/json'        
--H 'Authentication: YOUR_ADDRESS'
--X POST 
--d '{ 
-  "contents": [{
-    "updateType": "question" // In addition this to, user can update data of other type,
-    "description": // Question Update Case,
-        "id": "1",
-        "oracleId": "1",
-        "question": "What is the capital of France?",
-        "answer": "Paris"
-        }] 
-   }'`;
+import { quickstart_guide } from './utils';
 
 const ApiKey = () => {
     const { apiKeys, getAPIkeys, deleteAPIkey } = useAPIkey();

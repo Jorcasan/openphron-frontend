@@ -8,7 +8,7 @@ import useContract from "smartcontract-builder/hooks/contract";
 import { Textarea } from "components/ui/textarea";
 import "./chatinput.scss";
 
-const ChatInput = ({isAvailableToShowMessage}: {isAvailableToShowMessage: boolean}) => {
+const ChatInput = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: boolean }) => {
   const { state } = useContext(ContractContext) as ContractContextValue;
   const { currentContract, sendMessage } = useContract() as UseContractReturn;
   const { setIsUserActive } = useContracts();
@@ -38,29 +38,35 @@ const ChatInput = ({isAvailableToShowMessage}: {isAvailableToShowMessage: boolea
   };
 
   return (
-    <div id="chat-input-container" className="chat-input-container">
-      <div className="flex flex-wrap items-end gap-2">
-        <div className="flex-grow">
-          <Textarea
-            className="chat-input rounded-[6px]  min-h-[80px] resize-none"
-            placeholder="Type your message here..."
-            value={userInput}
-            onChange={(e) => changeInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-          />
-        </div>
-        <div className="input-actions">
-          <LoadingButton
-            className="rounded-[6px] h-10 px-4"
-            disabled={state.isLoading || userInput.trim() === ""}
-            onClick={handleSendMessage}
-          >
-            {!state.isLoading && <Send className="w-4 h-4 mr-2" />}
-            Send
-          </LoadingButton>
-        </div>
-      </div>
-    </div>
+    <>
+      {
+        isAvailableToShowMessage && (
+          <div id="chat-input-container" className="chat-input-container">
+            <div className="flex flex-wrap items-end gap-2">
+              <div className="flex-grow">
+                <Textarea
+                  className="chat-input rounded-[6px]  min-h-[80px] resize-none"
+                  placeholder="Type your message here..."
+                  value={userInput}
+                  onChange={(e) => changeInput(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                />
+              </div>
+              <div className="input-actions">
+                <LoadingButton
+                  className="rounded-[6px] h-10 px-4"
+                  disabled={state.isLoading || userInput.trim() === ""}
+                  onClick={handleSendMessage}
+                >
+                  {!state.isLoading && <Send className="w-4 h-4 mr-2" />}
+                  Send
+                </LoadingButton>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </>
   );
 };
 

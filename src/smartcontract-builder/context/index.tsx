@@ -6,8 +6,8 @@ export const ContractContext = createContext<ContractContextValue | undefined>(
 
 const initState: ContractState = {
   address: "",
-  stepId: 0,
-  contractId: 0,
+  stepId: Number(localStorage.getItem("stepId") || 0),
+  contractId: Number(localStorage.getItem("contractId") || 0),
   contracts: [],
   workflows: [],
   sharedContract: null,
@@ -31,6 +31,12 @@ const ContractContextProvider: React.FC<{ children: ReactNode }> = ({
   const update = (newState: any) => {
     if (newState.chatMode) {
       localStorage.setItem("chatMode", newState.chatMode);
+    }
+    if (newState.contractId) {
+      localStorage.setItem("contractId", newState.contractId.toString());
+    }
+    if (newState.stepId) {
+      localStorage.setItem("stepId", newState.stepId.toString());
     }
     setState((prevState) => ({ ...prevState, ...newState }));
   };

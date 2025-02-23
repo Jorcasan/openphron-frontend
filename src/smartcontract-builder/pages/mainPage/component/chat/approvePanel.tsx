@@ -46,7 +46,7 @@ const ApprovePanel = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: 
     if (!workflow || workflow.assistors[stepId].isAuto === false) return false;
     if (state.isLoading) return false;
     return true;
-  }, [autoApproveTime, state.isUserActive, workflow, state.isLoading]);
+  }, [autoApproveTime, state.isUserActive, workflow, state.isLoading, isAvailableToShowMessage]);
 
   useEffect(() => {
     if (!isAutoApprovable) return;

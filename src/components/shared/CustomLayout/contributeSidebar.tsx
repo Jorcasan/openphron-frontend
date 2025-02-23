@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { KeyOutlined } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
@@ -12,11 +13,18 @@ import useOracle from "AImarketplace/hooks/useOracle";
 
 const ContributeSideBar = () => {
     const { address } = useAccount();
+    const navigator = useNavigate();
     const { changeOracleId, oracleId } = useOracle() as UseOracleReturn;
     const { oracles } = useOracles();
     const [flag, setFlag] = useState(0);
 
     const userOracles = oracles.filter((item) => item.owner === address);
+
+    const changeOracle = (id: string | null) => {
+        navigator('/contribute');
+        changeOracleId(id);
+    };
+
 
     useEffect(() => {
         if (userOracles.length > 0 && flag === 0) {
@@ -59,7 +67,7 @@ const ContributeSideBar = () => {
                                 }`}
                         >
                             <div
-                                onClick={() => changeOracleId(oracle.id)}
+                                onClick={() => changeOracle(oracle.id)}
                                 className={`overflow-hidden whitespace-nowrap text-ellipsis flex-grow cursor-pointer text-sm ${oracleId === userOracles[index].id ? "font-bold" : ""
                                     }`}
                             >
@@ -71,7 +79,7 @@ const ContributeSideBar = () => {
                     <p className="text-sm mt-3 opacity-70">No Oracles found</p>
                 )}
             </div>
-            <Button className="mt-auto" variant="outline" onClick={() => changeOracleId(null)} asChild>
+            <Button className="mt-auto" variant="outline" onClick={() => changeOracle(null)} asChild>
                 <Link to="/contribute">
                     <Plus className="mr-2 w-4 h-4" />
                     Add New Oracle
