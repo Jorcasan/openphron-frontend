@@ -20,7 +20,7 @@ interface ErrorPanelProps {
 function ErrorPanel(props: ErrorPanelProps) {
     const { errors, isModalOpen, generateTestScript, setIsModalOpen } = props;
     const { currentContract, sendMessage, changeStepId } = useContract();
-    const { setIsUserActive, isLoading } = useContracts();
+    const { setIsUserActive, setIsLoading, isLoading } = useContracts();
 
     const [isModifyLoading, setIsModifyLoading] = useState(false);
 
@@ -51,6 +51,7 @@ function ErrorPanel(props: ErrorPanelProps) {
                 changeStepId(stepId);
             }
             setIsUserActive(false);
+            setIsLoading(false);
             setIsModifyLoading(false);
             console.log("modify end!")
         } catch (error: any) {
