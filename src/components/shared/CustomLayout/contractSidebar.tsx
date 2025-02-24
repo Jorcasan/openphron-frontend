@@ -30,6 +30,15 @@ function ContractSidebar() {
   const [isShareModalVisible, setIsShareModalVisible] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    update({
+      contractId: 0,
+      // @ts-ignore
+      chatMode: contracts[0]?.workflowId,
+      isUserSelectedChatMode: true,
+    });
+  }, []);
+
   const handleMenuClick = (
     index: number,
     event: React.MouseEvent<HTMLElement>
@@ -78,6 +87,16 @@ function ContractSidebar() {
   //   });
   // }, [contracts]);
 
+  const onChangeContract = (contract: any, index: number) => {
+    console.log("contract", contract);
+    changeContract(index);
+    update({
+      contractId: index,
+      chatMode: contract?.workflowId,
+      isUserSelectedChatMode: true,
+    });
+  };
+
   return (
     <div
       id="agent-sidebar"
@@ -101,8 +120,9 @@ function ContractSidebar() {
           {contracts.map((contract, index) => (
             <div
               key={index}
-              className={`w-full flex justify-between text-center items-center py-0 px-1 rounded-lg transition-colors duration-200 ${contractId === index ? "bg-blue-100" : "hover:bg-gray-100"
-                }`}
+              variant={contractId === index ? "default" : "outline"}
+              onClick={() => onChangeContract(contract, index)}
+              className="w-full justify-between"
             >
               {editingIndex === index ? (
                 <input

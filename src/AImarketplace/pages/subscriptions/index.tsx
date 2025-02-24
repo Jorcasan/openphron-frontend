@@ -40,23 +40,23 @@ const Subscriptions = () => {
             A list of your subscription.
           </TableCaption>
           <TableHeader className="bg-primary/80">
-            <TableRow className="theme-gradient">
-              <TableHead className="font-light tracking-wider py-4 uppercase text-white rounded-tl-lg pl-6">
+            <TableRow className="theme-gradient text-[8px] md:text-sm">
+              <TableHead className="font-light tracking-wider py-1 md:py-4 uppercase text-white rounded-tl-lg pl-2 md:pl-6 text-center">
                 Number
               </TableHead>
-              <TableHead className="font-light tracking-wider py-4 uppercase text-white">
+              <TableHead className="font-light tracking-wider py-1 md:py-4 uppercase text-white text-center">
                 Oracle Id
               </TableHead>
-              <TableHead className="font-light tracking-wider py-4 uppercase text-white">
+              <TableHead className="font-light tracking-wider py-1 md:py-4 uppercase text-white text-center">
                 Oracle Name
               </TableHead>
-              <TableHead className="font-light tracking-wider py-4 uppercase text-white">
+              <TableHead className="font-light tracking-wider py-1 md:py-4 uppercase text-white text-center">
                 User Address
               </TableHead>
-              <TableHead className="font-light tracking-wider py-4 uppercase text-white">
+              <TableHead className="font-light tracking-wider py-1 md:py-4 uppercase text-white text-center">
                 User Contract Id
               </TableHead>
-              <TableHead className="font-light tracking-wider py-4 uppercase text-white rounded-tr-lg pr-6">
+              <TableHead className="font-light tracking-wider py-1 md:py-4 uppercase text-white rounded-tr-lg pr-2 md:pr-6 text-center">
                 Expire
               </TableHead>
             </TableRow>

@@ -42,7 +42,7 @@ const MainPage = () => {
   // }, []);
 
   return (
-    <div className="w-full">
+    <div className="w-full ">
       <ToTopButton />
       {/* {state.isLoading ? <Loader type={"normal"} /> : <></>} */}
       {upgradeModalVisible && (

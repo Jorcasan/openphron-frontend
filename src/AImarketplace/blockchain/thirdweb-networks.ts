@@ -14,7 +14,10 @@ export const phronAI: Chain = {
     public: { http: ["https://testnet.phron.ai"] },
   },
   blockExplorers: {
-    default: { name: "Phron Explorer", url: "https://explorer.testnet.phron.ai" },
+    default: {
+      name: "Phron Explorer",
+      url: "https://testnet.phronscan.io/",
+    },
   },
   testnet: true,
 };
@@ -33,7 +36,10 @@ export const arbitrumSepolia: Chain = {
     public: { http: ["https://arbitrum-sepolia.gateway.tenderly.co"] },
   },
   blockExplorers: {
-    default: { name: "Arbitrum Sepolia Explorer", url: "https://explorer.arbitrum-sepolia.com" },
+    default: {
+      name: "Arbitrum Sepolia Explorer",
+      url: "https://explorer.arbitrum-sepolia.com",
+    },
   },
   testnet: true,
 };
@@ -93,4 +99,23 @@ export const starknet: Chain = {
     default: { name: "StarkScan", url: "https://starkscan.co" },
   },
   testnet: true,
+};
+
+// Tron
+export const tron: Chain = {
+  id: 728126428, // Tron's chain ID
+  name: "Tron Mainnet",
+  nativeCurrency: {
+    decimals: 6,
+    name: "Tronix",
+    symbol: "TRX",
+  },
+  rpcUrls: {
+    default: { http: ["https://api.trongrid.io"] },
+    public: { http: ["https://api.trongrid.io"] },
+  },
+  blockExplorers: {
+    default: { name: "TronScan", url: "https://tronscan.org" },
+  },
+  testnet: false,
 };

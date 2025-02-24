@@ -20,7 +20,8 @@ const initState: ContractState = {
   total_token: 10000000000,
   isAuth: false,
   newTypingMessage: undefined,
-  chatMode: localStorage.getItem("chatMode") || "Basic",
+  chatMode: localStorage.getItem("chatMode") || "2",
+  isUserSelectedChatMode: false,
 };
 
 const ContractContextProvider: React.FC<{ children: ReactNode }> = ({
@@ -30,6 +31,7 @@ const ContractContextProvider: React.FC<{ children: ReactNode }> = ({
 
   const update = (newState: any) => {
     if (newState.chatMode) {
+      console.log("newState.chatMode", newState.chatMode);
       localStorage.setItem("chatMode", newState.chatMode);
     }
     if (newState.contractId) {

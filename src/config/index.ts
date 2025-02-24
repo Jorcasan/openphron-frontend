@@ -44,7 +44,8 @@ import {
   hyperledgerBesu,
   phronAI,
   starknet,
-} from "AImarketplace/blockchain/thirdweb-networks";
+  tron,
+} from "../AImarketplace/blockchain/thirdweb-networks";
 
 export const config = {
   server: process.env.REACT_APP_SERVER_URL,
@@ -52,20 +53,43 @@ export const config = {
 };
 
 export const wagmiConfig = getDefaultConfig({
-  appName: "My RainbowKit App",
-  projectId: "YOUR_PROJECT_ID",
+  appName: "test project",
+  projectId: "41b65669546aa8e1a8120e3e2c265386",
   chains: [
     mainnet,
     sepolia,
     arbitrum,
     arbitrumSepolia,
-    phronAI,
-    berachain,
-    berachainTestnet,
-    boba,
-    bobaSepolia,
-    aurora,
-    auroraTestnet,
+    { ...phronAI, iconUrl: "/images/chains/7744.png" },
+    {
+      ...berachain,
+      iconUrl: "/images/chains/80085.png",
+    },
+    {
+      ...berachainTestnet,
+      iconUrl: "/images/chains/80085.png",
+    },
+
+    {
+      ...tron,
+      iconUrl: "/images/chains/728126428.png",
+    },
+    {
+      ...boba,
+      iconUrl: "/images/chains/1705655850187.png",
+    },
+    {
+      ...bobaSepolia,
+      iconUrl: "/images/chains/1705655850187.png",
+    },
+    {
+      ...aurora,
+      iconUrl: "/images/chains/1313161554.png",
+    },
+    {
+      ...auroraTestnet,
+      iconUrl: "/images/chains/1313161554.png",
+    },
     avalanche,
     base,
     baseSepolia,
@@ -73,27 +97,69 @@ export const wagmiConfig = getDefaultConfig({
     // celo,
     cronos,
     cronosTestnet,
-    evmos,
-    evmosTestnet,
-    fantom,
-    fantomTestnet,
+    {
+      ...evmos,
+      iconUrl: "/images/chains/9001.png",
+    },
+    {
+      ...evmosTestnet,
+      iconUrl: "/images/chains/9001.png",
+    },
+    {
+      ...fantom,
+      iconUrl: "/images/chains/250.png",
+    },
+    {
+      ...fantomTestnet,
+      iconUrl: "/images/chains/250.png",
+    },
     gnosis,
-    gnosisChiado,
-    harmonyOne,
+    {
+      ...gnosisChiado,
+      iconUrl: "/images/chains/100.jpg",
+    },
+    {
+      ...harmonyOne,
+      iconUrl: "/images/chains/1666600000.png",
+    },
     hyperledgerBesu,
     klaytn,
-    metis,
-    moonbeam,
+    {
+      ...metis,
+      iconUrl: "/images/chains/1088.png",
+    },
+    {
+      ...moonbeam,
+      iconUrl: "/images/chains/1284.png",
+    },
     optimism,
-    polygonZkEvm,
+    {
+      ...polygonZkEvm,
+      iconUrl: "/images/chains/137.png",
+    },
     polygon,
-    starknet,
-    syscoin,
-    telos,
-    telosTestnet,
+    {
+      ...starknet,
+      iconUrl: "/images/chains/2345678.png",
+    },
+    {
+      ...syscoin,
+      iconUrl: "/images/chains/57.png",
+    },
+    {
+      ...telos,
+      iconUrl: "/images/chains/40.png",
+    },
+    {
+      ...telosTestnet,
+      iconUrl: "/images/chains/40.png",
+    },
     zksync,
-    zksyncSepoliaTestnet,
-    holesky
+    {
+      ...zksyncSepoliaTestnet,
+      iconUrl: "/images/chains/324.png",
+    },
+    holesky,
   ],
   // ssr: true, // If your dApp uses server side rendering (SSR)
 });

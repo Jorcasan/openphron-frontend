@@ -88,21 +88,23 @@ function DeployContract(props: any) {
   }, [isGenerated])
 
   return (
-    <div className="deploy-contract text-black">
-      <div className="deploy-panel">
-        <h2 className="deploy-title">Contract Ready to Deploy</h2>
+    <div className="deploy-contract py-[20px] md:p-[20px] text-black">
+      <div className="deploy-panel max-w-[325px] md:max-w-[500px]">
+        <h2 className="deploy-title text-lg md:text-[24px]">
+          Contract Ready to Deploy
+        </h2>
         <div className="deploy-content">
           <ConstructorInputs
             constructorInfo={constructorInfo}
             onInputChange={handleInputChange}
           />
-          <div className="button-group">
+          <div className="button-group flex-col md:flex-row md:mt-[40px]">
             <Button className="h-10" onClick={deploy}>
               <span className="button-icon">🚀</span>
               Deploy Contract
             </Button>
             {isLoading ? (
-              <Button className="testing-button" disabled>
+              <Button className="testing-button w-full" disabled>
                 <Loader className="button-icon animate-spin" size={18} />
               </Button>
             ) : (
@@ -110,13 +112,18 @@ function DeployContract(props: any) {
                 <Button
                   onClick={() => !isGenerated ? generateTestScript("test") : runTest()}
                   variant="outline"
-                  className="h-10"
+                  className="h-10 w-full"
+                  disabled
+                  // className="test-button"
                 >
                   <span className="button-icon">🧪</span>
                   {isGenerated ? "Run Tests" : "Generate TestScript"}
                 </Button>
-                <Badge variant="yellow" className="-mt-3 -mr-3"  >
-                  Beta
+                <Badge
+                  variant="yellow"
+                  className="-mt-3 -mr-3 z-10 select-none"
+                >
+                  Coming Soon
                 </Badge>
               </div>
             )}
