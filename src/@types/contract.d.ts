@@ -20,6 +20,7 @@ interface ContractState {
     index: number;
   };
   chatMode: string;
+  isUserSelectedChatMode?: boolean;
 }
 
 interface DeployedContract {

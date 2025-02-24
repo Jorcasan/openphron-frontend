@@ -22,7 +22,7 @@ function ErrorPanel(props: ErrorPanelProps) {
     const { currentContract, sendMessage, changeStepId } = useContract();
     const { setIsUserActive, setIsLoading, isLoading } = useContracts();
 
-    const [isModifyLoading, setIsModifyLoading] = useState(false);
+  const [isModifyLoading, setIsModifyLoading] = useState(false);
 
     useEffect(() => {
         const saveError = async () => {
@@ -86,4 +86,4 @@ function ErrorPanel(props: ErrorPanelProps) {
     );
 }
 
-export default ErrorPanel; 
+export default ErrorPanel;

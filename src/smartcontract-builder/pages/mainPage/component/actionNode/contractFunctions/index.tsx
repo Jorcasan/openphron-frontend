@@ -40,7 +40,7 @@ function DeployedContracts({ isDeployed }) {
   return (
     <>
       {deployedContracts.length > 0 && (
-        <div className="max-w-[500px] mx-auto deployed-contracts">
+        <div className="max-w-[330px] md:max-w-[500px] mx-auto deployed-contracts">
           <h2 className="mb-4 font-bold text-lg pt-2">Deployed Contract(s)</h2>
           <div className="deployed-contract-list">
             {deployedContracts.map((contract, index) => (
@@ -129,7 +129,7 @@ const EachContract = (props) => {
     //   )}
     // </div>
     <div className="deployed-contract">
-      <div className="flex mb-5 items-center gap-6 justify-center">
+      <div className="flex mb-5 items-center gap-2 md:gap-6 justify-center">
         {selectedContract ? (
           <KeyboardArrowDown
             className="icon cursor-pointer"
@@ -145,7 +145,7 @@ const EachContract = (props) => {
         <Button className="px-5" variant="outline" onClick={() => copyToClipboard(contractInStorage.address, setCopied, "Contract address is copied to clipboard")}>
           <span>
             Address: {contractInStorage.address.substring(0, 6)}...
-            {contractInStorage.address.substring(12, 20)}
+            {contractInStorage.address.substring(36, 42)}
           </span>
           {!copied ? (
             <span

@@ -1,14 +1,18 @@
+import React, { useContext, useEffect } from "react";
+import useCost from "../../hooks/cost";
+import WorkflowSteps from "./component/workFlowSteps";
+import UpgradeModal from "../mainPage/component/upgrade";
+import "./index.scss";
+import useAuth from "smartcontract-builder/hooks/auth";
+import { useNavigate } from "react-router-dom";
+import { ContractContext } from "../../../smartcontract-builder/context";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-
-import UpgradeModal from "smartcontract-builder/pages/mainPage/component/upgrade";
-import useCost from "smartcontract-builder/hooks/cost";
-import useAuth from "smartcontract-builder/hooks/auth";
-import WorkflowSteps from "./component/workFlowSteps";
 import "./index.scss";
 
 const Dashboard = () => {
   const { upgradeModalVisible, closeUpgradeModal } = useCost();
+  const { update } = useContext(ContractContext) as ContractContextValue;
   const { isAuth } = useAuth();
   const navigator = useNavigate();
 
@@ -16,6 +20,10 @@ const Dashboard = () => {
     if (!isAuth) {
       navigator("/");
     }
+    update({
+      chatMode: "2",
+      isUserSelectedChatMode: true,
+    });
   }, [isAuth]);
 
   return (
