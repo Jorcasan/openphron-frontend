@@ -10,8 +10,17 @@ const useContracts = () => {
     try {
       if (!state.isAuth) throw new Error("Please sign in!");
       const contracts = await serverProvider.getContracts();
-      update({ contracts: contracts });
-
+      // Only set chatMode if it hasn't been set yet or no user selection
+      if (!state.chatMode || !state.isUserSelectedChatMode) {
+        update({
+          contracts: contracts,
+          chatMode: contracts[0]?.workflowId,
+          isUserSelectedChatMode: false,
+        });
+      } else {
+        update({ contracts: contracts });
+      }
+      //update({ chatMode: contracts[0]?.workflowId });
     } catch (error: any) {
       update({ contracts: [] });
       console.log("updateContractsError: ", error.message);
@@ -19,7 +28,18 @@ const useContracts = () => {
   };
 
   const changeContract = (id: number) => {
-    update({ contractId: id, stepId: 0, isFinalStep: false, isLoading: false });
+    update({ contractId: id, stepId: 0, isFinalStep: false });
+
+    // const selectedContract = state.contracts.find(
+    //   (contract) => contract. === id
+    // );
+    update({
+      contractId: id,
+      stepId: 0,
+      isFinalStep: false,
+      //    chatMode: selectedContract?.workflowId,
+      isUserSelectedChatMode: false, // Reset the flag when contract is changed
+    });
   };
 
   const setIsUserActive = (bool: boolean) => {
@@ -39,6 +59,6 @@ const useContracts = () => {
     setIsUserActive,
     setIsLoading,
   };
-}
+};
 
 export default useContracts;

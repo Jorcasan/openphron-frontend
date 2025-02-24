@@ -1,6 +1,6 @@
+import { useContext, useState } from "react";
 import { Trash2, Plus, MenuIcon } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState } from "react";
 
 import {
   Tooltip,
@@ -21,9 +21,11 @@ import { ScrollArea } from "components/ui/scroll-area";
 import phronEyeSrc from "assets/phron-eye.png";
 import { Button } from "components/ui/button";
 import { Logo } from "components/ui/logo";
+import { ContractContext } from "smartcontract-builder/context";
 
 const SideBar = () => {
   const { contractId, contracts, changeContract } = useContracts();
+  const { state, update } = useContext(ContractContext) as ContractContextValue;
   const { deleteContract } = useContract();
 
   const [isOpen, setIsOpen] = useState(false);

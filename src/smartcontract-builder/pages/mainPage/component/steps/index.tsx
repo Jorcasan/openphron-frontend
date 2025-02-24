@@ -53,7 +53,7 @@ const Step = ({ step, index, }: { totalSteps: number; step: string; index: numbe
 
   return (
     <div
-      className="text-center flex flex-col items-center h-full w-full max-w-[160px]"
+      className="text-center flex flex-col items-center h-full w-full max-w-[120px]"
       onClick={() => changeStepId(index)}
     >
       <div
@@ -63,7 +63,7 @@ const Step = ({ step, index, }: { totalSteps: number; step: string; index: numbe
       >
         {isCompleted ? <CheckIcon className="w-4 h-4" /> : `0${stepNumber}`}
       </div>
-      <span className="text-[10px] sm:text-xs uppercase tracking-wider">
+      <span className="text-[6px] sm:text-[11px] uppercase tracking-wider">
         {step}
       </span>
     </div>
@@ -86,7 +86,7 @@ const FinalStep = ({ stepId }: { stepId: number }) => {
       >
         0{stepNumber}
       </div>
-      <span className="text-[10px] sm:text-xs uppercase tracking-wider">
+      <span className="text-[6px] sm:text-[11px] uppercase tracking-wider">
         result
       </span>
     </div>

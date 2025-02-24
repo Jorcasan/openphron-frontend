@@ -261,8 +261,9 @@ export default function DashboardLayout({
       )}
       <main
         ref={mainRef}
-        className={`${isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
-          } flex-1 bg-[#E5E5FF] dark:bg-gray-900`}
+        className={`${
+          isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
+        } flex-1 bg-[#E5E5FF] dark:bg-gray-900 overflow-x-hidden`}
       >
         <div
           className=" top-0 z-10 bg-[#E5E5FF] dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-start xl:items-center"
@@ -287,19 +288,21 @@ export default function DashboardLayout({
           <div className="flex flex-col-reverse xl:flex-row gap-4 items-end w-full justify-end space-x-4">
             {address ? (
               <div className="w-full max-w-[180px]">
-                <Label className="font-bold">Select Chat Mode</Label>
+                <Label className="font-bold hidden xl:block">
+                  Select Chat Mode
+                </Label>
                 <Select
                   value={state.chatMode}
                   onValueChange={(v) => {
-                    update({ chatMode: v });
+                    update({ chatMode: v, isUserSelectedChatMode: true });
                   }}
                 >
                   <SelectTrigger className="mt-1 bg-white rounded-xl">
                     <SelectValue placeholder="Mode" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Basic">Basic</SelectItem>
-                    <SelectItem value="Advance">Advance</SelectItem>
+                    <SelectItem value="2">Basic</SelectItem>
+                    <SelectItem value="3">Advance</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -323,7 +326,7 @@ export default function DashboardLayout({
           animate={{ x: 0 }}
           exit={{ x: "-100%" }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="fixed inset-y-0 left-0 w-64 bg-white dark:bg-gray-800 text-gray-800 dark:text-white border-r border-gray-200 dark:border-gray-700 flex flex-col z-20"
+          className="fixed inset-y-0 left-0 w-64 bg-white dark:bg-gray-800 text-gray-800 dark:text-white border-r border-gray-200 dark:border-gray-700 flex flex-col z-[51]"
         >
           {sidebarContent}
         </motion.div>
@@ -331,7 +334,7 @@ export default function DashboardLayout({
       {/* </AnimatePresence> */}
       {isMobile && isMobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-10"
+          className="fixed inset-0 bg-black bg-opacity-50 z-[50]"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
