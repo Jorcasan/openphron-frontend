@@ -20,13 +20,13 @@ interface ErrorPanelProps {
 function ErrorPanel(props: ErrorPanelProps) {
     const { errors, isModalOpen, generateTestScript, setIsModalOpen } = props;
     const { currentContract, sendMessage, changeStepId } = useContract();
-    const { setIsUserActive, isLoading } = useContracts();
+    const { setIsUserActive, setIsLoading, isLoading } = useContracts();
 
     const [isModifyLoading, setIsModifyLoading] = useState(false);
 
     useEffect(() => {
         const saveError = async () => {
-            if (errors.message != "") {
+            if (errors.message !== "") {
                 if (!errors?.message?.includes('PASS')) {
                     console.log("saveError");
                     const result = await serverProvider.saveError({ contractId: currentContract._id, error: errors });
@@ -51,6 +51,7 @@ function ErrorPanel(props: ErrorPanelProps) {
                 changeStepId(stepId);
             }
             setIsUserActive(false);
+            setIsLoading(false);
             setIsModifyLoading(false);
             console.log("modify end!")
         } catch (error: any) {
