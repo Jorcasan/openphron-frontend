@@ -10,6 +10,7 @@ interface ContractState {
   sharedContract: any;
   isLoading: boolean;
   isUserActive: boolean;
+  isApprove: boolean;
   isUpgradeModalVisible: boolean;
   someOracles: Oracle[];
   total_token: number;

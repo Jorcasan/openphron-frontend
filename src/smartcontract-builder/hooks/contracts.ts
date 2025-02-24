@@ -19,7 +19,7 @@ const useContracts = () => {
   };
 
   const changeContract = (id: number) => {
-    update({ contractId: id, stepId: 0, isFinalStep: false });
+    update({ contractId: id, stepId: 0, isFinalStep: false, isLoading: false });
   };
 
   const setIsUserActive = (bool: boolean) => {

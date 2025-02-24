@@ -14,6 +14,7 @@ const initState: ContractState = {
   workflowId: 0,
   isLoading: true,
   isUserActive: true,
+  isApprove: false,
   isFinalStep: false,
   isUpgradeModalVisible: false,
   someOracles: [],

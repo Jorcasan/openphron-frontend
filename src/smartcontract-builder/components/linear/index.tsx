@@ -26,7 +26,7 @@ function LinearDeterminate({ step }: { step: number }) {
     useEffect(() => {
         if (state.stepId > step) setProgress(100);
         if (state.stepId <= step) setProgress(0);
-        if (state.stepId === step && state.isLoading && step !== 3) {
+        if (state.stepId === step && state.isApprove && step !== 3) {
             const timer = setInterval(() => {
                 setProgress((oldProgress) => {
                     const diff = Math.random() * 10;
@@ -41,7 +41,7 @@ function LinearDeterminate({ step }: { step: number }) {
         if (step === 3) {
             setProgress(100 / results.length * resultsLength);
         }
-    }, [state.stepId, state.isLoading, state.chatMode, currentContract]);
+    }, [state.stepId, state.isApprove, state.chatMode, currentContract]);
 
     return (
         <Box sx={{ width: '100%', borderRadius: '10px' }}>

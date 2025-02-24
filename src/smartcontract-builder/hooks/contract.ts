@@ -93,12 +93,7 @@ const useContract = () => {
     }
   };
 
-  const sendMessage = async (
-    _id: string | undefined,
-    message: string,
-    _stepId?: number,
-    isApprove: boolean = false
-  ) => {
+  const sendMessage = async (_id: string | undefined, message: string, _stepId?: number, isApprove: boolean = false) => {
     try {
       if (!state.isAuth) {
         createNotification("error", "Please sign in!");
@@ -160,7 +155,7 @@ const useContract = () => {
   const approve = async (isTest: boolean = false) => {
     console.log("approve");
     try {
-      update({ isLoading: true });
+      update({ isLoading: true, isApprove: true });
 
       const result = await _saveResult();
 
@@ -181,7 +176,7 @@ const useContract = () => {
       );
 
       !isTest && update({ stepId: state.stepId + 1 });
-      update({ isLoading: false, isUserActive: !response });
+      update({ isLoading: false, isUserActive: !response, isApprove: false });
     } catch (error: any) {
       update({ isLoading: false, isUserActive: true });
       console.log("approveError: ", error.message);
