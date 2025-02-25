@@ -20,12 +20,12 @@ const ApprovePanel = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: 
     if (currentMessages.history.length === 0) return false;
 
     const assistor = workflow.assistors[stepId];
-    if (currentMessages.history.length >= assistor.minChatCount * 2)
+    if (currentMessages.history.length >= assistor?.minChatCount * 2 || 1)
       return true;
   }, [state.contracts, currentMessages, stepId, state.isLoading]);
 
   useEffect(() => {
-    setAutoApproveTime(() => (state.isLoading ? 100 : state.chatMode === '2' ? 1 : 20));
+    setAutoApproveTime(() => (state.isLoading ? 100 : !isAvailableToShowMessage ? 1 : 20));
   }, [stepId, state.isLoading, state.chatMode]);
 
   useEffect(() => {

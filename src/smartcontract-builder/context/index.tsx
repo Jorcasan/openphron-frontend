@@ -11,7 +11,7 @@ const initState: ContractState = {
   contracts: [],
   workflows: [],
   sharedContract: null,
-  workflowId: 2,
+  workflowId: Number(localStorage.getItem("chatMode") || 2),
   isLoading: true,
   isUserActive: true,
   isApprove: false,

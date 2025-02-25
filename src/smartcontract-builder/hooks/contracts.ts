@@ -14,13 +14,12 @@ const useContracts = () => {
       if (!state.chatMode || !state.isUserSelectedChatMode) {
         update({
           contracts: contracts,
-          chatMode: contracts[0]?.workflowId,
+          chatMode: localStorage.getItem("chatMode") || "2",
           isUserSelectedChatMode: false,
         });
       } else {
         update({ contracts: contracts });
       }
-      //update({ chatMode: contracts[0]?.workflowId });
     } catch (error: any) {
       update({ contracts: [] });
       console.log("updateContractsError: ", error.message);
