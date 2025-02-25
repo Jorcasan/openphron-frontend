@@ -300,8 +300,8 @@ export default function DashboardLayout({
                     <SelectValue placeholder="Mode" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Basic">Basic</SelectItem>
-                    <SelectItem value="Advance">Advance</SelectItem>
+                    <SelectItem value="2">Basic</SelectItem>
+                    <SelectItem value="3">Advance</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
