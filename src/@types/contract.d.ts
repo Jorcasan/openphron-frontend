@@ -41,6 +41,7 @@ interface ContractContextValue {
 interface Workflow {
   id: string;
   name: string;
+  disableMessage: boolean;
   assistors: Assistor[];
   parameters: any;
 }
@@ -56,6 +57,7 @@ interface Assistor {
 
 interface Contract {
   _id: string;
+  workflowId: number,
   name: string;
   steps: Step[];
 }

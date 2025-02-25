@@ -33,6 +33,7 @@ const useContract = () => {
   const results: any[] = useMemo(() => {
     if (!currentContract) return [];
     if (!workflow) return [];
+    if (currentContract.steps.length !== workflow.assistors.length) return []
     return currentContract.steps.map((step: Step, index: number) => ({
       name: workflow.assistors[index].name,
       content: step.result,
@@ -83,7 +84,8 @@ const useContract = () => {
 
       _addContract(contract);
       await getToken();
-      update({ contractId: state.contracts.length, stepId: 0 });
+      console.log("create: ", state.contracts.length, contract.workflowId)
+      update({ contractId: state.contracts.length, stepId: 0, workflowId: contract.workflowId });
       update({ isLoading: false });
       return contract;
     } catch (error: any) {
@@ -178,7 +180,7 @@ const useContract = () => {
       !isTest && update({ stepId: state.stepId + 1 });
       update({ isLoading: false, isUserActive: !response, isApprove: false });
     } catch (error: any) {
-      update({ isLoading: false, isUserActive: true });
+      update({ isLoading: false, isUserActive: true, isApprove: false });
       console.log("approveError: ", error.message);
     }
   };
@@ -206,10 +208,11 @@ const useContract = () => {
       createNotification("error", "No contract found.");
       return;
     }
-    if (id < 0 || currentContract.steps[id].history.length === 0) {
+    if (id < 0 || currentContract.steps[id]?.history.length === 0) {
       createNotification("error", "There are no messages in this step.");
       return;
     }
+    console.log("changeStepId: ", id);
     update({
       stepId: id,
       isFinalStep: false,

@@ -1,9 +1,8 @@
-import { Menu, MenuItem, IconButton, Checkbox } from "@mui/material";
-import { Edit, Delete, Share } from "@mui/icons-material";
-import { MoreVertical, Plus } from "lucide-react";
-import { purple } from "@mui/material/colors";
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
+import { Menu, MenuItem, IconButton } from "@mui/material";
+import { Edit, Delete, Share } from "@mui/icons-material";
+import { MoreVertical, Plus } from "lucide-react";
 
 import {
   Tooltip,
@@ -29,15 +28,6 @@ function ContractSidebar() {
   const [editingName, setEditingName] = useState("");
   const [isShareModalVisible, setIsShareModalVisible] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    update({
-      contractId: 0,
-      // @ts-ignore
-      chatMode: contracts[0]?.workflowId,
-      isUserSelectedChatMode: true,
-    });
-  }, []);
 
   const handleMenuClick = (
     index: number,
@@ -87,16 +77,6 @@ function ContractSidebar() {
   //   });
   // }, [contracts]);
 
-  const onChangeContract = (contract: any, index: number) => {
-    console.log("contract", contract);
-    changeContract(index);
-    update({
-      contractId: index,
-      chatMode: contract?.workflowId,
-      isUserSelectedChatMode: true,
-    });
-  };
-
   return (
     <div
       id="agent-sidebar"
@@ -120,9 +100,9 @@ function ContractSidebar() {
           {contracts.map((contract, index) => (
             <div
               key={index}
-              variant={contractId === index ? "default" : "outline"}
-              onClick={() => onChangeContract(contract, index)}
-              className="w-full justify-between"
+              // onClick={() => onChangeContract(contract, index)}
+              className={`w-full flex justify-between text-center items-center py-0 px-1 rounded-lg transition-colors duration-200 ${contractId === index ? "bg-blue-100" : "hover:bg-gray-100"
+                }`}
             >
               {editingIndex === index ? (
                 <input

@@ -14,7 +14,7 @@ const Chat = () => {
   const { stepId } = useContract();
 
   const isAvailableToShowMessage = useMemo(() => {
-    if (state.chatMode === "Basic" && state.stepId !== 0) return false;
+    if (workflow?.disableMessage && state.stepId !== 0) return false;
     return true;
   }, [state.stepId, state.chatMode])
 

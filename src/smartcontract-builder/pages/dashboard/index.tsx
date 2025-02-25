@@ -1,13 +1,11 @@
 import React, { useContext, useEffect } from "react";
-import useCost from "../../hooks/cost";
-import WorkflowSteps from "./component/workFlowSteps";
-import UpgradeModal from "../mainPage/component/upgrade";
-import "./index.scss";
-import useAuth from "smartcontract-builder/hooks/auth";
 import { useNavigate } from "react-router-dom";
+
 import { ContractContext } from "../../../smartcontract-builder/context";
-import { useNavigate } from "react-router-dom";
-import { useEffect } from "react";
+import UpgradeModal from "../mainPage/component/upgrade";
+import useAuth from "smartcontract-builder/hooks/auth";
+import WorkflowSteps from "./component/workFlowSteps";
+import useCost from "../../hooks/cost";
 import "./index.scss";
 
 const Dashboard = () => {
