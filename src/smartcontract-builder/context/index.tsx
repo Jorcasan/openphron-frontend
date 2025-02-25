@@ -20,7 +20,7 @@ const initState: ContractState = {
   total_token: 10000000000,
   isAuth: false,
   newTypingMessage: undefined,
-  chatMode: localStorage.getItem("chatMode") || "2",
+  chatMode: localStorage.getItem("chatMode") || "Basic",
   isUserSelectedChatMode: false,
 };
 

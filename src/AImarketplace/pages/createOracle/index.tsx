@@ -1,6 +1,7 @@
-import MainPanel from "./components/mainPan";
-import CreatePanel from "./components/createPanel";
 import useOracle from "AImarketplace/hooks/useOracle";
+import CreatePanel from "./components/createPanel";
+import { Sidebar } from "components/ui/sidebar";
+import MainPanel from "./components/mainPan";
 import "./index.scss";
 
 const CreateOracle = () => {
@@ -9,7 +10,7 @@ const CreateOracle = () => {
     <div className="w-full">
       <div className="max-w-[1120px] mx-auto mt-10">
         <div className="px-4 xl:px-0 flex flex-col md:flex-row gap-8 justify-center mx-auto pt-4">
-          <Sidebar setOracleId={setOracleId} />
+          {/* <Sidebar setOracleId={setOracleId} /> */}
           {/* <div className="w-full">
           </div> */}
           {oracleId === null ? <CreatePanel /> : <MainPanel oracle={oracle} />}

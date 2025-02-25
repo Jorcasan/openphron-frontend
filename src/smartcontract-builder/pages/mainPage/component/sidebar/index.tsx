@@ -116,7 +116,7 @@ const SideBar = () => {
           </div>
           <Button className="mt-auto" variant="outline" asChild>
             <Link to="/dashboard">
-              <Plus className="mr-2 w-4 h-4" />
+              <Plus className="mr-1 w-4 h-4" />
               Add New Contract
             </Link>
           </Button>

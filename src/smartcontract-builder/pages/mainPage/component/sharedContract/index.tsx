@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useEffect } from 'react';
 
+import UseButton from "./component/sharedContractHistory/useButton";
 import useContract from 'smartcontract-builder/hooks/contract';
 import SharedHistory from './component/sharedContractHistory';
 import ResultPage from '../result';
@@ -22,6 +23,7 @@ const ShareContract = () => {
     return (
         <div className="shared-container px-4 pb-4 md:px-32">
             <Steps />
+            <UseButton />
             {isFinalStep ? <ResultPage results={results} /> : <SharedHistory />}
         </div>
     );

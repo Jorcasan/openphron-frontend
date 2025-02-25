@@ -261,9 +261,8 @@ export default function DashboardLayout({
       )}
       <main
         ref={mainRef}
-        className={`${
-          isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
-        } flex-1 bg-[#E5E5FF] dark:bg-gray-900 overflow-x-hidden`}
+        className={`${isMobile ? "ml-0" : isExpanded ? "ml-[240px]" : "ml-[80px]"
+          } flex-1 bg-[#E5E5FF] dark:bg-gray-900 overflow-x-hidden`}
       >
         <div
           className=" top-0 z-10 bg-[#E5E5FF] dark:bg-gray-900 p-4 md:py-4 md:px-8 flex flex-col sm:flex-row justify-between sm:items-start xl:items-center"
@@ -301,8 +300,8 @@ export default function DashboardLayout({
                     <SelectValue placeholder="Mode" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="2">Basic</SelectItem>
-                    <SelectItem value="3">Advance</SelectItem>
+                    <SelectItem value="Basic">Basic</SelectItem>
+                    <SelectItem value="Advance">Advance</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

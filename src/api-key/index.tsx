@@ -1,4 +1,4 @@
-import { KeyOutlined, DeleteOutline } from '@mui/icons-material';
+import { KeyRound, Trash } from 'lucide-react'
 import { useEffect, useState } from 'react';
 
 import ApiCreationModal from 'api-key/components/createModal';
@@ -28,7 +28,7 @@ const ApiKey = () => {
                 </Button>
             </div>
             <Button variant={'default'} className='api-creation-modal-btn' onClick={() => setIsApiModalOpen(true)}>
-                <KeyOutlined fontSize='small' />
+                <KeyRound />
                 Create API key
             </Button>
             <CodeModal isOpen={isCodeModalOpen} onClose={() => setIsCodeModalOpen(false)} title='How to use the API key' content={quickstart_guide} />
@@ -63,7 +63,7 @@ const ApiKey = () => {
                                         <td>{item.createdAt}</td>
                                         <td>
                                             <button onClick={() => deleteAPIkey(item.apiKey)}>
-                                                <DeleteOutline fontSize='small' />
+                                                <Trash size={20} />
                                             </button>
                                         </td>
                                     </tr>

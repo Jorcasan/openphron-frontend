@@ -1,5 +1,5 @@
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide } from '@mui/material';
-import { CopyAll, Done, KeyOutlined } from '@mui/icons-material';
+import { Copy, CopyCheck, KeyRound } from 'lucide-react'
 import { TransitionProps } from "@mui/material/transitions";
 import React, { useEffect, useState } from 'react';
 
@@ -72,8 +72,8 @@ const ApiCreationModal = (props: ApiCreationModalProps) => {
         <button onClick={handleCreateAPIkey}
           className={apiName ? 'api-create-btn' : (!createdApiKey ? 'none' : 'api-create-btn')}
         >
-          {!createdApiKey ? <KeyOutlined /> : (isCopied ? <Done /> : <CopyAll />)}
-          {!createdApiKey ? "Create API key" : (isCopied ? "Copied API key" : "Copy API key")}
+          {!createdApiKey ? <KeyRound size={18} className='mr-1' /> : (isCopied ? <CopyCheck size={18} className='mr-1' /> : <Copy size={18} className='mr-1' />)}
+          {!createdApiKey ? "Create API key" : (isCopied ? "Copied" : "Copy")}
         </button>
       </DialogActions>
     </Dialog >

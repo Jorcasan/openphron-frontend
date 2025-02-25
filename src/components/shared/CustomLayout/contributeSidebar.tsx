@@ -1,15 +1,14 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { KeyOutlined } from "@mui/icons-material";
+import { KeyRound, Plus } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus } from "lucide-react";
 import { useAccount } from "wagmi";
 
-import { Button } from "../../../components/ui/button";
-import phronEyeSrc from "../../../assets/phron-eye.png";
 import useOracles from "AImarketplace/hooks/useOracles";
-import { styledString } from "AImarketplace/utils";
 import useOracle from "AImarketplace/hooks/useOracle";
+import { styledString } from "AImarketplace/utils";
+import phronEyeSrc from "assets/phron-eye.png";
+import { Button } from "components/ui/button";
 
 const ContributeSideBar = () => {
     const { address } = useAccount();
@@ -24,7 +23,6 @@ const ContributeSideBar = () => {
         navigator('/contribute');
         changeOracleId(id);
     };
-
 
     useEffect(() => {
         if (userOracles.length > 0 && flag === 0) {
@@ -54,7 +52,7 @@ const ContributeSideBar = () => {
             </div>
             <Button className="mt-4" variant="outline" asChild>
                 <Link to='/apikey'>
-                    <KeyOutlined className="mr-2 w-4 h-4" />
+                    <KeyRound className="w-4 h-4" />
                     Get API key
                 </Link>
             </Button>
@@ -81,7 +79,7 @@ const ContributeSideBar = () => {
             </div>
             <Button className="mt-auto" variant="outline" onClick={() => changeOracle(null)} asChild>
                 <Link to="/contribute">
-                    <Plus className="mr-2 w-4 h-4" />
+                    <Plus className="mr-1 w-4 h-4" />
                     Add New Oracle
                 </Link>
             </Button>

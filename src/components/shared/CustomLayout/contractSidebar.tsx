@@ -1,8 +1,7 @@
-import { Menu, MenuItem, IconButton, Checkbox } from "@mui/material";
+import { Menu, MenuItem, IconButton } from "@mui/material";
 import { Edit, Delete, Share } from "@mui/icons-material";
 import { MoreVertical, Plus } from "lucide-react";
-import { purple } from "@mui/material/colors";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
 
 import {
@@ -18,9 +17,11 @@ import useContract from "smartcontract-builder/hooks/contract";
 import { formatText } from "smartcontract-builder/utils";
 import phronEyeSrc from "assets/phron-eye.png";
 import { Button } from "components/ui/button";
+import { ContractContext } from "smartcontract-builder/context";
 
 function ContractSidebar() {
   const { contracts, contractId, changeContract } = useContracts();
+  const { update } = useContext(ContractContext) as ContractContextValue;
   const { renameContract } = useContract();
 
   const [isDeleteModalVisible, setDeleteModalVisible] = useState(false);
@@ -120,9 +121,10 @@ function ContractSidebar() {
           {contracts.map((contract, index) => (
             <div
               key={index}
-              variant={contractId === index ? "default" : "outline"}
-              onClick={() => onChangeContract(contract, index)}
-              className="w-full justify-between"
+              // variant={contractId === index ? "default" : "outline"}
+              // onClick={() => onChangeContract(contract, index)}
+              className={`w-full flex justify-between text-center items-center py-0 px-1 rounded-lg transition-colors duration-200 ${contractId === index ? "bg-blue-100" : "hover:bg-gray-100"
+                }`}
             >
               {editingIndex === index ? (
                 <input
@@ -205,7 +207,7 @@ function ContractSidebar() {
       </div>
       <Button className="mt-4" variant="outline" asChild>
         <Link to="/dashboard">
-          <Plus className="mr-2 w-4 h-4" />
+          <Plus className="mr-1 w-4 h-4" />
           Add New Contract
         </Link>
       </Button>

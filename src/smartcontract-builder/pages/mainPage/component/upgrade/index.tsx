@@ -1,21 +1,22 @@
 import {
-  Dialog,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  Grid,
-  Typography,
-  Box
+    CardContent,
+    CardHeader,
+    Typography,
+    Dialog,
+    Button,
+    Card,
+    Grid,
+    Box
 } from '@mui/material';
 import { WorkspacePremium, Rocket, Star } from '@mui/icons-material';
-import './index.scss';
-import useCost from '../../../../hooks/cost';
 
-const Plan = ({ title, price, features, icon, recommended,id }: any) => {
+import useCost from 'smartcontract-builder/hooks/cost';
+import './index.scss';
+
+const Plan = ({ title, price, features, icon, recommended, id }: any) => {
     const { subscribeToken } = useCost();
     return (
-        <Card 
+        <Card
             className={`upgrade-plan ${recommended ? 'recommended' : ''}`}
             raised={recommended}
         >
@@ -39,7 +40,7 @@ const Plan = ({ title, price, features, icon, recommended,id }: any) => {
                         <li key={index}>{feature}</li>
                     ))}
                 </ul>
-                <Button 
+                <Button
                     variant={recommended ? 'contained' : 'outlined'}
                     onClick={() => subscribeToken(id)}
                     fullWidth
@@ -63,7 +64,7 @@ const UpgradeModal = ({ visible, onClose }: any) => {
                 'Email support',
                 'Basic analytics'
             ],
-            id:1
+            id: 1
         },
         {
             title: 'Pro',
@@ -77,7 +78,7 @@ const UpgradeModal = ({ visible, onClose }: any) => {
                 'Advanced analytics',
                 'Custom branding'
             ],
-            id:2
+            id: 2
         },
         {
             title: 'Enterprise',
@@ -90,7 +91,7 @@ const UpgradeModal = ({ visible, onClose }: any) => {
                 'SLA guarantee',
                 'Team collaboration'
             ],
-            id:3
+            id: 3
         }
     ];
 

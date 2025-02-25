@@ -1,6 +1,5 @@
-import React, { useState } from "react";
-import { Copy } from "lucide-react";
-import { Done } from "@mui/icons-material";
+import { useState } from "react";
+import { Copy, CopyCheck } from "lucide-react";
 import { Button, Dialog, DialogContent, DialogTitle, Switch } from "@mui/material";
 
 import { coldarkDark, vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
@@ -36,7 +35,7 @@ const CodeModal = (props: CodeModalProps) => {
                     {isNodeJs ? 'TS' : 'JS'}
                 </Button>
                 {
-                    isCopied ? <Done className="copy-icon" /> : <Copy onClick={() => copyToClipboard(code, setIsCopied, "Code copied to clipboard!")} className="copy-icon" />
+                    isCopied ? <CopyCheck className="copy-icon" size={18} /> : <Copy size={18} onClick={() => copyToClipboard(code, setIsCopied, "Code copied to clipboard!")} className="copy-icon" />
                 }
                 <div className="code" >
                     <SyntaxHighlighter language="javascript" style={darkMode ? coldarkDark : oneLight}>
