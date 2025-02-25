@@ -22,7 +22,7 @@ const initState: ContractState = {
   isAuth: false,
   newTypingMessage: undefined,
   chatMode: localStorage.getItem("chatMode") || "2",
-  isUserSelectedChatMode: true,
+  isUserSelectedChatMode: false,
 };
 
 const ContractContextProvider: React.FC<{ children: ReactNode }> = ({
