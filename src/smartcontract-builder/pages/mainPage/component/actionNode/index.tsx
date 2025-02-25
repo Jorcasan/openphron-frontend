@@ -9,7 +9,7 @@ import ErrorPanel from "./errorPanel";
 import "./index.scss";
 
 function ActionNode() {
-  const { contractCode, compileContract } = useContract();
+  const { compileContract } = useContract();
   const { setIsLoading, isLoading } = useContracts();
 
   const [abi, setAbi] = useState<any>(null);
@@ -21,10 +21,11 @@ function ActionNode() {
 
   const compile = async () => {
     try {
+      console.log("compile...");
       setError({ form: "compile", message: "" });
       setIsModalOpen(true);
       setIsLoading(true);
-      const result = await compileContract(contractCode);
+      const result = await compileContract();
 
       if (!result) throw new Error("Server Error!");
       if (result.error) {
@@ -43,6 +44,7 @@ function ActionNode() {
       setIsModalOpen(false);
     } finally {
       setIsLoading(false);
+      console.log("compile finished!");
     }
   };
 

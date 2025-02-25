@@ -51,12 +51,12 @@ const useContract = () => {
   // }, [results]);
 
   const contractCode: string = useMemo(() => {
-    if (!reviewerStepId || results[reviewerStepId]) return "";
+    if (!reviewerStepId || !results[reviewerStepId]) return "";
     return results[reviewerStepId].content;
   }, [results]);
 
   const testCode: string = useMemo(() => {
-    if (!reviewerStepId || results[reviewerStepId + 1]) return "";
+    if (!reviewerStepId || !results[reviewerStepId + 1]) return "";
     return results[reviewerStepId].content;
   }, [results]);
 
@@ -252,9 +252,9 @@ const useContract = () => {
     }
   };
 
-  const compileContract = async (contractCode: string): Promise<any> => {
+  const compileContract = async (): Promise<any> => {
     try {
-      if (!contractCode) return null;
+      if (!contractCode) throw new Error("ContracctCode is wrong!");
       let reply = await serverProvider.compileContract(contractCode);
       checkError(reply);
       return reply;

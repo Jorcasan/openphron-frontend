@@ -30,7 +30,7 @@ export const TypewriterEffect: React.FC<TypewriterEffectProps> = ({
 
   useEffect(() => {
     let currentIndex = 0;
-    let chunkSize = 5;
+    let chunkSize = 10;
     let nextIndex = Math.min(Math.floor(Math.random() * chunkSize) + 1, words.length - currentIndex);
     const intervalId = setInterval(() => {
       if (currentIndex < words.length - 1) {

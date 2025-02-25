@@ -41,7 +41,7 @@ function LinearDeterminate({ step }: { step: number }) {
                 clearInterval(timer);
             };
         }
-        if (step === workflow.assistors.length - 1 && state.isApprove) {
+        if (step === workflow.assistors.length - 1) {
             setProgress(100 / results.length * resultsLength);
         }
     }, [state.stepId, state.isApprove, state.chatMode, currentContract]);
