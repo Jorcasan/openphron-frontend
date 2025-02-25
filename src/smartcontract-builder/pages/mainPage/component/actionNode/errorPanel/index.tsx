@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 
 import { cleanErrorMessage } from 'smartcontract-builder/utils/deploy';
+import serverProvider from 'smartcontract-builder/service/server';
 import useContracts from 'smartcontract-builder/hooks/contracts';
+import useWorkflow from 'smartcontract-builder/hooks/workflow';
 import useContract from 'smartcontract-builder/hooks/contract';
 import ErrorMessage from './errorMessage';
 import ErrorModal from './errorModal';
-import serverProvider from 'smartcontract-builder/service/server';
 
 interface ErrorPanelProps {
     errors: {
@@ -21,8 +22,9 @@ function ErrorPanel(props: ErrorPanelProps) {
     const { errors, isModalOpen, generateTestScript, setIsModalOpen } = props;
     const { currentContract, sendMessage, changeStepId } = useContract();
     const { setIsUserActive, setIsLoading, isLoading } = useContracts();
+    const { workflow } = useWorkflow();
 
-  const [isModifyLoading, setIsModifyLoading] = useState(false);
+    const [isModifyLoading, setIsModifyLoading] = useState(false);
 
     useEffect(() => {
         const saveError = async () => {
@@ -38,10 +40,12 @@ function ErrorPanel(props: ErrorPanelProps) {
 
     const handleModify = async () => {
         try {
-            if (!currentContract || isLoading) return;
+            if (!currentContract || isLoading || !workflow) return;
+
             console.log("modify...");
             setIsModifyLoading(true);
-            const stepId = errors.form === 'compile' ? 2 : 3; //if compile error, go to step 2(reviewer), if test error, go to step 3(tester)
+            const reviewerStepId = workflow?.assistors.findIndex(step => step.name === 'reviewer');
+            const stepId = errors.form === 'compile' ? reviewerStepId : reviewerStepId + 1; //if compile error, go to step 2(reviewer), if test error, go to step 3(tester)
             const isTest = errors.form === 'test';
 
             if (generateTestScript) {

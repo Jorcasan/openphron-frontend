@@ -40,6 +40,7 @@ const useContract = () => {
     }));
   }, [currentContract, workflow]);
 
+  const reviewerStepId = workflow?.assistors.findIndex((assist: any) => assist.name === "reviewer");
   // const contractCode: string = useMemo(() => {
   //   if (!workflow) return "";
   //   if (!workflow.parameters) return "";
@@ -50,13 +51,13 @@ const useContract = () => {
   // }, [results]);
 
   const contractCode: string = useMemo(() => {
-    if (results.length < 3) return "";
-    return results[2].content;
+    if (!reviewerStepId || results[reviewerStepId]) return "";
+    return results[reviewerStepId].content;
   }, [results]);
 
   const testCode: string = useMemo(() => {
-    if (results.length < 4) return "";
-    return results[3].content;
+    if (!reviewerStepId || results[reviewerStepId + 1]) return "";
+    return results[reviewerStepId].content;
   }, [results]);
 
   // const testCode: string = useMemo(() => {
