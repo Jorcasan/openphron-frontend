@@ -10,6 +10,7 @@ interface ContractState {
   sharedContract: any;
   isLoading: boolean;
   isUserActive: boolean;
+  isApprove: boolean;
   isUpgradeModalVisible: boolean;
   someOracles: Oracle[];
   total_token: number;
@@ -40,6 +41,7 @@ interface ContractContextValue {
 interface Workflow {
   id: string;
   name: string;
+  disableMessage: boolean;
   assistors: Assistor[];
   parameters: any;
 }
@@ -55,6 +57,7 @@ interface Assistor {
 
 interface Contract {
   _id: string;
+  workflowId: number,
   name: string;
   steps: Step[];
 }

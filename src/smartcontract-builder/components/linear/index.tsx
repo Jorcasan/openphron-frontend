@@ -1,14 +1,16 @@
 import React, { useContext, useEffect, useMemo, useState } from 'react';
-import Box from '@mui/material/Box';
+import { blue, green, purple, red } from '@mui/material/colors';
 import LinearProgress from '@mui/material/LinearProgress';
+import Box from '@mui/material/Box';
 
 import { ContractContext } from 'smartcontract-builder/context';
 import useContract from 'smartcontract-builder/hooks/contract';
-import { blue, green, purple, red } from '@mui/material/colors';
+import useWorkflow from 'smartcontract-builder/hooks/workflow';
 
 function LinearDeterminate({ step }: { step: number }) {
     const { state } = useContext(ContractContext) as ContractContextValue;
     const { results, currentContract } = useContract();
+    const { workflow } = useWorkflow();
     const [progress, setProgress] = useState(0);
 
     const resultsLength = useMemo(() => {
@@ -24,9 +26,10 @@ function LinearDeterminate({ step }: { step: number }) {
     }, [progress])
 
     useEffect(() => {
+        if (!workflow || workflow.assistors.length === 0) return;
         if (state.stepId > step) setProgress(100);
         if (state.stepId <= step) setProgress(0);
-        if (state.stepId === step && state.isLoading && step !== 3) {
+        if (state.stepId === step && state.isApprove && step !== workflow.assistors.length - 1) {
             const timer = setInterval(() => {
                 setProgress((oldProgress) => {
                     const diff = Math.random() * 10;
@@ -38,10 +41,10 @@ function LinearDeterminate({ step }: { step: number }) {
                 clearInterval(timer);
             };
         }
-        if (step === 3) {
+        if (step === workflow.assistors.length - 1 && state.isApprove) {
             setProgress(100 / results.length * resultsLength);
         }
-    }, [state.stepId, state.isLoading, state.chatMode, currentContract]);
+    }, [state.stepId, state.isApprove, state.chatMode, currentContract]);
 
     return (
         <Box sx={{ width: '100%', borderRadius: '10px' }}>

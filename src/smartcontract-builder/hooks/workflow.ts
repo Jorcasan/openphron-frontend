@@ -6,6 +6,11 @@ import { ContractContext } from "smartcontract-builder/context";
 const useWorkflow = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
 
+    const workflow = useMemo<Workflow | undefined>(() => {
+        if (state.workflows.length === 0) return undefined;
+        return state.workflows.find((workflow: Workflow) => workflow.id === state.workflowId.toString());
+    }, [state.workflowId, state.workflows]);
+
     const updateWorkflow = async () => {
         try {
             if (!state.isAuth) throw new Error("Please sign in!");
@@ -17,12 +22,15 @@ const useWorkflow = () => {
         }
     };
 
-    const workflow = useMemo<Workflow | undefined>(() => {
-        if (state.workflows.length === 0) return undefined;
-        return state.workflows[state.workflowId];
-    }, [state.workflowId, state.workflows]);
+    const changeWorkFlowId = (id: number) => {
+        update({ workflowId: id });
+    };
 
-    return { workflow, updateWorkflow };
+    return {
+        workflow,
+        updateWorkflow,
+        changeWorkFlowId,
+    };
 };
 
 export default useWorkflow;

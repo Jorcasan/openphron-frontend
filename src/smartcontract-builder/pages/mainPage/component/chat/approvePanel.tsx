@@ -26,7 +26,7 @@ const ApprovePanel = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: 
 
   useEffect(() => {
     setAutoApproveTime(() => (state.isLoading ? 100 : state.chatMode === '2' ? 1 : 20));
-  }, [stepId, state.isLoading]);
+  }, [stepId, state.isLoading, state.chatMode]);
 
   useEffect(() => {
     const interval = setInterval(() => {

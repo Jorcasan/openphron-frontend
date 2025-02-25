@@ -11,9 +11,10 @@ const initState: ContractState = {
   contracts: [],
   workflows: [],
   sharedContract: null,
-  workflowId: 0,
+  workflowId: 2,
   isLoading: true,
   isUserActive: true,
+  isApprove: false,
   isFinalStep: false,
   isUpgradeModalVisible: false,
   someOracles: [],
@@ -31,13 +32,12 @@ const ContractContextProvider: React.FC<{ children: ReactNode }> = ({
 
   const update = (newState: any) => {
     if (newState.chatMode) {
-      console.log("newState.chatMode", newState.chatMode);
       localStorage.setItem("chatMode", newState.chatMode);
     }
-    if (newState.contractId) {
+    if (newState?.contractId >= 0) {
       localStorage.setItem("contractId", newState.contractId.toString());
     }
-    if (newState.stepId) {
+    if (newState?.stepId >= 0) {
       localStorage.setItem("stepId", newState.stepId.toString());
     }
     setState((prevState) => ({ ...prevState, ...newState }));

@@ -28,16 +28,12 @@ const useContracts = () => {
   };
 
   const changeContract = (id: number) => {
-    update({ contractId: id, stepId: 0, isFinalStep: false });
-
-    // const selectedContract = state.contracts.find(
-    //   (contract) => contract. === id
-    // );
     update({
       contractId: id,
       stepId: 0,
       isFinalStep: false,
-      //    chatMode: selectedContract?.workflowId,
+      chatMode: state.contracts[id].workflowId.toString(),
+      workflowId: state.contracts[id].workflowId,
       isUserSelectedChatMode: false, // Reset the flag when contract is changed
     });
   };
