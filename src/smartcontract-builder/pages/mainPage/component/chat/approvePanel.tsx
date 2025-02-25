@@ -25,7 +25,7 @@ const ApprovePanel = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: 
   }, [state.contracts, currentMessages, stepId, state.isLoading]);
 
   useEffect(() => {
-    setAutoApproveTime(() => (state.isLoading ? 100 : state.chatMode === '2' ? 1 : 20));
+    setAutoApproveTime(() => (state.isLoading ? 100 : workflow?.disableMessage === true ? 1 : 20));
   }, [stepId, state.isLoading, state.chatMode]);
 
   useEffect(() => {
