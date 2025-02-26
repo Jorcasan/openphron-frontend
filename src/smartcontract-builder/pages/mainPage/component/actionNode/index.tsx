@@ -25,7 +25,7 @@ function ActionNode() {
       setIsModalOpen(true);
       setIsLoading(true);
       const result = await compileContract(contractCode);
-
+      
       if (!result) throw new Error("Server Error!");
       if (result.error) {
         setError({

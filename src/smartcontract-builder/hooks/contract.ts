@@ -51,13 +51,13 @@ const useContract = () => {
   // }, [results]);
 
   const contractCode: string = useMemo(() => {
-    if (!reviewerStepId || results[reviewerStepId]) return "";
-    return results[reviewerStepId].content;
+    if (!reviewerStepId || !results[reviewerStepId]) return "";
+    return results[reviewerStepId]?.content;
   }, [results]);
 
   const testCode: string = useMemo(() => {
-    if (!reviewerStepId || results[reviewerStepId + 1]) return "";
-    return results[reviewerStepId].content;
+    if (!reviewerStepId || !results[reviewerStepId + 1]) return "";
+    return results[reviewerStepId]?.content;
   }, [results]);
 
   // const testCode: string = useMemo(() => {

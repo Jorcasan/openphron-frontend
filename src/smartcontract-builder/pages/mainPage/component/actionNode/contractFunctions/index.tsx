@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import {
   Close,
-  CopyAll,
   KeyboardArrowDown,
   KeyboardArrowRight,
-  Done,
 } from "@mui/icons-material";
+import { Copy, CopyCheck } from "lucide-react";
 
 import useToDeployContract from "smartcontract-builder/hooks/deploy";
 import { Button } from "components/ui/button";
@@ -154,10 +153,10 @@ const EachContract = (props) => {
                 e.stopPropagation();
               }}
             >
-              <CopyAll className="icon" />
+              <Copy className="icon mr-1" />
             </span>
           ) : (
-            <Done className="icon" />
+            <CopyCheck className="icon mr-1" />
           )}
         </Button>
         <span
