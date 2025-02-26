@@ -15,7 +15,7 @@ function LinearDeterminate({ step }: { step: number }) {
 
     const resultsLength = useMemo(() => {
         const length = results.findIndex(result => !result.content);
-        return length === -1 ? results.length : length;
+        return length === -1 ? results.length - 1 : length;
     }, [results, currentContract]);
 
     const color = useMemo(() => {
@@ -42,7 +42,7 @@ function LinearDeterminate({ step }: { step: number }) {
             };
         }
         if (step === workflow.assistors.length - 1) {
-            setProgress(100 / results.length * resultsLength);
+            setProgress(100 / (results.length - 1) * resultsLength);
         }
     }, [state.stepId, state.isApprove, state.chatMode, currentContract]);
 

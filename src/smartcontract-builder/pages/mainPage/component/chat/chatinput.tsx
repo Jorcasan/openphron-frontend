@@ -1,12 +1,10 @@
 import { useContext, useState } from "react";
-import { Send } from "lucide-react";
+import { LoaderPinwheel, Send } from "lucide-react";
+import { TextField, Button, Box } from "@mui/material";
 
-import LoadingButton from "smartcontract-builder/components/buttons";
 import useContracts from "smartcontract-builder/hooks/contracts";
 import { ContractContext } from "smartcontract-builder/context";
 import useContract from "smartcontract-builder/hooks/contract";
-import { Textarea } from "components/ui/textarea";
-import "./chatinput.scss";
 
 const ChatInput = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: boolean }) => {
   const { state } = useContext(ContractContext) as ContractContextValue;
@@ -22,12 +20,9 @@ const ChatInput = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: boo
     await sendMessage(currentContract?._id, userInput);
   };
 
-  const handleKeyDown = (
-    e: React.KeyboardEvent<HTMLTextAreaElement | HTMLInputElement>
-  ) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      console.log("Enter key pressed");
       handleSendMessage();
     }
   };
@@ -41,29 +36,69 @@ const ChatInput = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: boo
     <>
       {
         isAvailableToShowMessage && (
-          <div id="chat-input-container" className="chat-input-container">
-            <div className="flex flex-wrap items-end gap-2">
-              <div className="flex-grow">
-                <Textarea
-                  className="chat-input rounded-[6px]  min-h-[80px] resize-none"
-                  placeholder="Type your message here..."
-                  value={userInput}
-                  onChange={(e) => changeInput(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                />
-              </div>
-              <div className="input-actions">
-                <LoadingButton
-                  className="rounded-[6px] h-10 px-4"
-                  disabled={state.isLoading || userInput.trim() === ""}
-                  onClick={handleSendMessage}
-                >
-                  {!state.isLoading && <Send className="w-4 h-4 mr-2" />}
-                  Send
-                </LoadingButton>
-              </div>
-            </div>
-          </div>
+          <Box
+            component="div"
+            sx={{
+              position: 'fixed',
+              bottom: 15,
+              left: '60%',
+              transform: 'translateX(-60%)',
+              width: 'calc(70% - 242px)',
+              borderRadius: '20px',
+              padding: '0.5rem 1rem',
+              backgroundColor: '#ffffff',
+              zIndex: 10,
+              boxShadow: '0 -1px 5px rgba(0, 0, 0, 0.1)',
+              borderTop: '1px solid #e0e0e0',
+            }}
+          >
+            <Box display="flex" alignItems="center" gap={2}>
+              <TextField
+                fullWidth
+                variant="outlined"
+                placeholder="Type your message here..."
+                value={userInput}
+                onChange={(e) => changeInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+                multiline
+                maxRows={4}
+                sx={{
+                  borderRadius: '20px',
+                  '& .MuiOutlinedInput-root': {
+                    '& fieldset': {
+                      borderColor: '#e0e0e0',
+                    },
+                    '&:hover fieldset': {
+                      borderColor: '#7140bf',
+                    },
+                    '&.Mui-focused fieldset': {
+                      borderColor: '#7140bf',
+                    },
+                  },
+                }}
+              />
+              <Button
+                variant="contained"
+                color="primary"
+                disabled={state.isLoading || userInput.trim() === ""}
+                onClick={handleSendMessage}
+                startIcon={state.isLoading ? <LoaderPinwheel className="animate-spin" /> : <Send />}
+                sx={{
+                  borderRadius: '20px',
+                  padding: '10px 16px',
+                  backgroundColor: '#7140bf',
+                  '&:hover': {
+                    backgroundColor: '#007bb5',
+                  },
+                  '&:disabled': {
+                    backgroundColor: '#e0cdf8',
+                  },
+                }}
+              >
+                Send
+              </Button>
+            </Box>
+          </Box>
         )
       }
     </>

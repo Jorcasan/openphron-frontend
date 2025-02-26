@@ -62,6 +62,7 @@
             align-items: center;
             justify-content: center;
             transition: background-color 0.2s ease;
+            background-color: #e0cdf8;
 
             &:hover:not(:disabled) {
                 background-color: #0056b3;
@@ -101,17 +102,14 @@
 .chat-input-container {
   position: fixed;
   bottom: 0;
-  width: 100%;
-  /* subtract sidebar width */
-  //   left: 240px; // TODO: get left value dynamic according to sidebar width
   width: calc(100% - 242px);
   margin: 0 auto;
   right: 0;
-  /* If you want it exactly centered in the rest of the space,
-        you'd do something like: */
-  padding: 1rem;
-  background: #fff;
+  padding: 0.5rem 1rem;
+  background: #ffffff;
   z-index: 10;
+  box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.1);
+  border-top: 1px solid #e0e0e0;
 
   @media (min-width: 768px) {
     left: 0px;
@@ -125,19 +123,47 @@
 
 .chat-input {
   width: 100%;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-size: 15px;
+  margin-right: 10px;
+  min-height: 40px;
+  resize: none;
+  outline: none;
+  transition: border-color 0.3s ease;
+
+  &:focus {
+    border-color: #0088cc;
+  }
 }
 
-@keyframes sparkle {
-  0% {
-    transform: scale(1) rotate(0deg);
-  }
+.input-actions {
+  display: flex;
+  gap: 10px;
 
-  50% {
-    transform: scale(1.5) rotate(180deg);
-  }
+  .send-button {
+    background-color: #0088cc;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
 
-  100% {
-    transform: scale(1) rotate(360deg);
+    &:hover:not(:disabled) {
+      background-color: #007bb5;
+      box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 4px;
+    }
+
+    &:disabled {
+      background-color: #b0b0b0;
+      cursor: not-allowed;
+    }
   }
 }
 

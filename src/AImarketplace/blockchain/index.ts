@@ -1,6 +1,7 @@
 import { ethers } from "ethers";
 import Addresses from "./contracts/Addresses.json";
 import OracleMarketplace from "./contracts/OracleMarketplace.json";
+import { EvmPriceServiceConnection } from "@pythnetwork/pyth-evm-js";
 
 // Define the type for the addresses
 interface Addresses {
