@@ -1,19 +1,18 @@
 import { ethers } from "ethers";
-import { useGlobalContext } from "../context";
-import { marketplaceContract } from "../blockchain";
-import serverProvider from "../service/serverProvider";
-import { useEthersSigner } from "../../utils/useSigner";
-import { useMemo } from "react";
+
+import serverProvider from "AImarketplace/service/serverProvider";
+import { marketplaceContract } from "AImarketplace/blockchain";
+import { useGlobalContext } from "AImarketplace/context";
+import { useEthersSigner } from "utils/useSigner";
 
 const useOracles = () => {
-    const { state, update } = useGlobalContext() as OracleContextValue;
     const { signer } = useEthersSigner();
+
+    const { state, update } = useGlobalContext() as OracleContextValue;
 
     const updateOracles = async (): Promise<void> => {
         try {
             const oracles = await serverProvider.getOracleList();
-            // console.log('updateOracles result ', oracles);
-
             update({ oracles });
             return oracles;
         } catch (error: any) {
@@ -48,10 +47,7 @@ const useOracles = () => {
                 ethers.utils.parseUnits(price)
             );
             await tx.wait();
-            // console.log('tx: ', tx)
-            const result = await updateOracles();
-
-            // console.log('oracle creation result: ', result);
+            await updateOracles();
 
             console.log("Oracle created successfully.");
         } catch (error: any) {

@@ -10,6 +10,7 @@ import './index.scss';
 
 const ShareContract = () => {
     const { accessToken } = useParams();
+
     const { isFinalStep, results, getSharedContract } = useContract();
 
     const fetchContract = async () => {

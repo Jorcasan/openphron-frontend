@@ -1,5 +1,5 @@
-import { Loader } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Loader } from "lucide-react";
 
 import useToDeployContract from "smartcontract-builder/hooks/deploy";
 import useContracts from "smartcontract-builder/hooks/contracts";
@@ -13,11 +13,11 @@ import ErrorPanel from "./errorPanel";
 
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setIsDeployed } = props;
-  const { testContract, addDeployedContract, sendMessage, approve, currentContract, testCode } = useContract();
-  const { isLoading, setIsLoading } = useContracts();
-  const { saveToLocalStorage } = useToDeployContract();
-
   const { signer, chainId } = useEthersSigner();
+
+  const { testContract, addDeployedContract, sendMessage, approve, currentContract, testCode } = useContract();
+  const { saveToLocalStorage } = useToDeployContract();
+  const { isLoading, setIsLoading } = useContracts();
 
   const [constructorValues, setConstructorValues] = useState(
     Array(constructorInfo.length).fill("")
@@ -69,7 +69,7 @@ function DeployContract(props: any) {
     }
   };
 
-  const generateTestScript = async (message: string, stepId?: number, isTest: boolean = true) => {
+  const generateTestScript = async (message: string, stepId?: number) => {
     console.log("Generating TestScript...");
     try {
       setIsModalOpen(true);
@@ -86,11 +86,6 @@ function DeployContract(props: any) {
       return false;
     }
   };
-
-  // useEffect(() => {
-  //   if (!isGenerated) return;
-  //   setTimeout(() => runTest(), 1000);
-  // }, [isGenerated])
 
   return (
     <div className="deploy-contract py-[20px] md:p-[20px] text-black">
@@ -119,7 +114,6 @@ function DeployContract(props: any) {
                   variant="outline"
                   className="h-10 w-full"
                   disabled
-                // className="test-button"
                 >
                   <span className="button-icon">🧪</span>
                   {isGenerated ? "Run Tests" : "Generate TestScript"}

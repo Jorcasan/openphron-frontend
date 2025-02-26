@@ -1,10 +1,11 @@
 import { useMemo } from "react";
 import { ethers } from "ethers";
-import { useGlobalContext } from "../context";
-import { marketplaceContract } from "../blockchain";
+
+import serverProvider from "AImarketplace/service/serverProvider";
+import { marketplaceContract } from "AImarketplace/blockchain";
+import { useGlobalContext } from "AImarketplace/context";
+import { useEthersSigner } from "utils/useSigner";
 import useQuestions from "./useQuestions";
-import { useEthersSigner } from "../../utils/useSigner";
-import serverProvider from "../service/serverProvider";
 
 const useOracle = (): UseOracleReturn => {
     const { state, update } = useGlobalContext() as OracleContextValue;
@@ -40,18 +41,6 @@ const useOracle = (): UseOracleReturn => {
             console.error("Adding question failed:", error);
         }
     };
-
-    // const updateQuestion = async (questionId: string, answer: string) => {
-    //     if (!signer) return;
-    //     try {
-    //         console.log("updateQuestion", id, questionId, answer)
-    //         const tx = await marketplaceContract.connect(signer).updateQuestion(id, questionId, answer);
-    //         await tx.wait();
-    //     } catch (error) {
-    //         console.error("Updating question failed:", error);
-    //     }
-    // };
-
 
     const updateQuestion = async (data: any): Promise<void> => {
         try {

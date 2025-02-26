@@ -15,7 +15,6 @@ const Modal = ({ isOpen, onClose, title, children }) => {
     if (!isOpen) return null;
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            {/* <DialogTrigger>Open</DialogTrigger> */}
             <DialogContent>
                 <DialogHeader>
                     <DialogTitle>{title}</DialogTitle>

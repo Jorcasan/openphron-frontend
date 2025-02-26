@@ -28,7 +28,7 @@ const TextField = ({ value, onChange, label, type, tagType }: any) => {
                 );
 
             default:
-                return null; // Handle unexpected tagType
+                return null;
         }
     };
 

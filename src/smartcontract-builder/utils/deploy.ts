@@ -3,7 +3,7 @@ import { ethers } from "ethers";
 import { validateParameters } from "./";
 
 export const Deploy = async (constructorValues: any, abi: any, bytecode: any, signer: any): Promise<any> => {
-    console.log("depolystart!")
+    console.log("depoly start!")
     try {
         if (!signer) throw new Error("Signer is not available!");
         if (!validateParameters(constructorValues)) {
@@ -12,7 +12,6 @@ export const Deploy = async (constructorValues: any, abi: any, bytecode: any, si
         }
 
         const factory = new ethers.ContractFactory(abi, bytecode, signer);
-
         const contract = await factory.deploy(...constructorValues);
 
         console.log('Deploying contract...');
@@ -35,7 +34,6 @@ export const getConstructorInfo = (abi: any) => {
             type: input.type,
         }));
     }
-
     return [];
 }
 

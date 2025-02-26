@@ -1,16 +1,17 @@
 import { useNavigate } from "react-router-dom";
 
-import { TableRow, TableCell } from "../../../components/ui/table";
-import useOracle from "../../hooks/useOracle";
-import { styledString } from "../../utils";
+import { TableRow, TableCell } from "components/ui/table";
+import useOracle from "AImarketplace/hooks/useOracle";
+import { styledString } from "AImarketplace/utils";
 import "./index.scss";
 
 const Subscription = ({ sub, key, index }) => {
+  const navigate = useNavigate();
+
+  const { oracle }: any = useOracle();
+
   const { oracleId } = sub;
   let num = Number(index) + 1;
-  console.log("sub");
-  const { oracle }: any = useOracle();
-  const navigate = useNavigate();
 
   const goToOracle = () => {
     navigate(`/oracle/detail/${oracleId}`);

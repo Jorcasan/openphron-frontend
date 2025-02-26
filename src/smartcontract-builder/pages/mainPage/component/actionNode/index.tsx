@@ -10,14 +10,14 @@ import "./index.scss";
 
 function ActionNode() {
   const { compileContract } = useContract();
-  const { setIsLoading, isLoading } = useContracts();
+  const { setIsLoading } = useContracts();
 
-  const [abi, setAbi] = useState<any>(null);
-  const [bytecode, setBytecode] = useState<string>("");
-  const [constructorInfo, setConstructorInfo] = useState<any[]>([]);
-  const [isDeployed, setIsDeployed] = useState<boolean>(false);
   const [error, setError] = useState<any>({ form: "compile", message: "" });
+  const [constructorInfo, setConstructorInfo] = useState<any[]>([]);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [isDeployed, setIsDeployed] = useState<boolean>(false);
+  const [bytecode, setBytecode] = useState<string>("");
+  const [abi, setAbi] = useState<any>(null);
 
   const compile = async () => {
     try {
@@ -38,7 +38,6 @@ function ActionNode() {
       setAbi(result.abi);
       setBytecode(result.bytecode);
       setConstructorInfo(getConstructorInfo(result.abi));
-      //   setIsDeployed(true);
       setIsModalOpen(false);
     } catch (error: any) {
       setIsModalOpen(false);
@@ -69,8 +68,6 @@ function ActionNode() {
       )}
       {bytecode && <DeployedContracts isDeployed={isDeployed} />}
     </div>
-
-    //open a branch
   );
 }
 

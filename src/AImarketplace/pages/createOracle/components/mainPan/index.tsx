@@ -46,11 +46,9 @@ const MainPanel = ({ oracle }) => {
           <Button onClick={openModal}>AddQuestion</Button>
         </div>
       </div>
-
       <div>
         <Oracle oracle={oracle} />
       </div>
-
       <Modal isOpen={isModalOpen} onClose={closeModal} title={"Add New Question"} >
         <Input
           value={question}

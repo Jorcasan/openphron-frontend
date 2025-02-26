@@ -4,7 +4,7 @@ import { Label } from "components/ui/label";
 const ConstructorInputs = ({ constructorInfo, onInputChange }) => {
   return (
     <div className="constructor-inputs">
-      {constructorInfo.map((item, index) => (
+      {constructorInfo.map((item: any, index: number) => (
         <div className="each-input" key={index}>
           <Label className="pb-2 text-lg">{item.name}</Label>
           <Input

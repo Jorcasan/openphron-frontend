@@ -28,16 +28,13 @@ export const parseMessage = (message: string) => {
     let lastIndex = 0;
     let match;
     while ((match = regex.exec(message)) !== null) {
-        if (match.index > lastIndex) {
+        if (match.index > lastIndex)
             parts.push({ type: "text", content: message.slice(lastIndex, match.index) });
-        }
         parts.push({ type: "code", content: match[1].trim() });
         lastIndex = regex.lastIndex;
     }
-    if (lastIndex < message.length) {
+    if (lastIndex < message.length)
         parts.push({ type: "text", content: message.slice(lastIndex) });
-    }
-
     return parts;
 };
 
@@ -80,18 +77,15 @@ export const displayData = (data: any) => {
         return data.toISOString();
     }
     if (typeof data === 'object') {
-        if (Array.isArray(data)) {
+        if (Array.isArray(data))
             return data.map(displayData).join(', ');
-        }
-        if (typeof data.toString === 'function') {
+        if (typeof data.toString === 'function')
             return data.toString();
-        }
         return JSON.stringify(data);
     }
     if (typeof data === 'string') {
-        if (data.includes('\n')) {
+        if (data.includes('\n'))
             return data.split('\n').map(line => line.trim()).join(', ');
-        }
         return `${data}`;
     }
     return String(data);
@@ -103,11 +97,9 @@ export const tokenize = (message: string) => {
 }
 
 export const priceValue = (id: number) => {
-    if (id === 1) {
+    if (id === 1)
         return 9.99;
-    }
-    if (id === 2) {
+    if (id === 2)
         return 24.99;
-    }
     return 99.99
 }

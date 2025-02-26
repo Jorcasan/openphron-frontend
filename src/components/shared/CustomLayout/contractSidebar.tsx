@@ -1,7 +1,7 @@
 import { Menu, MenuItem, IconButton } from "@mui/material";
 import { Edit, Delete, Share } from "@mui/icons-material";
-import { MoreVertical, Plus } from "lucide-react";
 import { useState, useRef, useContext } from "react";
+import { MoreVertical, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import {
@@ -10,18 +10,17 @@ import {
   TooltipTrigger,
   TooltipProvider,
 } from "components/ui/tooltip";
-import DeleteModal from "smartcontract-builder/pages/mainPage/component/sidebar/components/deleteModal/deleteModal";
-import ShareModal from "smartcontract-builder/pages/mainPage/component/sidebar/components/shareModal";
 import useContracts from "smartcontract-builder/hooks/contracts";
+import { ContractContext } from "smartcontract-builder/context";
 import useContract from "smartcontract-builder/hooks/contract";
 import { formatText } from "smartcontract-builder/utils";
 import phronEyeSrc from "assets/phron-eye.png";
 import { Button } from "components/ui/button";
-import { ContractContext } from "smartcontract-builder/context";
+import DeleteModal from "./deleteModal";
+import ShareModal from "./shareModal";
 
 function ContractSidebar() {
   const { contracts, contractId, changeContract } = useContracts();
-  const { update } = useContext(ContractContext) as ContractContextValue;
   const { renameContract } = useContract();
 
   const [isDeleteModalVisible, setDeleteModalVisible] = useState(false);
@@ -80,8 +79,7 @@ function ContractSidebar() {
   // }, [contracts]);
 
   return (
-    <div
-      id="agent-sidebar"
+    <div id="agent-sidebar"
       className="p-5 bg-white rounded-2xl lg:flex flex-col justify-center"
     >
       <DeleteModal isOpen={isDeleteModalVisible} onClose={() => setDeleteModalVisible(false)} />

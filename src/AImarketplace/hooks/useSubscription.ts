@@ -1,5 +1,6 @@
 import { useAccount } from "wagmi";
-import serverProvider from "../service/serverProvider";
+
+import serverProvider from "AImarketplace/service/serverProvider";
 import { checkError } from "utils";
 
 const useSubscription = () => {

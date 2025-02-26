@@ -3,15 +3,17 @@ import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
 import { useAccount } from "wagmi";
 
-import { Button } from "../../../../../components/ui/button";
-import phronEyeSrc from "../../../../../assets/phron-eye.png";
-import useOracles from "../../../../hooks/useOracles";
-import { styledString } from "../../../../utils";
+import useOracles from "AImarketplace/hooks/useOracles";
+import { styledString } from "AImarketplace/utils";
+import phronEyeSrc from "assets/phron-eye.png";
+import { Button } from "components/ui/button";
 import "./index.scss";
 
 const CSidebar = ({ setOracleId }) => {
   const { address } = useAccount();
+
   const { oracles } = useOracles();
+  
   const [flag, setFlag] = useState(0);
 
   const userOracles = oracles.filter((item) => item.owner === address);
@@ -37,7 +39,6 @@ const CSidebar = ({ setOracleId }) => {
             />
             <h2 className="text-lg font-semibold">Oracles</h2>
           </div>
-
           {userOracles.length > 0 ? (
             userOracles.map((oracle, index) => (
               <div
@@ -52,7 +53,6 @@ const CSidebar = ({ setOracleId }) => {
             <p className="text-sm mt-3 opacity-70">No Oracles found</p>
           )}
         </div>
-
         <Button className="mt-auto" variant="outline" onClick={() => setOracleId(null)} asChild>
           <Link to="/contribute">
             <Plus className="mr-1 w-4 h-4" />

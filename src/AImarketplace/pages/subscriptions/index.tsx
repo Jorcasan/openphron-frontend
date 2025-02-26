@@ -8,9 +8,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../../components/ui/table";
-import useSubscription from "../../hooks/useSubscription";
-import Subscription from "../../components/subscription";
+} from "components/ui/table";
+import useSubscription from "AImarketplace/hooks/useSubscription";
+import Subscription from "AImarketplace/components/subscription";
 import "./index.scss";
 
 const Subscriptions = () => {
@@ -34,9 +34,7 @@ const Subscriptions = () => {
     <div className="w-full">
       <div className="container mt-10 glassy-background !border-none rounded-lg pb-4">
         <Table>
-          <TableCaption
-            className={`${subscriptions?.length === 0 ? "py-10" : ""}`}
-          >
+          <TableCaption className={`${subscriptions?.length === 0 ? "py-10" : ""}`} >
             A list of your subscription.
           </TableCaption>
           <TableHeader className="bg-primary/80">
@@ -62,11 +60,9 @@ const Subscriptions = () => {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {subscriptions &&
-              subscriptions.length > 0 &&
-              subscriptions.map((item, index) => (
-                <Subscription sub={item} key={index} index={index} />
-              ))}
+            {subscriptions && subscriptions.length > 0 && subscriptions.map((item, index) => (
+              <Subscription sub={item} key={index} index={index} />
+            ))}
           </TableBody>
         </Table>
       </div>

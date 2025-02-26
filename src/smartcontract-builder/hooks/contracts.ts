@@ -10,7 +10,6 @@ const useContracts = () => {
     try {
       if (!state.isAuth) throw new Error("Please sign in!");
       const contracts = await serverProvider.getContracts();
-      // Only set chatMode if it hasn't been set yet or no user selection
       if (!state.chatMode || !state.isUserSelectedChatMode) {
         update({
           contracts: contracts,
@@ -33,7 +32,7 @@ const useContracts = () => {
       isFinalStep: false,
       chatMode: state.contracts[id].workflowId.toString(),
       workflowId: state.contracts[id].workflowId,
-      isUserSelectedChatMode: false, // Reset the flag when contract is changed
+      isUserSelectedChatMode: false
     });
   };
 

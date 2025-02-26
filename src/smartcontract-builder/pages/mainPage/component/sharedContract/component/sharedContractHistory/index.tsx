@@ -1,7 +1,6 @@
 import ContentViewer from "smartcontract-builder/components/contentViewer";
 import ToTopButton from "smartcontract-builder/components/totop-button";
 import useContract from "smartcontract-builder/hooks/contract";
-import UseButton from "./useButton";
 import "./index.scss";
 
 const SharedHistory: React.FC = () => {
@@ -18,7 +17,6 @@ const SharedHistory: React.FC = () => {
 };
 
 const ChatMessage = ({ message }: { message: Message }) => {
-
     return (
         <div
             className={`chat-message ${message?.role === "user"

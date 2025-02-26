@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router-dom";
 
-import { Button } from "../../../../../components/ui/button";
-import image from "../../../../assets/oracleImage.webp";
-import { styledString } from "../../../../utils";
+import { Button } from "AImarketplace/../components/ui/button";
+import image from "AImarketplace/assets/oracleImage.webp";
+import { styledString } from "AImarketplace/utils";
 import "./index.scss";
 
 interface OracleProps {

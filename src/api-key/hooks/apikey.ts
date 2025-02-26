@@ -28,7 +28,6 @@ const useAPIkey = () => {
         } catch (error: any) {
             checkError(error.message, true);
             console.log("Error Creating API key", error.message);
-            
         }
     }
 

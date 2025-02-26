@@ -6,8 +6,10 @@ import { useEthersSigner } from 'utils/useSigner';
 import { showNotification } from 'utils';
 
 const useCost = () => {
-    const { state, update } = useContext(ContractContext) as ContractContextValue;
     const signer: any = useEthersSigner();
+
+    const { state, update } = useContext(ContractContext) as ContractContextValue;
+
     const reduceTokens = async (token: number) => {
         try {
             const respose = await serverProvider.reduceTokens(token);
@@ -21,7 +23,7 @@ const useCost = () => {
         try {
             const response = await serverProvider.getToken();
             if (!response) return;
-            let token = response.remainingTokens;
+            // let token = response.remainingTokens;
         } catch (error: any) {
             console.log("getToken-Error:", error.message)
         }

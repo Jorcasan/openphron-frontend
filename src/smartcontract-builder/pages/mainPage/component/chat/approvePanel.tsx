@@ -49,8 +49,7 @@ const ApprovePanel = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: 
   }, [autoApproveTime, state.isUserActive, workflow, state.isLoading, isAvailableToShowMessage]);
 
   useEffect(() => {
-    if (!isAutoApprovable) return;
-    if (autoApproveTime > 0) return;
+    if (!isAutoApprovable || autoApproveTime > 0) return;
     approve();
   }, [autoApproveTime, isAutoApprovable]);
 

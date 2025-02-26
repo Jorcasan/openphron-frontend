@@ -1,12 +1,8 @@
-import { useMemo } from "react";
-import { useGlobalContext } from "../context";
-import serverProvider from "../service/serverProvider";
+import serverProvider from "AImarketplace/service/serverProvider";
+import { useGlobalContext } from "AImarketplace/context";
 
 const useQuestions = () => {
     const { state, update } = useGlobalContext() as OracleContextValue;
-    const questions = useMemo(() => {
-        return state.questions
-    }, [state.questions])
 
     const updateQuestions = async (): Promise<void> => {
         try {
@@ -18,12 +14,9 @@ const useQuestions = () => {
         }
     };
 
-    
-
     const questionForOracle = (oracleId: string): Question[] => {
-        if (!oracleId) {
+        if (!oracleId)
             throw new Error("Oracle ID cannot be empty");
-        }
         return state.questions.filter((question: Question) => question.oracleId === oracleId);
     };
 
