@@ -8,14 +8,13 @@ import WorkflowSteps from "./component/workFlowSteps";
 import "./index.scss";
 
 const Dashboard = () => {
-  const { upgradeModalVisible, closeUpgradeModal } = useCost();
-  const { isAuth } = useAuth();
   const navigator = useNavigate();
 
+  const { upgradeModalVisible, closeUpgradeModal } = useCost();
+  const { isAuth } = useAuth();
+
   useEffect(() => {
-    if (!isAuth) {
-      navigator("/");
-    }
+    if (!isAuth) navigator("/");
   }, [isAuth]);
 
   return (

@@ -1,16 +1,15 @@
-import { styledString } from "../../utils";
 import { useNavigate } from "react-router-dom";
 
-import image from '../../assets/oracleImage.webp';
+import { styledString } from "AImarketplace/utils";
+import image from 'assets/oracleImage.webp';
 import "./index.scss"
 
 const Oracle = ({ oracle }: { oracle: Oracle }) => {
-  const { id } = oracle;
   const navigate = useNavigate();
 
-  const onDetail = () => {
-    navigate(`/oracle/detail/${id}`);
-  }
+  const { id } = oracle;
+
+  const onDetail = () => navigate(`/oracle/detail/${id}`);
 
   return (
     <div className="card" onClick={onDetail}>

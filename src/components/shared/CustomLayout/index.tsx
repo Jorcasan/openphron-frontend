@@ -5,7 +5,9 @@ import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { motion } from "framer-motion";
 import { useAccount } from "wagmi";
 
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "components/ui/select";
 import useContracts from "smartcontract-builder/hooks/contracts";
+import { ContractContext } from "smartcontract-builder/context";
 import useWorkflow from "smartcontract-builder/hooks/workflow";
 import useQuestions from "AImarketplace/hooks/useQuestions";
 import useOracles from "AImarketplace/hooks/useOracles";
@@ -15,11 +17,9 @@ import ContributeSideBar from "./contributeSidebar";
 import ContractSidebar from "./contractSidebar";
 import { saveAddress } from "utils/useSigner";
 import { navItems } from "constants/navItems";
+import { Label } from "components/ui/label";
 import { Logo } from "components/ui/logo";
 import useTimer from "utils/useTimer";
-import { Label } from "components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "components/ui/select";
-import { ContractContext } from "smartcontract-builder/context";
 
 const titles = {
   "/dashboard": "Dashboard",
@@ -37,38 +37,33 @@ export default function DashboardLayout({
   title?: string;
   children: React.ReactNode;
 }) {
-  const { address } = useAccount();
-  const { isLoading, updateContracts } = useContracts();
+  const navigator = useNavigate();
+
+  const { state, update } = useContext(ContractContext) as ContractContextValue;
   const { updateOracles, updateSomeOracle } = useOracles();
+  const { isLoading, updateContracts } = useContracts();
   const { updateQuestions } = useQuestions();
   const { updateWorkflow } = useWorkflow();
-  const { getToken } = useCost();
-  const { getSignature } = useAuth();
-  const { timer } = useTimer(30);
   const { pathname } = useLocation();
-  const { state, update } = useContext(ContractContext) as ContractContextValue;
+  const { getSignature } = useAuth();
+  const { address } = useAccount();
+  const { getToken } = useCost();
+  const { timer } = useTimer(30);
+  const { isAuth } = useAuth();
 
   const mainRef = useRef<HTMLDivElement>(null);
-  const [isExpanded, setIsExpanded] = useState(true);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const [activeLink, setActiveLink] = useState("Overview");
-
-  const [isMobile, setIsMobile] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const { isAuth } = useAuth();
-  const navigator = useNavigate();
+  const [activeLink, setActiveLink] = useState("Overview");
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     getSignature();
 
-    if (address) {
-      getToken();
-    }
+    if (address) getToken();
 
-    if (!isLoading && !isAuth) {
-      navigator("/");
-    }
+    if (!isLoading && !isAuth) navigator("/");
   }, [isAuth, address]);
 
   useEffect(() => {

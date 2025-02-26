@@ -1,8 +1,7 @@
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
-import DoneIcon from "@mui/icons-material/Done";
 import { useState, useRef } from "react";
+import { Copy, CopyCheck } from 'lucide-react';
 
 import { formatText, parseMessage } from "smartcontract-builder/utils";
 import { copyToClipboard } from "utils";
@@ -27,13 +26,13 @@ const ContentViewer = ({ content }: { content: any }) => {
                   className="copy-button-container"
                   onClick={() => copyToClipboard(part.content, setIsCopied, "Code copied to clipboard")}
                 >
-                  <ContentCopyIcon className="ContentCopyIcon" />
+                  <Copy className="ContentCopyIcon mr-1" />
                   <span>Copy</span>
                 </div>
               ) : (
                 <div className="copy-button-container">
-                  <DoneIcon />
-                  <span>Copied!</span>
+                  <CopyCheck className="ContentCopyIcon mr-1" />
+                  <span>Copied</span>
                 </div>
               )}
               <div key={index} ref={outputRef}>

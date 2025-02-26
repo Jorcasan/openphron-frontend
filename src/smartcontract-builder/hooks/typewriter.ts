@@ -6,12 +6,11 @@ const useTypeWriterEffect = () => {
     const { state, update } = useContext(ContractContext) as ContractContextValue;
 
     const updateTypingMessage = (contractId: string, stepId: number, index: number) => {
-        console.log("updateTypingMessage", contractId, stepId, index)
         update({ newTypingMessage: { contractId, stepId, index } })
     }
 
     const cleanTypingMessage = () => {
-        update({ newTypingMessage:undefined})
+        update({ newTypingMessage: undefined })
     }
 
     return {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import ContentViewer from "../../../../components/contentViewer";
-import Modal from "../../../../components/modal";
+import ContentViewer from "smartcontract-builder/components/contentViewer";
+import Modal from "smartcontract-builder/components/modal";
 import "./index.scss";
 
 const ResultPage = ({ results }) => {

@@ -1,17 +1,18 @@
-import { KeyRound, Trash } from 'lucide-react'
+import { KeyRound, Trash } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import ApiCreationModal from 'api-key/components/createModal';
-import useAPIkey from 'api-key/hooks/apikey';
-import './index.scss';
-import { Button } from 'components/ui/button';
 import CodeModal from './components/codeModal';
+import { Button } from 'components/ui/button';
+import useAPIkey from 'api-key/hooks/apikey';
 import { quickstart_guide } from './utils';
+import './index.scss';
 
 const ApiKey = () => {
     const { apiKeys, getAPIkeys, deleteAPIkey } = useAPIkey();
-    const [isApiModalOpen, setIsApiModalOpen] = useState(false);
+
     const [isCodeModalOpen, setIsCodeModalOpen] = useState(false);
+    const [isApiModalOpen, setIsApiModalOpen] = useState(false);
     const [createdApiKey, setCreatedApiKey] = useState('');
 
     useEffect(() => {

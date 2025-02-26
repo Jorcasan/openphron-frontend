@@ -28,7 +28,6 @@ const Steps = () => {
             index={index}
             key={index}
           />
-          {/* <hr className="hidden lg:block w-[70px] border-primary" /> */}
           <LinearDeterminate step={index} />
         </div>
       ))}

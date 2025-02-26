@@ -20,7 +20,7 @@ const ApprovePanel = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: 
     if (currentMessages.history.length === 0) return false;
 
     const assistor = workflow.assistors[stepId];
-    if (currentMessages.history.length >= assistor?.minChatCount * 2)
+    if (currentMessages.history.length >= assistor?.minChatCount * 2 || 1)
       return true;
   }, [state.contracts, currentMessages, stepId, state.isLoading]);
 
@@ -49,8 +49,7 @@ const ApprovePanel = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: 
   }, [autoApproveTime, state.isUserActive, workflow, state.isLoading, isAvailableToShowMessage]);
 
   useEffect(() => {
-    if (!isAutoApprovable) return;
-    if (autoApproveTime > 0) return;
+    if (!isAutoApprovable || autoApproveTime > 0) return;
     approve();
   }, [autoApproveTime, isAutoApprovable]);
 

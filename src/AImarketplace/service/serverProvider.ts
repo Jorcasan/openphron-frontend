@@ -1,5 +1,6 @@
 import axios from "axios";
-import { config } from "../../config";
+
+import { config } from "config";
 
 const serverProvider = {
   serverUrl: config.server,

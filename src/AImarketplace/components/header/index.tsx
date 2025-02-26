@@ -1,5 +1,5 @@
-import "./header.scss";
 import SearchPan from "../search";
+import "./index.scss";
 
 const OracleHeader = () => {
   return (

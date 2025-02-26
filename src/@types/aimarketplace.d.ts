@@ -7,7 +7,6 @@ interface OracleState {
   oracleId: string | null;
 }
 
-
 interface OracleContextValue {
   state: OracleState;
   update: (newState: Partial<OracleState>) => void;
@@ -35,8 +34,6 @@ interface SubScription {
   expire: string;
 }
 
-
-
 interface UseOracleReturn {
   oracleId: string | null;
   oracle: Oracle | undefined;
@@ -62,5 +59,3 @@ interface UseSubScriptionReturn {
   getSubscriptionForOracle: (oracle_id: string) => Promise<SubScription[]>;
   getSubscriptionForUser: () => Promise<SubScription[]>;
 }
-
-

@@ -1,18 +1,18 @@
 import { useState } from "react";
 
-import { Textarea } from "../../../../../components/ui/textarea";
-import phronEyeSrc from "../../../../../assets/phron-eye.png";
-import { Button } from "../../../../../components/ui/button";
-import { Input } from "../../../../../components/ui/input";
-import useOracles from "../../../../hooks/useOracles";
+import useOracles from "AImarketplace/hooks/useOracles";
+import { Textarea } from "components/ui/textarea";
+import phronEyeSrc from "assets/phron-eye.png";
+import { Button } from "components/ui/button";
+import { Input } from "components/ui/input";
 import "./index.scss";
 
 const CreatePanel = () => {
   const { createOracle } = useOracles();
 
-  const [name, setName] = useState("");
-  const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
+  const [price, setPrice] = useState("");
+  const [name, setName] = useState("");
 
   const handleCreate = async () => {
     if (!name || !description) {

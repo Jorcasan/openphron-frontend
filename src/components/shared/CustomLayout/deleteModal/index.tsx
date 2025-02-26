@@ -3,7 +3,7 @@ import { TransitionProps } from '@mui/material/transitions';
 import React from 'react';
 
 import useContract from "smartcontract-builder/hooks/contract";
-import './deleteModal.scss';
+import './index.scss';
 
 interface DeleteModalProps {
   isOpen: boolean;

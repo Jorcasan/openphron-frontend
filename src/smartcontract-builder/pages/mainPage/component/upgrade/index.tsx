@@ -15,6 +15,7 @@ import './index.scss';
 
 const Plan = ({ title, price, features, icon, recommended, id }: any) => {
     const { subscribeToken } = useCost();
+
     return (
         <Card
             className={`upgrade-plan ${recommended ? 'recommended' : ''}`}

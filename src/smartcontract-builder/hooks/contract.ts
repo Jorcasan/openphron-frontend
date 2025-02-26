@@ -13,10 +13,10 @@ import useCost from "./cost";
 const useContract = () => {
   const { address } = useAccount();
   const { state, update } = useContext(ContractContext) as ContractContextValue;
-  const { updateContracts, contracts }: any = useContracts();
-  const { workflow } = useWorkflow();
-  const { getToken, reduceToken } = useCost();
   const { updateTypingMessage } = useTypeWriterEffect();
+  const { updateContracts }: any = useContracts();
+  const { getToken, reduceToken } = useCost();
+  const { workflow } = useWorkflow();
 
   const currentContract: any = useMemo(() => {
     if (state.sharedContract) return state.sharedContract;
@@ -41,31 +41,16 @@ const useContract = () => {
   }, [currentContract, workflow]);
 
   const reviewerStepId = workflow?.assistors.findIndex((assist: any) => assist.name === "reviewer");
-  // const contractCode: string = useMemo(() => {
-  //   if (!workflow) return "";
-  //   if (!workflow.parameters) return "";
-  //   if (results.length < workflow.parameters.contractNode + 1) return "";
-  //   const code = results[workflow.parameters.contractNode].content;
-
-  //   return code;
-  // }, [results]);
 
   const contractCode: string = useMemo(() => {
     if (!reviewerStepId || !results[reviewerStepId]) return "";
-    return results[reviewerStepId].content;
+    return results[reviewerStepId]?.content;
   }, [results]);
 
   const testCode: string = useMemo(() => {
     if (!reviewerStepId || !results[reviewerStepId + 1]) return "";
-    return results[reviewerStepId].content;
+    return results[reviewerStepId]?.content;
   }, [results]);
-
-  // const testCode: string = useMemo(() => {
-  //   if (!workflow) return "";
-  //   if (!workflow.parameters) return "";
-  //   if (results.length < workflow.parameters.testNode + 1) return "";
-  //   return results[workflow.parameters.testNode].content;
-  // }, [results]);
 
   const createContract = async (idea: string, chatMode: string) => {
     try {
@@ -128,7 +113,6 @@ const useContract = () => {
         _id,
         stepId,
         isApprove ? 1 : state.contracts[state.contractId].steps[stepId]?.history.length,
-        // isApprove ? 1 : currentMessages?.history.length
       );
 
       _addMessage(stepId, botResponse.responseMessage);
@@ -271,7 +255,6 @@ const useContract = () => {
         testCode,
         contractCode
       );
-      // checkError(reply);
       return reply;
     } catch (error: any) {
       console.log("test-error: ", error.message);
@@ -279,12 +262,7 @@ const useContract = () => {
     }
   };
 
-  const addDeployedContract = async (
-    contractAddress: string,
-    abi: any,
-    chainId: string,
-    contractId: string
-  ) => {
+  const addDeployedContract = async (contractAddress: string, abi: any, chainId: string, contractId: string) => {
     try {
       if (!state.isAuth) {
         createNotification("error", "Please sign in!");
@@ -301,9 +279,8 @@ const useContract = () => {
       let contract = await serverProvider.addDeployedContract(data);
       checkError(contract);
       updateTypingMessage(contract._id, 0, 1);
-
       await getToken();
-      //update({ contractId: state.contracts.length, stepId: 0 });
+
       update({ isLoading: false });
       return contract;
     } catch (error: any) {
@@ -312,10 +289,10 @@ const useContract = () => {
       console.log("createContractError: ", error.message);
     }
   };
+
   const shareContract = async (id: string, isPublic: boolean) => {
     try {
       const accessToken = await serverProvider.shareContract(id, isPublic);
-      // console.log("accessToken", accessToken);
       return accessToken;
     } catch (error: any) {
       console.log("share-contract-error: ", error.message);
@@ -326,7 +303,6 @@ const useContract = () => {
   const getSharedContract = async (accessToken: string) => {
     try {
       const contract = await serverProvider.getSharedContract(accessToken);
-      // console.log('contract', contract)
       update({ ...state, sharedContract: contract[0] })
       return;
     } catch (error: any) {

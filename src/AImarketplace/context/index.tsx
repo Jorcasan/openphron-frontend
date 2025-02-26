@@ -12,9 +12,7 @@ export const GlobalContext = createContext<OracleContextValue | undefined>(undef
 
 export function useGlobalContext(): OracleContextValue {
   const context = useContext(GlobalContext);
-  if (!context) {
-    throw new Error('useGlobalContext must be used within a GlobalContextProvider');
-  }
+  if (!context) throw new Error('useGlobalContext must be used within a GlobalContextProvider');
   return context;
 }
 

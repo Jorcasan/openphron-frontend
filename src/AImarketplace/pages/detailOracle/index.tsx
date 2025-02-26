@@ -14,11 +14,12 @@ import { copyToClipboard } from "utils";
 import "./index.scss";
 
 const DetailOracle = () => {
-  const { id } = useParams();
   const { address } = useAccount();
+  const { id } = useParams();
+
   const { oracle, subscribe, changeOracleId } = useOracle() as UseOracleReturn;
-  const { questions } = useQuestions();
   const { name, description, subscriptionPrice } = oracle as Oracle;
+  const { questions } = useQuestions();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isData, setIsData] = useState("Loading...");
@@ -57,11 +58,7 @@ const DetailOracle = () => {
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="w-full space-y-4 bg-white p-1 rounded-2xl max-h-[280px] ">
-              <img
-                src={image}
-                alt="oracle-detail-image"
-                className="rounded-xl"
-              />
+              <img src={image} alt="oracle-detail-image" className="rounded-xl" />
             </div>
             <div className="space-y-8 lg:col-span-2 w-full">
               <div className="bg-white w-full rounded-3xl p-5 md:p-8 shadow-lg">
@@ -69,12 +66,11 @@ const DetailOracle = () => {
                   <h2 className="text-3xl font-bold text-blue-800 mb-4">
                     {name}
                   </h2>
-                  {isOwner &&
-                    (isCopied ? (
-                      <span className="text-green-400">Copied!</span>
-                    ) : (
-                      <Copy size={15} className="cursor-pointer" onClick={() => isOwner && copyToClipboard(oracle.id, setIsCopied)} />
-                    ))
+                  {isOwner && (isCopied ? (
+                    <span className="text-green-400">Copied!</span>
+                  ) : (
+                    <Copy size={15} className="cursor-pointer" onClick={() => isOwner && copyToClipboard(oracle.id, setIsCopied)} />
+                  ))
                   }
                 </div>
                 <p className="text-gray-600 mb-4">{description} </p>
@@ -82,8 +78,7 @@ const DetailOracle = () => {
                   <span className="text-2xl font-bold text-teal-600">
                     {subscriptionPrice}
                   </span>
-                  <Button
-                    onClick={openModal}
+                  <Button onClick={openModal}
                     className="w-full sm:w-auto text-white font-bold py-2 px-6 rounded-full text-lg transition-all duration-300 transform hover:scale-105"
                   >
                     Subscribe
@@ -113,10 +108,7 @@ const QuestionContrainer = ({ questions, oracle }) => {
               oracle={oracle}
               question={question}
             />
-          ) : (
-            ""
-          )
-        )
+          ) : (""))
       )}
     </div>
   );

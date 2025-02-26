@@ -2,13 +2,14 @@ import { useAccount } from "wagmi";
 import { Contract } from "ethers";
 
 import serverProvider from "smartcontract-builder/service/server";
-import { useEthersSigner } from 'utils/useSigner'
+import { useEthersSigner } from 'utils/useSigner';
 import useContract from "./contract";
 
 const useToDeployContract = () => {
-  const { currentContract } = useContract();
   const { signer } = useEthersSigner();
   const account = useAccount();
+
+  const { currentContract } = useContract();
 
   const saveToLocalStorage = ({ address, abi, chainId }: any) => {
     try {
@@ -46,10 +47,7 @@ const useToDeployContract = () => {
       const _deployedContracts: any = localStorage.getItem(currentContract.id);
       const deployedContracts = JSON.parse(_deployedContracts);
       deployedContracts.splice(id, 1);
-      localStorage.setItem(
-        currentContract.id,
-        JSON.stringify(deployedContracts)
-      );
+      localStorage.setItem(currentContract.id, JSON.stringify(deployedContracts));
       return deployedContracts;
     } catch (error: any) {
       console.log("deleteContract Error!", error.message);
@@ -60,18 +58,13 @@ const useToDeployContract = () => {
     try {
       const _deployedContracts: any = localStorage.getItem(currentContract.id);
       let deployedContracts = JSON.parse(_deployedContracts);
-      
       if (!deployedContracts) {
-        deployedContracts = await serverProvider.getDeployedContract(
-          currentContract.id
-        );
-        console.log("deployedContracts from req", deployedContracts);
+        deployedContracts = await serverProvider.getDeployedContract(currentContract.id);
         if (!deployedContracts) return [];
       }
 
-      return deployedContracts.reverse().map((item: any, index: any) => ({
-        ...item,
-        contract: new Contract(item.address, item.abi, signer),
+      return deployedContracts.reverse().map((item: any) => ({
+        ...item, contract: new Contract(item.address, item.abi, signer),
       }));
     } catch (error: any) {
       console.log("getDeployedContracts Error!", error.message);

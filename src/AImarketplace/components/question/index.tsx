@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Copy } from "lucide-react";
 
 import {
   Accordion,
@@ -8,28 +9,27 @@ import {
 } from "components/ui/accordion";
 import { capitalizeSentences } from "AImarketplace/utils";
 import useOracle from "AImarketplace/hooks/useOracle";
-import { Copy } from "lucide-react";
-import { copyToClipboard } from "utils";
-import { Input } from "components/ui/input";
 import { useEthersSigner } from "utils/useSigner";
 import { Textarea } from "components/ui/textarea";
 import { Button } from "components/ui/button";
+import { Input } from "components/ui/input";
+import { copyToClipboard } from "utils";
 import "./index.scss";
 
 const QuestionAnswer = ({ question, oracle }: any) => {
   const { signer } = useEthersSigner();
+
   const { updateQuestion } = useOracle();
 
   const [openPanel, setOpenPanel] = useState<number | null>(null);
   const [answer, setAnswer] = useState<string>(question.answer);
   const [ques, setQues] = useState<string>(question.question);
-  const [isCopied, setIsCopied] = useState(false);
   const [isDisabled, setIsDisabled] = useState(true);
   const [isChanged, setIsChanged] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
 
   const handleUpdateQuestion = async () => {
     if (!signer) return;
-
     try {
       const data = {
         id: question.id,
@@ -46,7 +46,6 @@ const QuestionAnswer = ({ question, oracle }: any) => {
 
   const editOnlyOwner = () => {
     if (!signer) return;
-
     if (oracle.owner !== (signer && signer._address)) return;
     console.log("owner");
     setIsDisabled(false);
@@ -58,11 +57,8 @@ const QuestionAnswer = ({ question, oracle }: any) => {
   };
 
   useEffect(() => {
-    if (ques !== question.question || answer !== question.answer) {
-      setIsChanged(true);
-    } else {
-      setIsChanged(false);
-    }
+    if (ques !== question.question || answer !== question.answer) setIsChanged(true);
+    else setIsChanged(false);
   }, [ques, answer]);
 
   return (

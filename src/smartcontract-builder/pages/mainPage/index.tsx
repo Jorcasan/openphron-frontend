@@ -44,7 +44,6 @@ const MainPage = () => {
   return (
     <div className="w-full ">
       <ToTopButton />
-      {/* {state.isLoading ? <Loader type={"normal"} /> : <></>} */}
       {upgradeModalVisible && (
         <UpgradeModal visible={true} onClose={closeUpgradeModal} />
       )}
@@ -64,7 +63,6 @@ const MainPage = () => {
                     <h3 className="text-lg font-medium">No Contracts Found</h3>
                     <p className="text-muted-foreground">
                       Get started by creating your first contract
-                      {/* or importing an existing one. */}
                     </p>
                     <Button className="gap-2" asChild>
                       <Link to="/dashboard">

@@ -1,10 +1,10 @@
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide } from '@mui/material';
-import { Copy, CopyCheck, KeyRound } from 'lucide-react'
 import { TransitionProps } from "@mui/material/transitions";
+import { Copy, CopyCheck, KeyRound } from 'lucide-react'
 import React, { useEffect, useState } from 'react';
 
+import { useApiKey } from 'api-key/hooks';
 import { copyToClipboard } from 'utils';
-import { useApiKey } from '../../hooks';
 import './index.scss';
 
 interface ApiCreationModalProps {
@@ -18,8 +18,9 @@ const ApiCreationModal = (props: ApiCreationModalProps) => {
   const { isOpen, onClose, createdApiKey, setCreatedApiKey } = props;
 
   const { createAPIkey } = useApiKey();
-  const [apiName, setApiName] = useState('');
+
   const [isCopied, setIsCopied] = useState<boolean>(false);
+  const [apiName, setApiName] = useState('');
 
   useEffect(() => {
     if (isOpen) return;
@@ -37,7 +38,6 @@ const ApiCreationModal = (props: ApiCreationModalProps) => {
     const data = await createAPIkey(apiName);
     if (!data) return;
     setCreatedApiKey(data.apiKey);
-    // onClose();
   }
 
   return (
