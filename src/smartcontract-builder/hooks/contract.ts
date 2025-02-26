@@ -252,9 +252,9 @@ const useContract = () => {
     }
   };
 
-  const compileContract = async (contractCode: string): Promise<any> => {
+  const compileContract = async (): Promise<any> => {
     try {
-      if (!contractCode) return null;
+      if (!contractCode) throw new Error("ContracctCode is wrong!");
       let reply = await serverProvider.compileContract(contractCode);
       checkError(reply);
       return reply;

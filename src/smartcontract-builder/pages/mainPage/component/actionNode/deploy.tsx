@@ -13,7 +13,7 @@ import ErrorPanel from "./errorPanel";
 
 function DeployContract(props: any) {
   const { constructorInfo, abi, bytecode, setIsDeployed } = props;
-  const { testContract, addDeployedContract, sendMessage, approve, currentContract } = useContract();
+  const { testContract, addDeployedContract, sendMessage, approve, currentContract, testCode } = useContract();
   const { isLoading, setIsLoading } = useContracts();
   const { saveToLocalStorage } = useToDeployContract();
 
@@ -25,6 +25,11 @@ function DeployContract(props: any) {
   const [result, setResult] = useState<any>({ form: "test", message: "" });
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isGenerated, setIsGenerated] = useState(false);
+
+  useEffect(() => {
+    if (!testCode) setIsGenerated(false);
+    else setIsGenerated(true);
+  }, [testCode])
 
   const handleInputChange = (index: number, value: string) => {
     const newValues = [...constructorValues];
@@ -82,10 +87,10 @@ function DeployContract(props: any) {
     }
   };
 
-  useEffect(() => {
-    if (!isGenerated) return;
-    setTimeout(() => runTest(), 1000);
-  }, [isGenerated])
+  // useEffect(() => {
+  //   if (!isGenerated) return;
+  //   setTimeout(() => runTest(), 1000);
+  // }, [isGenerated])
 
   return (
     <div className="deploy-contract py-[20px] md:p-[20px] text-black">
@@ -114,7 +119,7 @@ function DeployContract(props: any) {
                   variant="outline"
                   className="h-10 w-full"
                   disabled
-                  // className="test-button"
+                // className="test-button"
                 >
                   <span className="button-icon">🧪</span>
                   {isGenerated ? "Run Tests" : "Generate TestScript"}
