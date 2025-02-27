@@ -24,12 +24,12 @@ const ContributeSideBar = () => {
         changeOracleId(id);
     };
 
-    useEffect(() => {
-        if (userOracles.length > 0 && flag === 0) {
-            changeOracleId(userOracles[0].id);
-            setFlag(1);
-        }
-    }, [userOracles, flag, oracleId]);
+    // useEffect(() => {
+    //     if (userOracles.length > 0 && flag === 0) {
+    //         // changeOracleId(userOracles[0].id);
+    //         setFlag(1);
+    //     }
+    // }, [userOracles, flag, oracleId]);
 
     return (
         <div id="contribute-sidebar"

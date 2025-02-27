@@ -1,4 +1,5 @@
 export const styledString = (str: string, limit: number = 20): string => {
+    if (!str) return '';
     return str.length > limit ? str.slice(0, limit) + '...' : str
 }
 

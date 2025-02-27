@@ -41,12 +41,14 @@ const useOracles = () => {
     const createOracle = async ({ name, description, price }: { name: string; description: string; price: string }): Promise<void> => {
         try {
             if (!signer) throw new Error("Sign Error!");
-            const tx = await marketplaceContract.connect(signer).createOracle(
-                name,
-                description,
-                ethers.utils.parseUnits(price)
-            );
-            await tx.wait();
+            // const tx = await marketplaceContract.connect(signer).createOracle(
+            //     name,
+            //     description,
+            //     ethers.utils.parseUnits(price)
+            // );
+            // await tx.wait();
+            const result = await serverProvider.createOracle({ name, description, subscriptionPrice: price });
+            _addOracle(result);
             await updateOracles();
 
             console.log("Oracle created successfully.");
@@ -62,6 +64,11 @@ const useOracles = () => {
         } catch (error: any) {
             console.log("getOracleById: ", error.message);
         }
+    }
+
+    const _addOracle = (oracle: any) => {
+        if(!oracle) return;
+        update({ oracles: [...state.oracles, oracle] });
     }
 
     return {

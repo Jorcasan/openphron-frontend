@@ -31,14 +31,13 @@ interface SubScription {
   user: string;
   oracleId: string;
   userContract: string;
-  expire: string;
+  expire: number;
 }
 
 interface UseOracleReturn {
   oracleId: string | null;
   oracle: Oracle | undefined;
   subscribe: (userContract: string) => Promise<void>;
-  addQuestion: (question: string, answer: string) => Promise<void>;
   updateQuestion: (data: any) => Promise<void>;
   changeOracleId: (id: string | null) => void;
 }
@@ -51,11 +50,13 @@ interface UseOraclesReturn {
 
 interface UseQuestionsReturn {
   questions: Question[] | undefined;
+  addQuestion: (question: string, answer: string) => Promise<void>;
   updateQuestions: () => Promise<void>;
   questionForOracle: (oracle_id: string) => Question[];
 }
 
 interface UseSubScriptionReturn {
+  subscribeForSign: (contractAddress: string) => Promise<any>;
   getSubscriptionForOracle: (oracle_id: string) => Promise<SubScription[]>;
   getSubscriptionForUser: () => Promise<SubScription[]>;
 }

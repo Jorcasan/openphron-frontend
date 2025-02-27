@@ -20,7 +20,7 @@ const ApprovePanel = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: 
     if (currentMessages.history.length === 0) return false;
 
     const assistor = workflow.assistors[stepId];
-    if (currentMessages.history.length >= assistor?.minChatCount * 2 || 1)
+    if (currentMessages.history.length >= assistor?.minChatCount)
       return true;
   }, [state.contracts, currentMessages, stepId, state.isLoading]);
 

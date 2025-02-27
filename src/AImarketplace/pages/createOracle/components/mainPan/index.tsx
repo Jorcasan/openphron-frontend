@@ -3,7 +3,6 @@ import { useState } from "react";
 import Oracle from "AImarketplace/pages/oracleLists/components/oracle";
 import QuestionAnswer from "AImarketplace/components/question";
 import useQuestions from "AImarketplace/hooks/useQuestions";
-import useOracle from "AImarketplace/hooks/useOracle";
 import Modal from "AImarketplace/components/modal";
 import { Button } from "components/ui/button";
 import { Input } from "components/ui/input";
@@ -11,7 +10,7 @@ import "./index.scss";
 
 const MainPanel = ({ oracle }) => {
   const { questions } = useQuestions();
-  const { addQuestion } = useOracle();
+  const { addQuestion } = useQuestions();
 
   const [answer, setAnswer] = useState("");
   const [question, setQuestion] = useState("");

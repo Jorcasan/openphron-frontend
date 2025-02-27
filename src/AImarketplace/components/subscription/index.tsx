@@ -5,13 +5,14 @@ import useOracle from "AImarketplace/hooks/useOracle";
 import { styledString } from "AImarketplace/utils";
 import "./index.scss";
 
-const Subscription = ({ sub, key, index }) => {
+const Subscription = ({ sub, index }) => {
   const navigate = useNavigate();
 
   const { oracle }: any = useOracle();
 
   const { oracleId } = sub;
   let num = Number(index) + 1;
+  const expire = new Date(sub.expire * 1000).toLocaleDateString();
 
   const goToOracle = () => {
     navigate(`/oracle/detail/${oracleId}`);
@@ -24,7 +25,7 @@ const Subscription = ({ sub, key, index }) => {
       <TableCell>{oracle.name}</TableCell>
       <TableCell>{styledString(sub.user)}</TableCell>
       <TableCell>{styledString(sub.userContract)}</TableCell>
-      <TableCell className="rounded-tr-lg pr-4">{sub.expire}</TableCell>
+      <TableCell className="rounded-tr-lg pr-4">{expire}</TableCell>
     </TableRow>
   );
 };

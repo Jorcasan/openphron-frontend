@@ -18,27 +18,24 @@ const useOracle = (): UseOracleReturn => {
         return _oracle;
     }, [state.oracles, state.oracleId]);
 
-    const subscribe = async (userContract: string) => {
-        console.log('value', ethers.utils.parseUnits(String(oracle.subscriptionPrice)));
+    const subscribe = async (data: any) => {
+        const { oracleId, userContract, price, expire, owner, signature } = data;
+
         if (!signer || !oracle) return;
         try {
-            const tx = await marketplaceContract.connect(signer).subscribe(state.oracleId, userContract, {
-                value: ethers.utils.parseUnits(String(oracle.subscriptionPrice))
-            });
+            const tx = await marketplaceContract.connect(signer).subscribe(
+                oracleId,
+                userContract,
+                price,
+                expire,
+                owner,
+                signature,
+                {
+                    value: ethers.utils.parseUnits(String(price))
+                });
             await tx.wait();
         } catch (error) {
             console.error("Subscription failed:", error);
-        }
-    };
-
-    const addQuestion = async (question: string, answer: string) => {
-        if (!signer) return;
-        try {
-            const tx = await marketplaceContract.connect(signer).addQuestion(state.oracleId, question, answer);
-            await tx.wait();
-            await updateQuestions();
-        } catch (error) {
-            console.error("Adding question failed:", error);
         }
     };
 
@@ -52,7 +49,6 @@ const useOracle = (): UseOracleReturn => {
     };
 
     const changeOracleId = async (oracleId: string | null) => {
-        console.log("changeOracleId", oracleId);
         update({ oracleId });
     };
 
@@ -60,7 +56,6 @@ const useOracle = (): UseOracleReturn => {
         oracleId: state.oracleId,
         oracle,
         subscribe,
-        addQuestion,
         updateQuestion,
         changeOracleId
     };

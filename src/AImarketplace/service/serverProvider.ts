@@ -28,6 +28,11 @@ const serverProvider = {
       return false;
     }
   },
+  createOracle: async (data): Promise<any> => {
+    serverProvider.setAuthentication();
+    let response = await axios.post(serverProvider.serverUrl + "/oracle", data);
+    return response.data;
+  },
   getOracleList: async (): Promise<any> => {
     serverProvider.setAuthentication();
     let response = await axios.get(serverProvider.serverUrl + "/oracle");
@@ -57,9 +62,19 @@ const serverProvider = {
     );
     return response.data;
   },
-  updateQuestion: async (data: any): Promise<any> => {
+  addQuestion: async (data: any): Promise<any> => {
     serverProvider.setAuthentication();
     let response = await axios.post(serverProvider.serverUrl + "/question", data);
+    return response.data;
+  },
+  updateQuestion: async (data: any): Promise<any> => {
+    serverProvider.setAuthentication();
+    let response = await axios.post(serverProvider.serverUrl + "/question/update", data);
+    return response.data;
+  },
+  subscribe: async (data) => {
+    serverProvider.setAuthentication();
+    let response = await axios.post(serverProvider.serverUrl + "/subscribe", data);
     return response.data;
   },
   getSubscriptionForUser: async (): Promise<any> => {

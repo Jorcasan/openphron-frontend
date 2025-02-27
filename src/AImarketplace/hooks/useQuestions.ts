@@ -1,8 +1,28 @@
 import serverProvider from "AImarketplace/service/serverProvider";
 import { useGlobalContext } from "AImarketplace/context";
+import { useEthersSigner } from "utils/useSigner";
 
 const useQuestions = () => {
     const { state, update } = useGlobalContext() as OracleContextValue;
+    const { signer } = useEthersSigner();
+
+    const addQuestion = async (question: string, answer: string) => {
+        if (!signer) return;
+        try {
+            // const tx = await marketplaceContract.connect(signer).addQuestion(state.oracleId, question, answer);
+            // await tx.wait();
+            const data = {
+                oracleId: state.oracleId,
+                question,
+                answer
+            };
+            const result = await serverProvider.addQuestion(data);
+            _addQuestion(result);
+            await updateQuestions();
+        } catch (error) {
+            console.error("Adding question failed:", error);
+        }
+    };
 
     const updateQuestions = async (): Promise<void> => {
         try {
@@ -20,8 +40,14 @@ const useQuestions = () => {
         return state.questions.filter((question: Question) => question.oracleId === oracleId);
     };
 
+    const _addQuestion = (question: Question) => {
+        if (!question) return;
+        update({ questions: [...state.questions, question] });
+    };
+
     return {
         questions: state.questions,
+        addQuestion,
         updateQuestions,
         questionForOracle
     };

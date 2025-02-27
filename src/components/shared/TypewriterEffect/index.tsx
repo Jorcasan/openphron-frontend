@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useMemo } from "react";
+
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { formatText, parseMessage } from "smartcontract-builder/utils";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import useContracts from "smartcontract-builder/hooks/contracts";
 
 interface TypewriterEffectProps {
   text: string;
@@ -14,6 +16,7 @@ export const TypewriterEffect: React.FC<TypewriterEffectProps> = ({
   speed = 50,
   setIsTyping
 }) => {
+  const { setIsLoading } = useContracts();
   const [displayedText, setDisplayedText] = useState<string>("");
   const words = text.split(" ");
   const parsedText = parseMessage(text);
@@ -37,7 +40,10 @@ export const TypewriterEffect: React.FC<TypewriterEffectProps> = ({
         setDisplayedText(words.slice(0, currentIndex).join(" "));
         currentIndex += nextIndex;
       } else {
-        setIsTyping?.(false);
+        if(setIsTyping) {
+          setIsTyping(false);
+          setIsLoading(false);
+        }
         clearInterval(intervalId);
       }
     }, speed);

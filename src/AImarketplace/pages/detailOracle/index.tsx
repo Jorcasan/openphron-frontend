@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { Copy } from "lucide-react";
 import { useAccount } from "wagmi";
 
+import useSubscription from "../../hooks/useSubscription";
 import { Button } from "../../../components/ui/button";
 import QuestionAnswer from "../../components/question";
 import useQuestions from "../../hooks/useQuestions";
@@ -115,13 +116,17 @@ const QuestionContrainer = ({ questions, oracle }) => {
 };
 
 const SubScribleModal = ({ subscribe, isModalOpen, closeModal }) => {
+  const { subscribeForSign } = useSubscription();  
   const [contractAddress, setContractAddress] = useState("");
   const [isLoading, setLoading] = useState(false);
 
   const onSubscribe = async () => {
     try {
       setLoading(true);
-      await subscribe(contractAddress);
+      console.log("contractAddress", contractAddress);
+      const data = await subscribeForSign(contractAddress);
+      console.log("data", data);
+      await subscribe(data);
       setLoading(false);
       closeModal();
     } catch (error) {

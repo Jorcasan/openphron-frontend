@@ -67,7 +67,6 @@ const ChatMessage = (props: ChatMessageProps) => {
       cleanTypingMessage();
       console.log("typing...")
     }
-    !isTyping && isLoading && setIsLoading(false);
   }, [isTypingMessage, isTyping]);
 
   return (
