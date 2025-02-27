@@ -2,6 +2,7 @@ import { useContext } from "react";
 
 import serverProvider from "smartcontract-builder/service/server";
 import { ContractContext } from "smartcontract-builder/context";
+import { checkError } from "utils";
 
 const useContracts = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;
@@ -10,6 +11,7 @@ const useContracts = () => {
     try {
       if (!state.isAuth) throw new Error("Please sign in!");
       const contracts = await serverProvider.getContracts();
+      checkError(contracts, false, false);
       if (!state.chatMode || !state.isUserSelectedChatMode) {
         update({
           contracts: contracts,

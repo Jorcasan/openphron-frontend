@@ -4,6 +4,7 @@ import serverProvider from "AImarketplace/service/serverProvider";
 import { marketplaceContract } from "AImarketplace/blockchain";
 import { useGlobalContext } from "AImarketplace/context";
 import { useEthersSigner } from "utils/useSigner";
+import { checkError } from "utils";
 
 const useOracles = () => {
     const { signer } = useEthersSigner();
@@ -13,6 +14,7 @@ const useOracles = () => {
     const updateOracles = async (): Promise<void> => {
         try {
             const oracles = await serverProvider.getOracleList();
+            checkError(oracles, false, false);
             update({ oracles });
             return oracles;
         } catch (error: any) {
@@ -48,6 +50,7 @@ const useOracles = () => {
             // );
             // await tx.wait();
             const result = await serverProvider.createOracle({ name, description, subscriptionPrice: price });
+            checkError(result);
             _addOracle(result);
             await updateOracles();
 

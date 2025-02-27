@@ -1,6 +1,7 @@
 import serverProvider from "AImarketplace/service/serverProvider";
 import { useGlobalContext } from "AImarketplace/context";
 import { useEthersSigner } from "utils/useSigner";
+import { checkError } from "utils";
 
 const useQuestions = () => {
     const { state, update } = useGlobalContext() as OracleContextValue;
@@ -27,6 +28,7 @@ const useQuestions = () => {
     const updateQuestions = async (): Promise<void> => {
         try {
             const questions = await serverProvider.getQuestions();
+            checkError(questions, false, false);
             update({ questions });
         } catch (error: any) {
             update({ questions: [] });

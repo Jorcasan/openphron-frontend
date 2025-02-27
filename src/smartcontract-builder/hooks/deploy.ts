@@ -4,6 +4,7 @@ import { Contract } from "ethers";
 import serverProvider from "smartcontract-builder/service/server";
 import { useEthersSigner } from 'utils/useSigner';
 import useContract from "./contract";
+import { checkError } from "utils";
 
 const useToDeployContract = () => {
   const { signer } = useEthersSigner();

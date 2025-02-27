@@ -21,7 +21,7 @@ const useAPIkey = () => {
     const createAPIkey = async (apiName: string) => {
         try {
             const result = await apikeyService.createAPIkey(apiName);
-            console.log("result", result)
+            checkError(result);
             if (!result.status) return;
             _addApiKey(result.data)
             return result.data;
