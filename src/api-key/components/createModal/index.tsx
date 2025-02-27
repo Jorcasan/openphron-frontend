@@ -1,8 +1,9 @@
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide } from '@mui/material';
 import { TransitionProps } from "@mui/material/transitions";
 import { Copy, CopyCheck, KeyRound } from 'lucide-react'
-import React, { useEffect, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 
+import useAuth from 'smartcontract-builder/hooks/auth';
 import { useApiKey } from 'api-key/hooks';
 import { copyToClipboard } from 'utils';
 import './index.scss';
@@ -17,6 +18,7 @@ interface ApiCreationModalProps {
 const ApiCreationModal = (props: ApiCreationModalProps) => {
   const { isOpen, onClose, createdApiKey, setCreatedApiKey } = props;
 
+  const { isAuth, sign } = useAuth();
   const { createAPIkey } = useApiKey();
 
   const [isCopied, setIsCopied] = useState<boolean>(false);
@@ -69,12 +71,15 @@ const ApiCreationModal = (props: ApiCreationModalProps) => {
         <button onClick={onClose} className='cancel-btn'>
           Cancel
         </button>
-        <button onClick={handleCreateAPIkey}
-          className={apiName ? 'api-create-btn' : (!createdApiKey ? 'none' : 'api-create-btn')}
-        >
-          {!createdApiKey ? <KeyRound size={18} className='mr-1' /> : (isCopied ? <CopyCheck size={18} className='mr-1' /> : <Copy size={18} className='mr-1' />)}
-          {!createdApiKey ? "Create API key" : (isCopied ? "Copied" : "Copy")}
-        </button>
+        {
+          isAuth ? <button onClick={handleCreateAPIkey}
+            className={apiName ? 'api-create-btn' : (!createdApiKey ? 'none' : 'api-create-btn')}
+          >
+            {!createdApiKey ? <KeyRound size={18} className='mr-1' /> : (isCopied ? <CopyCheck size={18} className='mr-1' /> : <Copy size={18} className='mr-1' />)}
+            {!createdApiKey ? "Create API key" : (isCopied ? "Copied" : "Copy")}
+          </button>
+            : <button className='api-create-btn' onClick={sign}>Please Sign to use</button>
+        }
       </DialogActions>
     </Dialog >
   );

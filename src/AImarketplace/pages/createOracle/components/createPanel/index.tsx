@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import useOracles from "AImarketplace/hooks/useOracles";
+import useAuth from "smartcontract-builder/hooks/auth";
 import { Textarea } from "components/ui/textarea";
 import phronEyeSrc from "assets/phron-eye.png";
 import { Button } from "components/ui/button";
@@ -9,6 +10,7 @@ import "./index.scss";
 
 const CreatePanel = () => {
   const { createOracle } = useOracles();
+  const { isAuth, sign } = useAuth();
 
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
@@ -56,9 +58,18 @@ const CreatePanel = () => {
         placeholder={"Price:"}
         className="placeholder:text-black/20 "
       />
-      <Button onClick={handleCreate} className="w-full ">
-        Create
-      </Button>
+      {isAuth ? (
+        <Button onClick={handleCreate} className="w-full ">
+          Create
+        </Button>
+      ) : (
+        <Button
+          onClick={sign}
+          className="w-full"
+        >
+          Please sign to use
+        </Button>
+      )}
     </div>
   );
 };
