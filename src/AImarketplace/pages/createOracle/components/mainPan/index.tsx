@@ -20,7 +20,7 @@ const MainPanel = ({ oracle }) => {
   return (
     <div className="flex gap-4 items-start justify-between md:pl-4">
       {
-        isAuth ?
+        isAuth  ?
           <div className="questions space-y-4 pt-10 md:pt-0 w-full">
             <h2 className="mb-4 font-semibold text-2xl">Questions</h2>
             {questions &&
