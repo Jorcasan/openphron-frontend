@@ -25,8 +25,10 @@ const useAuth = () => {
   const sign = async () => {
     try {
       const message = "welcome to openPhron";
-      if (!signer || !address)
+      if (!signer || !address) {
+        createNotification("warning", "Please connect wallet!");
         throw new Error("No signer found. Please connect to MetaMask.");
+      }
       const signature = await signer.signMessage(message);
       console.log("signature: ", signature);
       localStorage.setItem(
@@ -40,7 +42,6 @@ const useAuth = () => {
       update({ isAuth: true });
     } catch (error: any) {
       console.error("Error signing message:", error.message);
-      showNotification("signature", error.message);
     }
   };
 
