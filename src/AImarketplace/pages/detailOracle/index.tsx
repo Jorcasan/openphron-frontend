@@ -116,16 +116,14 @@ const QuestionContrainer = ({ questions, oracle }) => {
 };
 
 const SubScribleModal = ({ subscribe, isModalOpen, closeModal }) => {
-  const { subscribeForSign } = useSubscription();  
+  const { subscribeForSign } = useSubscription();
   const [contractAddress, setContractAddress] = useState("");
   const [isLoading, setLoading] = useState(false);
 
   const onSubscribe = async () => {
     try {
       setLoading(true);
-      console.log("contractAddress", contractAddress);
       const data = await subscribeForSign(contractAddress);
-      console.log("data", data);
       await subscribe(data);
       setLoading(false);
       closeModal();
