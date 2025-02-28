@@ -20,30 +20,27 @@ const MainPanel = ({ oracle }) => {
   return (
     <div className="flex gap-4 items-start justify-between md:pl-4">
       {
-        isAuth  ?
+        isAuth ? <>
           <div className="questions space-y-4 pt-10 md:pt-0 w-full">
             <h2 className="mb-4 font-semibold text-2xl">Questions</h2>
-            {questions &&
-              questions.map((q, index) =>
-                q.oracleId === oracle.id ? (
-                  <QuestionAnswer
-                    key={index}
-                    question={q}
-                    oracle={oracle}
-                    questionId={q.id}
-                  />
-                ) : null
-              )}
+            {questions && questions.map((q, index) =>
+              q.oracleId === oracle.id ? (
+                <QuestionAnswer
+                  key={index}
+                  question={q}
+                  oracle={oracle}
+                  questionId={q.id}
+                />
+              ) : null
+            )}
             <div className="w-full">
               <Button onClick={openModal}>Add Question</Button>
             </div>
-            <div>
-              <Oracle oracle={oracle} />
-            </div>
-          </div> :
-          <div>
-            {/* <Button onClick={sign}>Please sign</Button> */}
           </div>
+          <div>
+            <Oracle oracle={oracle} />
+          </div>
+        </> : <></>
       }
       <AddQuestionModal isModalOpen={isModalOpen} closeModal={closeModal} />
     </div>

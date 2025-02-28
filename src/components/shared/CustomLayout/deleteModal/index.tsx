@@ -2,12 +2,12 @@ import { Button, Dialog, DialogActions, DialogContent, DialogContentText, Dialog
 import { TransitionProps } from '@mui/material/transitions';
 import React from 'react';
 
-import useContract from "smartcontract-builder/hooks/contract";
 import './index.scss';
 
 interface DeleteModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onConfirm: () => void;
 }
 
 const Transition = React.forwardRef(function Transition(
@@ -17,8 +17,7 @@ const Transition = React.forwardRef(function Transition(
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-const DeleteModal = ({ isOpen, onClose }: DeleteModalProps) => {
-  const { deleteContract } = useContract();
+const DeleteModal = ({ isOpen, onClose, onConfirm }) => {
 
   return (
     <Dialog
@@ -45,7 +44,7 @@ const DeleteModal = ({ isOpen, onClose }: DeleteModalProps) => {
       <DialogActions className="delete-modal-actions">
         <Button
           onClick={() => {
-            deleteContract();
+            onConfirm();
             onClose();
           }}
           color="primary"

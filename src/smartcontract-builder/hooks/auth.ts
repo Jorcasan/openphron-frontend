@@ -2,8 +2,8 @@ import { useContext } from "react";
 import { useAccount } from "wagmi";
 
 import { ContractContext } from "smartcontract-builder/context";
-import { createNotification, showNotification } from "utils";
 import { useEthersSigner } from "utils/useSigner";
+import { createNotification } from "utils";
 
 const useAuth = () => {
   const { state, update } = useContext(ContractContext) as ContractContextValue;
@@ -14,7 +14,7 @@ const useAuth = () => {
     try {
       if (!address) throw new Error("Please connect wallet");
       const _signature = localStorage.getItem(address);
-      if (!_signature) throw new Error("Please signe in wallet");
+      if (!_signature) throw new Error("Please sign in wallet");
       update({ isAuth: true, isLoading: false });
     } catch (error: any) {
       console.error("Error getting signature:", error.message);

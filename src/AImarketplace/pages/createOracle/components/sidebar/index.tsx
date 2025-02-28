@@ -53,7 +53,7 @@ const CSidebar = ({ setOracleId }) => {
             <p className="text-sm mt-3 opacity-70">No Oracles found</p>
           )}
         </div>
-        <Button className="mt-auto" variant="outline" onClick={() => setOracleId(null)} asChild>
+        <Button className="mt-16" variant="outline" onClick={() => setOracleId(null)} asChild>
           <Link to="/contribute">
             <Plus className="mr-1 w-4 h-4" />
             Add New Oracle

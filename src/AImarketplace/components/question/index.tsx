@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Copy } from "lucide-react";
+import { Copy, CopyCheck, Pencil } from "lucide-react";
 
 import {
   Accordion,
@@ -62,53 +62,16 @@ const QuestionAnswer = ({ question, oracle }: any) => {
   }, [ques, answer]);
 
   return (
-    // <div className="accordion-container">
-    //   <div
-    //     className={openPanel === 1 ? "accordion-item open" : "accordion-item"}
-    //   >
-    //     <div className="accordion-header" onClick={() => togglePanel(1)}>
-    //       <span className="span">{capitalizeSentences(question.question)}</span>
-    //       <span className={`accordion-icon ${openPanel === 1 ? "open" : ""}`}>
-    //         +
-    //       </span>
-    //     </div>
-
-    //     {openPanel === 1 && (
-    //       <div className="accordion-content" onClick={editOnlyOwner}>
-    //         {isDisabled ? (
-    //           <div className="answer div">{capitalizeSentences(answer)}</div>
-    //         ) : (
-    //           <textarea
-    //             disabled={isDisabled}
-    //             rows={5}
-    //             value={answer}
-    //             onChange={(e) => setAnswer(e.target.value)}
-    //             className="answer"
-    //           />
-    //         )}
-
-    //         {oracle && oracle.owner == signer._address && (
-    //           <>
-    //             {!isDisabled && (
-    //               <Button onClick={updateQuestion}>Update Question</Button>
-    //             )}
-    //           </>
-    //         )}
-    //       </div>
-    //     )}
-    //   </div>
-    // </div>
-
-    <Accordion type="single" collapsible>
+    <Accordion type="single" collapsible className="w-full max-w-3xl mx-auto">
       <AccordionItem
         value="item-1"
-        className="bg-gradient-to-r from-purple-100 to-blue-100 rounded-2xl shadow-md overflow-hidden"
+        className="bg-gradient-to-r from-purple-100 to-blue-100 rounded-2xl shadow-md overflow-hidden my-3"
       >
         {
           isDisabled ? (
             <AccordionTrigger
               onCanPlay={() => togglePanel(1)}
-              className="px-6 py-4 text-left text-primary hover:text-purple-600 font-semibold"
+              className="px-6 py-4 text-left text-primary hover:text-purple-600 font-semibold text-lg"
             >
               {ques}
             </AccordionTrigger>
@@ -116,42 +79,50 @@ const QuestionAnswer = ({ question, oracle }: any) => {
             <Input
               value={ques}
               onChange={(e) => setQues(e.target.value)}
-              className="answer border-gray-300 bg-white"
+              className="answer border-gray-300 bg-white w-full my-4 mx-6 text-lg"
             />
           )
         }
         <AccordionContent
-          onDoubleClick={editOnlyOwner}
-          className="cursor-pointer flex flex-col space-y-3 px-6 pb-4 text-black/70"
+          className="cursor-pointer flex flex-col space-y-3 px-6 pb-4 text-black/70 w-full"
         >
           {isDisabled ? (
-            <div className="answer div">{capitalizeSentences(answer)}</div>
+            <div className="answer div flex min-h-[50px] items-center text-lg w-full">
+              <span className="truncate flex-1 pr-4">{answer}</span>
+              <span className="flex-shrink-0">
+                <Pencil size={20} onClick={editOnlyOwner} />
+              </span>
+            </div>
           ) : (
             <>
               {
                 signer?._address === oracle.owner && (
-                  isCopied ? (
-                    <div className="text-green-500">Copied!</div>
-                  ) : (
-                    <Copy size={15} onClick={() => copyToClipboard(question.id, setIsCopied)} />
-                  )
+                  <span className="flex justify-end mt-2">
+                    {isCopied ? (
+                      <CopyCheck size={16} />
+                    ) : (
+                      <Copy size={16} onClick={() => copyToClipboard(question.id, setIsCopied)} />
+                    )}
+                  </span>
                 )
               }
               <Textarea
                 disabled={isDisabled}
-                rows={5}
+                rows={3}
                 value={answer}
-                onChange={(e) => setAnswer(e.target.value)}
-                className="answer border-gray-300 bg-white"
+                onChange={(e) => setAnswer(capitalizeSentences(e.target.value))}
+                className="answer border-gray-300 bg-white text-lg min-h-[90px] w-full"
               />
             </>
           )}
-
           {oracle && oracle.owner === (signer && signer._address) && (
             <>
               {!isDisabled && (
-                <Button onClick={handleUpdateQuestion}>
-                  {isChanged ? "Update Question" : "Close"}
+                <Button 
+                  onClick={handleUpdateQuestion}
+                  className="w-[120px] h-[36px] text-base mt-2"
+                >
+                  {isChanged ? "Update" : "Done"}
                 </Button>
               )}
             </>
