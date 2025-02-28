@@ -1,7 +1,6 @@
 import { ethers } from "ethers";
 
 import serverProvider from "AImarketplace/service/serverProvider";
-import { marketplaceContract } from "AImarketplace/blockchain";
 import { useGlobalContext } from "AImarketplace/context";
 import { useEthersSigner } from "utils/useSigner";
 import { checkError } from "utils";
@@ -50,8 +49,7 @@ const useOracles = () => {
             // );
             // await tx.wait();
             const result = await serverProvider.createOracle({ name, description, subscriptionPrice: price });
-            checkError(result);
-            _addOracle(result);
+            await _addOracle(result);
             await updateOracles();
 
             console.log("Oracle created successfully.");
@@ -69,8 +67,8 @@ const useOracles = () => {
         }
     }
 
-    const _addOracle = (oracle: any) => {
-        if(!oracle) return;
+    const _addOracle = async (oracle: any) => {
+        if (!oracle) return;
         update({ oracles: [...state.oracles, oracle] });
     }
 

@@ -14,7 +14,6 @@ const Oracle = ({ oracle }: { oracle: Oracle }) => {
   return (
     <div className="card" onClick={onDetail}>
       <img src={image} alt="Sports Information" />
-
       <div className="card-content">
         <h2>{oracle.name}</h2>
         <p>{oracle.description}</p>

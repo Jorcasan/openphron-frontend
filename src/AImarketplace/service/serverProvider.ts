@@ -79,13 +79,29 @@ const serverProvider = {
   },
   getSubscriptionForUser: async (): Promise<any> => {
     serverProvider.setAuthentication();
-    let response = await axios.get(serverProvider.serverUrl + "/subscription/user");
+    let response = await axios.get(
+      serverProvider.serverUrl + "/subscription/user"
+    );
     return response.data;
   },
   getSubscriptionForOracle: async (oracleId: String): Promise<any> => {
     serverProvider.setAuthentication();
     let response = await axios.post(
       serverProvider.serverUrl + "/subscription/oracle/" + oracleId
+    );
+    return response.data;
+  },
+  removeOracle: async (oracleId: string | null): Promise<any> => {
+    serverProvider.setAuthentication();
+    let response = await axios.delete(
+      serverProvider.serverUrl + "/oracle/" + oracleId
+    );
+    return response.data;
+  },
+  changeOracleName: async (oracleId: string | null, name: string): Promise<any> => {
+    serverProvider.setAuthentication();
+    let response = await axios.post(
+      serverProvider.serverUrl + "/oracle/rename", { oracleId, name }
     );
     return response.data;
   }

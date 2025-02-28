@@ -37,9 +37,11 @@ interface SubScription {
 interface UseOracleReturn {
   oracleId: string | null;
   oracle: Oracle | undefined;
+  renameOracle: (name: string) => Promise<void>;
   subscribe: (userContract: string) => Promise<void>;
   updateQuestion: (data: any) => Promise<void>;
   changeOracleId: (id: string | null) => void;
+  removeOracle: (oracleId: string) => Promise<void>;
 }
 
 interface UseOraclesReturn {

@@ -16,9 +16,8 @@ const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void 
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
-            if (sharedModalRef.current && !sharedModalRef.current.contains(event.target as Node)) {
+            if (sharedModalRef.current && !sharedModalRef.current.contains(event.target as Node))
                 onClose();
-            }
         };
 
         setShareLink("");
@@ -28,10 +27,6 @@ const ShareModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void 
         setIsShared(false);
         // return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [onClose]);
-
-    useEffect(() => {
-        console.log("isShared: ", isShared)
-    }, [isShared])
 
     const handleShare = async () => {
         const accessToken = await shareContract(currentContractId, isPublic);

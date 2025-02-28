@@ -52,12 +52,40 @@ const useOracle = (): UseOracleReturn => {
         update({ oracleId });
     };
 
+    const renameOracle = async (name: string) => {
+        try {
+            await serverProvider.changeOracleName(state.oracleId, name);
+            const oracles = state.oracles.map(oracle => {
+                if (oracle.id === state.oracleId) {
+                    return { ...oracle, name };
+                }
+                return oracle;
+            });
+            update({ oracles });
+        } catch (error: any) {
+            console.error("changeOracleNameError: ", error.message);
+        }
+    }
+
+    const removeOracle = async () => {
+        try {
+            await serverProvider.removeOracle(state.oracleId);
+            const filteredOracles = state.oracles.filter(oracle => oracle.id !== state.oracleId);
+            update({ oracles: filteredOracles, oracleId: null });
+        } catch (error: any) {
+            console.error("removeOracleError: ", error.message);
+            throw error;
+        }
+    };
+
     return {
         oracleId: state.oracleId,
         oracle,
         subscribe,
         updateQuestion,
-        changeOracleId
+        changeOracleId,
+        renameOracle,
+        removeOracle,
     };
 };
 

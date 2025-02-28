@@ -1,7 +1,7 @@
 import { Menu, MenuItem, IconButton } from "@mui/material";
 import { Edit, Delete, Share } from "@mui/icons-material";
-import { useState, useRef, useContext } from "react";
 import { MoreVertical, Plus } from "lucide-react";
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 
 import {
@@ -11,7 +11,6 @@ import {
   TooltipProvider,
 } from "components/ui/tooltip";
 import useContracts from "smartcontract-builder/hooks/contracts";
-import { ContractContext } from "smartcontract-builder/context";
 import useContract from "smartcontract-builder/hooks/contract";
 import { formatText } from "smartcontract-builder/utils";
 import phronEyeSrc from "assets/phron-eye.png";
@@ -21,7 +20,7 @@ import ShareModal from "./shareModal";
 
 function ContractSidebar() {
   const { contracts, contractId, changeContract } = useContracts();
-  const { renameContract } = useContract();
+  const { renameContract, deleteContract } = useContract();
 
   const [isDeleteModalVisible, setDeleteModalVisible] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -29,12 +28,13 @@ function ContractSidebar() {
   const [editingName, setEditingName] = useState("");
   const [isShareModalVisible, setIsShareModalVisible] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const handleMenuClick = (
     index: number,
     event: React.MouseEvent<HTMLElement>
   ) => {
-    changeContract(index);
+    setSelectedIndex(index);
     setAnchorEl(event.currentTarget);
   };
 
@@ -52,16 +52,18 @@ function ContractSidebar() {
     handleMenuClose();
   }
 
-  const handleRenameContract = (index: number) => {
-    setEditingIndex(index);
-    setEditingName(contracts[index].name);
-    handleMenuClose();
-    // Focus the input after render
-    setTimeout(() => {
-      if (inputRef.current) {
-        inputRef.current.focus();
-      }
-    }, 0);
+  const handleRenameContract = () => {
+    if (selectedIndex !== null) {
+      setEditingIndex(selectedIndex);
+      setEditingName(contracts[selectedIndex].name);
+      handleMenuClose();
+      // Focus the input after render
+      setTimeout(() => {
+        if (inputRef.current) {
+          inputRef.current.focus();
+        }
+      }, 0);
+    }
   };
 
   const handleRenameSubmit = async (index: number) => {
@@ -82,7 +84,7 @@ function ContractSidebar() {
     <div id="agent-sidebar"
       className="p-5 bg-white rounded-2xl lg:flex flex-col justify-center"
     >
-      <DeleteModal isOpen={isDeleteModalVisible} onClose={() => setDeleteModalVisible(false)} />
+      <DeleteModal item={'Contract'} isOpen={isDeleteModalVisible} onClose={() => setDeleteModalVisible(false)} onConfirm={deleteContract} />
       <ShareModal isOpen={isShareModalVisible} onClose={() => setIsShareModalVisible(false)} />
       <div>
         <div className="flex items-center gap-2 mb-4">
@@ -124,7 +126,7 @@ function ContractSidebar() {
               ) : (
                 <span
                   onClick={() => changeContract(index)}
-                  onDoubleClick={() => handleRenameContract(index)}
+                  onDoubleClick={() => handleRenameContract()}
                   className={`overflow-hidden whitespace-nowrap text-ellipsis flex-grow cursor-pointer text-sm ${contractId === index ? "font-bold" : ""
                     }`}
                   dangerouslySetInnerHTML={{
@@ -167,7 +169,7 @@ function ContractSidebar() {
                   <Share fontSize="small" sx={{ mr: 1 }} />
                   Share
                 </MenuItem>
-                <MenuItem onClick={() => handleRenameContract(contractId)}>
+                <MenuItem onClick={handleRenameContract}>
                   <Edit fontSize="small" sx={{ mr: 1 }} />
                   Rename
                 </MenuItem>
@@ -189,19 +191,6 @@ function ContractSidebar() {
           Add New Contract
         </Link>
       </Button>
-      {/* <div className="mode-selection flex items-center mt-4">
-        <Checkbox id="mode-checkbox"
-          sx={{
-            color: purple[800],
-            '&.Mui-checked': {
-              color: purple[600],
-            },
-          }}
-          defaultChecked className="mode-selection-checkbox"
-          onChange={handleChatModeChange}
-        />
-        <label htmlFor="mode-checkbox" className="mode-selection-text cursor-pointer" >Common Mode</label>
-      </div> */}
     </div>
   );
 }

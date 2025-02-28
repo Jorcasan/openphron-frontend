@@ -7,9 +7,12 @@ import useAuth from "smartcontract-builder/hooks/auth";
 import AddQuestionModal from '../addQuestion-modal'
 import { Button } from "components/ui/button";
 import "./index.scss";
+import useOracle from "AImarketplace/hooks/useOracle";
+import useOracles from "AImarketplace/hooks/useOracles";
 
 const MainPanel = ({ oracle }) => {
   const { questions } = useQuestions();
+  const { oracles } = useOracles();
   const { isAuth, sign } = useAuth();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -20,30 +23,27 @@ const MainPanel = ({ oracle }) => {
   return (
     <div className="flex gap-4 items-start justify-between md:pl-4">
       {
-        isAuth ?
-          <>
-            <div className="questions space-y-4 pt-10 md:pt-0 w-full">
-              <h2 className="mb-4 font-semibold text-2xl">Questions</h2>
-              {questions &&
-                questions.map((q, index) =>
-                  q.oracleId === oracle.id ? (
-                    <QuestionAnswer
-                      key={index}
-                      question={q}
-                      oracle={oracle}
-                      questionId={q.id}
-                    />
-                  ) : null
-                )}
-              <div className="w-full">
-                <Button onClick={openModal}>Add Question</Button>
-              </div>
+        isAuth && oracles.length > 0 ? <>
+          <div className="questions space-y-4 pt-10 md:pt-0 w-full">
+            <h2 className="mb-4 font-semibold text-2xl">Questions</h2>
+            {questions && questions.map((q, index) =>
+              q.oracleId === oracle.id ? (
+                <QuestionAnswer
+                  key={index}
+                  question={q}
+                  oracle={oracle}
+                  questionId={q.id}
+                />
+              ) : null
+            )}
+            <div className="w-full">
+              <Button onClick={openModal}>Add Question</Button>
             </div>
-            <Oracle oracle={oracle} />
-          </> :
-          <div>
-            {/* <Button onClick={sign}>Please sign</Button> */}
           </div>
+          <div>
+            <Oracle oracle={oracle} />
+          </div>
+        </> : <></>
       }
       <AddQuestionModal isModalOpen={isModalOpen} closeModal={closeModal} />
     </div>
