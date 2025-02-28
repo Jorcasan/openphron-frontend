@@ -7,9 +7,12 @@ import useAuth from "smartcontract-builder/hooks/auth";
 import AddQuestionModal from '../addQuestion-modal'
 import { Button } from "components/ui/button";
 import "./index.scss";
+import useOracle from "AImarketplace/hooks/useOracle";
+import useOracles from "AImarketplace/hooks/useOracles";
 
 const MainPanel = ({ oracle }) => {
   const { questions } = useQuestions();
+  const { oracles } = useOracles();
   const { isAuth, sign } = useAuth();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -20,7 +23,7 @@ const MainPanel = ({ oracle }) => {
   return (
     <div className="flex gap-4 items-start justify-between md:pl-4">
       {
-        isAuth ? <>
+        isAuth && oracles.length > 0 ? <>
           <div className="questions space-y-4 pt-10 md:pt-0 w-full">
             <h2 className="mb-4 font-semibold text-2xl">Questions</h2>
             {questions && questions.map((q, index) =>

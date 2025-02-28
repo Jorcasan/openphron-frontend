@@ -46,7 +46,7 @@ const QuestionAnswer = ({ question, oracle }: any) => {
 
   const editOnlyOwner = () => {
     if (!signer) return;
-    if (oracle.owner !== (signer && signer._address)) return;
+    if (oracle.owner !== signer?._address) return;
     console.log("owner");
     setIsDisabled(false);
   };
@@ -79,7 +79,7 @@ const QuestionAnswer = ({ question, oracle }: any) => {
             <Input
               value={ques}
               onChange={(e) => setQues(e.target.value)}
-              className="answer border-gray-300 bg-white w-full my-4 mx-6 text-lg"
+              className="answer border-gray-300 bg-white my-4 mx-6 text-lg w-[89%]"
             />
           )
         }
@@ -118,7 +118,7 @@ const QuestionAnswer = ({ question, oracle }: any) => {
           {oracle && oracle.owner === (signer && signer._address) && (
             <>
               {!isDisabled && (
-                <Button 
+                <Button
                   onClick={handleUpdateQuestion}
                   className="w-[120px] h-[36px] text-base mt-2"
                 >

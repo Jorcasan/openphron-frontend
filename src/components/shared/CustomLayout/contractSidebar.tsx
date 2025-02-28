@@ -84,7 +84,7 @@ function ContractSidebar() {
     <div id="agent-sidebar"
       className="p-5 bg-white rounded-2xl lg:flex flex-col justify-center"
     >
-      <DeleteModal isOpen={isDeleteModalVisible} onClose={() => setDeleteModalVisible(false)} onConfirm={deleteContract} />
+      <DeleteModal item={'Contract'} isOpen={isDeleteModalVisible} onClose={() => setDeleteModalVisible(false)} onConfirm={deleteContract} />
       <ShareModal isOpen={isShareModalVisible} onClose={() => setIsShareModalVisible(false)} />
       <div>
         <div className="flex items-center gap-2 mb-4">

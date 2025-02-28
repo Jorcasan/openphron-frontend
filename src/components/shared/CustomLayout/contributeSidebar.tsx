@@ -92,15 +92,26 @@ const ContributeSideBar = () => {
                             if (e.key === 'Enter') handleRenameSubmit(index);
                             if (e.key === 'Escape') setEditingIndex(null);
                         }}
-                        className="flex-grow bg-transparent border-none focus:outline-none focus:ring-1 focus:ring-blue-500 rounded"
+                        className="
+                            flex-grow bg-transparent
+                            border-none focus:outline-none
+                            focus:ring-2 focus:ring-blue-500/50
+                            rounded px-2 py-1
+                            text-sm font-medium
+                        "
                         onClick={(e) => e.stopPropagation()}
                     />
                 ) : (
                     <span
                         onClick={() => handleChangeOracle(oracle.id)}
                         onDoubleClick={() => handleRenameOracle()}
-                        className={`overflow-hidden whitespace-nowrap text-ellipsis flex-grow cursor-pointer text-sm 
-                            ${isSelected ? "font-bold" : ""}`}
+                        className={`
+                            overflow-hidden whitespace-nowrap text-ellipsis
+                            flex-grow cursor-pointer text-sm
+                            transition-colors duration-200
+                            px-2 py-1
+                            ${isSelected ? "font-semibold" : "font-medium"}
+                        `}
                         dangerouslySetInnerHTML={{ __html: formatText(oracle.name) }}
                     />
                 )}
@@ -110,12 +121,22 @@ const ContributeSideBar = () => {
                             <IconButton
                                 onClick={(e) => handleMenuClick(oracle.id, index, e)}
                                 aria-label="More options"
-                                className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                                className="
+                                    text-muted-foreground
+                                    hover:text-destructive hover:bg-destructive/10
+                                    transition-colors duration-200
+                                    rounded-full
+                                    p-1
+                                "
                             >
                                 <MoreVertical className="h-4 w-4" />
                             </IconButton>
                         </TooltipTrigger>
-                        <TooltipContent>More Options</TooltipContent>
+                        <TooltipContent 
+                            className="bg-white px-3 py-1.5 text-sm font-medium shadow-lg"
+                        >
+                            More Options
+                        </TooltipContent>
                     </Tooltip>
                 </TooltipProvider>
                 <Menu
@@ -124,24 +145,28 @@ const ContributeSideBar = () => {
                     onClose={handleMenuClose}
                     sx={{
                         '& .MuiPaper-root': {
-                            backgroundColor: '#f0f0f0',
-                            boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.1)',
-                            borderRadius: '8px',
+                            backgroundColor: '#ffffff',
+                            boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.08)',
+                            borderRadius: '12px',
+                            padding: '4px',
                         },
                         '& .MuiMenuItem-root': {
+                            borderRadius: '8px',
+                            margin: '2px',
+                            padding: '8px 16px',
                             '&:hover': {
-                                backgroundColor: '#e0e0e0',
+                                backgroundColor: '#f8f9fa',
                             },
                         },
                     }}
                 >
                     <MenuItem onClick={handleRenameOracle}>
                         <Edit fontSize="small" sx={{ mr: 1 }} />
-                        Rename
+                        <span className="text-sm font-medium">Rename</span>
                     </MenuItem>
                     <MenuItem onClick={handleDeleteOracle}>
                         <Delete fontSize="small" sx={{ mr: 1, color: '#e53e3e' }} />
-                        Delete
+                        <span className="text-sm font-medium">Delete</span>
                     </MenuItem>
                 </Menu>
             </div>
@@ -149,9 +174,16 @@ const ContributeSideBar = () => {
     };
 
     return (
-        <div id="contribute-sidebar" className="p-5 bg-white rounded-2xl lg:flex flex-col justify-center">
+        <div id="contribute-sidebar" className="
+            p-5 bg-white rounded-2xl
+            lg:flex flex-col justify-center
+            transition-shadow duration-200
+        ">
             <div>
-                <div className="flex items-center gap-2 mb-4">
+                <div className="
+                    flex items-center gap-3 mb-4
+                    px-2 py-1
+                ">
                     <img
                         src={phronEyeSrc}
                         alt="phron icon"
@@ -161,31 +193,47 @@ const ContributeSideBar = () => {
                     />
                     <h2 className="text-lg font-semibold">Contribute</h2>
                 </div>
-                <div className="overflow-auto max-h-[41vh] space-y-3 scrollbar-hide">
+                <div className="
+                    overflow-auto max-h-[41vh]
+                    space-y-2 scrollbar-hide
+                    px-1
+                ">
                     {userOracles.length > 0 ? (
                         userOracles.map(renderOracleItem)
                     ) : (
-                        <p className="text-sm mt-3 opacity-70">No Oracles found</p>
+                        <p className="text-sm mt-3 opacity-70 px-2">No Oracles found</p>
                     )}
                 </div>
             </div>
             <DeleteModal
+                item={'Oracle'}
                 isOpen={isDeleteModalVisible}
                 onClose={() => setDeleteModalVisible(false)}
                 onConfirm={removeOracle}
             />
-            <Button className="mt-4 mb-4" variant="outline" onClick={() => handleChangeOracle(null)} asChild>
-                <Link to="/contribute">
-                    <Plus className="mr-1 w-4 h-4" />
-                    Add New Oracle
-                </Link>
-            </Button>
-            <Button variant="outline" asChild>
-                <Link to='/apikey'>
-                    <KeyRound className="w-4 h-4" />
-                    Get API key
-                </Link>
-            </Button>
+            <div className="space-y-3 mt-4">
+                <Button 
+                    variant="outline" 
+                    onClick={() => handleChangeOracle(null)} 
+                    asChild
+                    className="w-full transition-all duration-200 hover:shadow-sm"
+                >
+                    <Link to="/contribute" className="flex items-center justify-center gap-2">
+                        <Plus className="h-4 w-4" />
+                        <span>Add New Oracle</span>
+                    </Link>
+                </Button>
+                <Button 
+                    variant="outline" 
+                    asChild
+                    className="w-full transition-all duration-200 hover:shadow-sm"
+                >
+                    <Link to='/apikey' className="flex items-center justify-center gap-2">
+                        <KeyRound className="h-4 w-4" />
+                        <span>Get API key</span>
+                    </Link>
+                </Button>
+            </div>
         </div>
     );
 };
