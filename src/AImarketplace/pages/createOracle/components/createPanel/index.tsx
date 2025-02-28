@@ -3,7 +3,6 @@ import { useState } from "react";
 
 import useOracles from "AImarketplace/hooks/useOracles";
 import useAuth from "smartcontract-builder/hooks/auth";
-import useOracle from "AImarketplace/hooks/useOracle";
 import { Textarea } from "components/ui/textarea";
 import phronEyeSrc from "assets/phron-eye.png";
 import { Button } from "components/ui/button";
@@ -14,7 +13,6 @@ const CreatePanel = () => {
   const navigate = useNavigate();
 
   const { oracles, createOracle } = useOracles();
-  const { changeOracleId } = useOracle();
   const { isAuth, sign } = useAuth();
 
   const [description, setDescription] = useState("");
@@ -28,8 +26,9 @@ const CreatePanel = () => {
     }
     try {
       await createOracle({ name, description, price });
-      changeOracleId(oracles[oracles.length - 1]?.id);
-      navigate('/contribute')
+      setDescription("");
+      setPrice("");
+      setName("");
     } catch (err) {
       console.log(err);
     }
