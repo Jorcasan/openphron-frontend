@@ -42,7 +42,7 @@ const useOracle = (): UseOracleReturn => {
     const updateQuestion = async (data: any): Promise<void> => {
         try {
             await serverProvider.updateQuestion(data);
-            const result = await updateQuestions();
+            await updateQuestions();
         } catch (error: any) {
             console.error("updateQuestionError: ", error.message);
         }
