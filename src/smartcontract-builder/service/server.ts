@@ -99,18 +99,13 @@ const serverProvider = {
     return response.data;
   },
   addDeployedContract: async (data: any) => {
-    serverProvider.setAuthentication();
-    const response = await axios.post(
-      serverProvider.serverUrl + "/contract/deployed",
-      data
-    );
+    serverProvider.setAuthentication()
+    const response = await axios.post(serverProvider.serverUrl + "/contract/deployed", data);
     return response.data;
   },
   getDeployedContract: async (id: any) => {
     serverProvider.setAuthentication();
-    const response = await axios.get(
-      serverProvider.serverUrl + `/contract/user/deployed/${id}`
-    );
+    const response = await axios.get(serverProvider.serverUrl + `/contract/user/deployed/${id}`);
     return response.data;
   },
   saveError: async (error: any) => {

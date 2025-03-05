@@ -14,6 +14,8 @@ const useToDeployContract = () => {
 
   const saveToLocalStorage = ({ address, abi, chainId }: any) => {
     try {
+      console.log("saveToLocalStorage", address, abi, chainId);
+      if(!address || !abi || !chainId) throw new Error("Invalid Parameters");
       const contractToDeploy = {
         userAddress: account.address,
         address,
@@ -62,7 +64,7 @@ const useToDeployContract = () => {
       if (!deployedContracts) {
         deployedContracts = await serverProvider.getDeployedContract(currentContract.id);
         if (!deployedContracts) return [];
-      }
+      } 
 
       return deployedContracts.reverse().map((item: any) => ({
         ...item, contract: new Contract(item.address, item.abi, signer),

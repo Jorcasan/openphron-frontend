@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Oracle from "AImarketplace/pages/oracleLists/components/oracle";
 import QuestionAnswer from "AImarketplace/components/question";
@@ -12,7 +12,8 @@ import useOracles from "AImarketplace/hooks/useOracles";
 
 const MainPanel = ({ oracle }) => {
   const { questions } = useQuestions();
-  const { oracles } = useOracles();
+  const { userOracles } = useOracles();
+  const { oracleId, changeOracleId } = useOracle();
   const { isAuth, sign } = useAuth();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -20,11 +21,15 @@ const MainPanel = ({ oracle }) => {
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
+  useEffect(() => {
+    changeOracleId(userOracles[0].id);
+  }, [])
+
   return (
     <div className="flex gap-4 items-start justify-between md:pl-4">
       {
-        isAuth && oracles.length > 0 ? <>
-          <div className="questions space-y-4 pt-10 md:pt-0 w-full">
+        isAuth && userOracles.length > 0 ? <>
+          <div className="questions space-y-4 pt-10 md:pt-0 w-[700px]">
             <h2 className="mb-4 font-semibold text-2xl">Questions</h2>
             {questions && questions.map((q, index) =>
               q.oracleId === oracle.id ? (

@@ -40,7 +40,7 @@ const useContract = () => {
     }));
   }, [currentContract, workflow]);
 
-  const reviewerStepId = workflow?.assistors.findIndex((assist: any) => assist.name === "reviewer");
+  const reviewerStepId = workflow?.parameters.contractNode;
 
   const contractCode: string = useMemo(() => {
     if (!reviewerStepId || !results[reviewerStepId]) return "";
@@ -49,7 +49,7 @@ const useContract = () => {
 
   const testCode: string = useMemo(() => {
     if (!reviewerStepId || !results[reviewerStepId + 1]) return "";
-    return results[reviewerStepId]?.content;
+    return results[reviewerStepId + 1]?.content;
   }, [results]);
 
   const createContract = async (idea: string, chatMode: string) => {
@@ -65,6 +65,7 @@ const useContract = () => {
         chatMode: chatMode,
       };
       let contract = await serverProvider.createContract(data);
+      if(!contract._id) throw new Error("Network Error!");
       checkError(contract);
       updateTypingMessage(contract._id, 0, 1);
 
@@ -213,11 +214,11 @@ const useContract = () => {
     update({ isFinalStep: true });
   };
 
-  const renameContract = async (name: string, contract_Id: string) => {
-    const result = await serverProvider.renameContract(name, contract_Id);
+  const renameContract = async (name: string) => {
+    const result = await serverProvider.renameContract(name, currentContract._id);
     if (result.res === 'success') {
       const _contracts = state.contracts.map((contract) => {
-        if (contract._id === contract_Id) contract.name = name;
+        if (contract._id === currentContract._id) contract.name = name;
         return contract;
       })
       update({ ...state, contracts: _contracts })
@@ -238,7 +239,7 @@ const useContract = () => {
 
   const compileContract = async (): Promise<any> => {
     try {
-      if (!contractCode) throw new Error("ContracctCode is wrong!");
+      if (!contractCode) throw new Error("ContractCode is wrong!");
       let reply = await serverProvider.compileContract(contractCode);
       checkError(reply);
       return reply;

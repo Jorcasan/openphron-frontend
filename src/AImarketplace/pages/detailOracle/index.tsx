@@ -1,21 +1,23 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { Copy } from "lucide-react";
+import { Copy, MoreVertical } from "lucide-react";
 import { useAccount } from "wagmi";
 
 import useSubscription from "../../hooks/useSubscription";
 import { Button } from "../../../components/ui/button";
 import QuestionAnswer from "../../components/question";
+import CodeModal from "api-key/components/codeModal";
 import useQuestions from "../../hooks/useQuestions";
 import TextField from "../../components/textField";
 import image from "../../assets/oracleImage.webp";
+import { updateFeeds_guide } from "api-key/utils";
 import useOracle from "../../hooks/useOracle";
 import Modal from "../../components/modal";
 import { copyToClipboard } from "utils";
 import "./index.scss";
+import { IconButton, Menu, MenuItem } from "@mui/material";
 
 const DetailOracle = () => {
-  const { address } = useAccount();
   const { id } = useParams();
 
   const { oracle, subscribe, changeOracleId } = useOracle() as UseOracleReturn;
@@ -25,11 +27,17 @@ const DetailOracle = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isData, setIsData] = useState("Loading...");
   const [isCopied, setIsCopied] = useState(false);
+  const [isCodeModal, setIsCodeModal] = useState(false);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
-  const isOwner = oracle?.owner === address;
+  const handleMenuClick = (
+    event: React.MouseEvent<HTMLElement>
+  ) => {
+    setAnchorEl(event.currentTarget);
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -57,6 +65,7 @@ const DetailOracle = () => {
             isModalOpen={isModalOpen}
             closeModal={closeModal}
           />
+          <CodeModal isOpen={isCodeModal} onClose={() => setIsCodeModal(false)} title="How to get updated data?" content={updateFeeds_guide} isUser={true} />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="w-full space-y-4 bg-white p-1 rounded-2xl max-h-[280px] ">
               <img src={image} alt="oracle-detail-image" className="rounded-xl" />
@@ -67,12 +76,23 @@ const DetailOracle = () => {
                   <h2 className="text-3xl font-bold text-blue-800 mb-4">
                     {name}
                   </h2>
-                  {isOwner && (isCopied ? (
-                    <span className="text-green-400">Copied!</span>
-                  ) : (
-                    <Copy size={15} className="cursor-pointer" onClick={() => isOwner && copyToClipboard(oracle.id, setIsCopied)} />
-                  ))
-                  }
+                  <IconButton onClick={handleMenuClick}>
+                    <MoreVertical className="h-4 w-4" />
+                  </IconButton>
+                  <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)}>
+                    <MenuItem onClick={() => {
+                      setAnchorEl(null);
+                      copyToClipboard(oracle.id, setIsCopied, "Id copied to clipboard");
+                    }}>
+                      <span className="text-blue-500 cursor-pointer">id</span>
+                    </MenuItem>
+                    <MenuItem onClick={() => {
+                      setAnchorEl(null);
+                      copyToClipboard(oracle.owner, setIsCopied, "Owner's address has been copied to the clipboard");
+                    }}>
+                      <span className="text-blue-500 cursor-pointer">owner</span>
+                    </MenuItem>
+                  </Menu>
                 </div>
                 <p className="text-gray-600 mb-4">{description} </p>
                 <div className="flex flex-wrap gap-4 justify-between items-center">
@@ -84,6 +104,7 @@ const DetailOracle = () => {
                   >
                     Subscribe
                   </Button>
+                  <Button size={'sm'} onClick={() => setIsCodeModal(true)} >how</Button>
                 </div>
               </div>
             </div>
@@ -124,6 +145,7 @@ const SubScribleModal = ({ subscribe, isModalOpen, closeModal }) => {
     try {
       setLoading(true);
       const data = await subscribeForSign(contractAddress);
+      console.log({ data })
       await subscribe(data);
       setLoading(false);
       closeModal();

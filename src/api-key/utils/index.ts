@@ -17,12 +17,6 @@ const updateData = async (apiKey: string, authAddress: string, updateRequest: Up
       {\n\
         contents: [updateRequest],\n\
       },\n\
-      {\n\
-        headers: {\n\
-          'Content-Type': 'application/json',\n\
-          'Authentication': authAddress,\n\
-        },\n\
-      }\n\
     );\n\
 \n\
     if (response.data.success === false) {\n\
@@ -61,12 +55,6 @@ const updateData = async (apiKey, authAddress, updateRequest) => {\n\
             {\n\
                 contents: [updateRequest],\n\
             },\n\
-            {\n\
-                headers: {\n\
-                    'Content-Type': 'application/json',\n\
-                    'Authentication': authAddress,\n\
-                },\n\
-            }\n\
         );\n\
 \n\
     if (response.data.success === false) {\n\
@@ -98,7 +86,6 @@ updateData(apiKey, authAddress, updateRequest);\n\
 
 export const quickstart_guide = `curl "http://localhost:9001/v1/models/mistral/updateData/?apiKey=yRAuH0Vb3PLrKk2l58AsdstNLZ58YD"
 -H 'Content-Type: application/json'        
--H 'Authentication: YOUR_ADDRESS'
 -X POST 
 -d '{ 
   "contents": [{
@@ -110,3 +97,8 @@ export const quickstart_guide = `curl "http://localhost:9001/v1/models/mistral/u
         "answer": "Paris"
         }] 
    }'`;
+
+export const updateFeeds_guide = `curl "http://localhost:9001/get/update_feeds/:questionId"
+-H 'Content-Type: application/json'
+-X POST
+`;

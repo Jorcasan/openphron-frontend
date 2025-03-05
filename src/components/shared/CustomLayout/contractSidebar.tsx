@@ -20,7 +20,7 @@ import ShareModal from "./shareModal";
 
 function ContractSidebar() {
   const { contracts, contractId, changeContract } = useContracts();
-  const { renameContract, deleteContract } = useContract();
+  const { currentContract, renameContract, deleteContract } = useContract();
 
   const [isDeleteModalVisible, setDeleteModalVisible] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -28,13 +28,12 @@ function ContractSidebar() {
   const [editingName, setEditingName] = useState("");
   const [isShareModalVisible, setIsShareModalVisible] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const handleMenuClick = (
     index: number,
     event: React.MouseEvent<HTMLElement>
   ) => {
-    setSelectedIndex(index);
+    changeContract(index);
     setAnchorEl(event.currentTarget);
   };
 
@@ -53,22 +52,22 @@ function ContractSidebar() {
   }
 
   const handleRenameContract = () => {
-    if (selectedIndex !== null) {
-      setEditingIndex(selectedIndex);
-      setEditingName(contracts[selectedIndex].name);
-      handleMenuClose();
-      // Focus the input after render
-      setTimeout(() => {
-        if (inputRef.current) {
-          inputRef.current.focus();
-        }
-      }, 0);
-    }
-  };
+    setEditingIndex(contractId);
+    changeContract(contractId);
+    setEditingName(currentContract.name);
+    handleMenuClose();
+    // Focus the input after render
+    setTimeout(() => {
+      if (inputRef.current) {
+        inputRef.current.focus();
+      }
+    }, 0);
+  }
+
 
   const handleRenameSubmit = async (index: number) => {
-    if (editingName.trim() && editingName !== contracts[index].name) {
-      await renameContract(editingName, contracts[index]._id);
+    if (editingName.trim() && editingName !== currentContract.name) {
+      await renameContract(editingName);
     }
     setEditingIndex(null);
   };
@@ -112,7 +111,7 @@ function ContractSidebar() {
                   type="text"
                   value={editingName}
                   onChange={(e) => setEditingName(e.target.value)}
-                  onBlur={() => handleRenameSubmit(index)}
+                  // onBlur={() => handleRenameSubmit(index)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       handleRenameSubmit(index);
@@ -125,8 +124,8 @@ function ContractSidebar() {
                 />
               ) : (
                 <span
-                  onClick={() => changeContract(index)}
-                  onDoubleClick={() => handleRenameContract()}
+                  onClick={() => { changeContract(index); setEditingIndex(null) }}
+                  onDoubleClick={handleRenameContract}
                   className={`overflow-hidden whitespace-nowrap text-ellipsis flex-grow cursor-pointer text-sm ${contractId === index ? "font-bold" : ""
                     }`}
                   dangerouslySetInnerHTML={{

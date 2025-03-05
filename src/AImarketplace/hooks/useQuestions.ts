@@ -10,8 +10,6 @@ const useQuestions = () => {
     const addQuestion = async (question: string, answer: string) => {
         if (!signer) return;
         try {
-            // const tx = await marketplaceContract.connect(signer).addQuestion(state.oracleId, question, answer);
-            // await tx.wait();
             const data = {
                 oracleId: state.oracleId,
                 question,

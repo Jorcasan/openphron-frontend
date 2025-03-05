@@ -5,7 +5,7 @@ const initState: OracleState = {
   questions: [],
   isLoadingOracle: true,
   someOracles: [],
-  oracleId: localStorage.getItem("oracleId") || null,
+  oracleId: null
 };
 
 export const GlobalContext = createContext<OracleContextValue | undefined>(undefined);
@@ -20,10 +20,6 @@ export const OracleContextProvider = ({ children }: any) => {
   const [state, setState] = useState<OracleState>(initState);
 
   const update = useCallback((newState: Partial<OracleState>) => {
-    if (newState.oracleId) {
-      console.log("update oracleId", newState.oracleId);
-      localStorage.setItem("oracleId", newState.oracleId);
-    }
     setState((prevState) => ({ ...prevState, ...newState }));
   }, []);
 

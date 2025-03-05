@@ -2,12 +2,13 @@ import { useMemo } from "react";
 import { ethers } from "ethers";
 
 import serverProvider from "AImarketplace/service/serverProvider";
-import { marketplaceContract } from "AImarketplace/blockchain";
 import { useGlobalContext } from "AImarketplace/context";
 import { useEthersSigner } from "utils/useSigner";
 import useQuestions from "./useQuestions";
+import { useMarketplaceContract } from "../blockchain";
 
 const useOracle = (): UseOracleReturn => {
+    const { marketplaceContract } = useMarketplaceContract();
     const { state, update } = useGlobalContext() as OracleContextValue;
     const { updateQuestions } = useQuestions() as UseQuestionsReturn;
     const { signer } = useEthersSigner();
@@ -23,7 +24,7 @@ const useOracle = (): UseOracleReturn => {
 
         if (!signer || !oracle) return;
         try {
-            const tx = await marketplaceContract.connect(signer).subscribe(
+            const tx = await marketplaceContract.subscribe(
                 oracleId,
                 userContract,
                 price,
@@ -31,7 +32,7 @@ const useOracle = (): UseOracleReturn => {
                 owner,
                 signature,
                 {
-                    value: ethers.utils.parseUnits(String(price))
+                    value: price
                 });
             await tx.wait();
         } catch (error) {

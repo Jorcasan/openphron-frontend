@@ -22,7 +22,7 @@ const ContributeSideBar = () => {
     const { address } = useAccount();
     const navigator = useNavigate();
     const { changeOracleId, oracleId, renameOracle, removeOracle } = useOracle() as UseOracleReturn;
-    const { oracles } = useOracles();
+    const { userOracles } = useOracles();
     const inputRef = useRef<HTMLInputElement>(null);
 
     const [isDeleteModalVisible, setDeleteModalVisible] = useState(false);
@@ -30,8 +30,6 @@ const ContributeSideBar = () => {
     const [editingName, setEditingName] = useState<string>("");
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const [selectedIndex, setSelectedIndex] = useState<any>(null);
-
-    const userOracles = oracles.filter((item) => item.owner === address);
 
     const handleChangeOracle = (id: string | null) => {
         navigator('/contribute');

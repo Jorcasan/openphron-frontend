@@ -1,4 +1,5 @@
-import { ethers } from "ethers";
+import { useMemo } from "react";
+import { useAccount } from "wagmi";
 
 import serverProvider from "AImarketplace/service/serverProvider";
 import { useGlobalContext } from "AImarketplace/context";
@@ -7,8 +8,13 @@ import { checkError } from "utils";
 
 const useOracles = () => {
     const { signer } = useEthersSigner();
-
+    const { address } = useAccount();
     const { state, update } = useGlobalContext() as OracleContextValue;
+
+    const userOracles = useMemo(() => {
+        if (!address) return [];
+        return state.oracles.filter((item) => item.owner === address);
+    }, [state.oracles, address]);
 
     const updateOracles = async (): Promise<void> => {
         try {
@@ -42,12 +48,6 @@ const useOracles = () => {
     const createOracle = async ({ name, description, price }: { name: string; description: string; price: string }): Promise<void> => {
         try {
             if (!signer) throw new Error("Sign Error!");
-            // const tx = await marketplaceContract.connect(signer).createOracle(
-            //     name,
-            //     description,
-            //     ethers.utils.parseUnits(price)
-            // );
-            // await tx.wait();
             const result = await serverProvider.createOracle({ name, description, subscriptionPrice: price });
             await _addOracle(result);
             await updateOracles();
@@ -74,6 +74,7 @@ const useOracles = () => {
 
     return {
         oracles: state.oracles,
+        userOracles,
         someOracles: state.someOracles,
         updateOracles,
         createOracle,
