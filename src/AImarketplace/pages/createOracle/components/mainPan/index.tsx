@@ -3,18 +3,18 @@ import { useEffect, useState } from "react";
 import Oracle from "AImarketplace/pages/oracleLists/components/oracle";
 import QuestionAnswer from "AImarketplace/components/question";
 import useQuestions from "AImarketplace/hooks/useQuestions";
+import useOracles from "AImarketplace/hooks/useOracles";
 import useAuth from "smartcontract-builder/hooks/auth";
-import AddQuestionModal from '../addQuestion-modal'
+import useOracle from "AImarketplace/hooks/useOracle";
+import AddQuestionModal from '../addQuestion-modal';
 import { Button } from "components/ui/button";
 import "./index.scss";
-import useOracle from "AImarketplace/hooks/useOracle";
-import useOracles from "AImarketplace/hooks/useOracles";
 
 const MainPanel = ({ oracle }) => {
   const { questions } = useQuestions();
   const { userOracles } = useOracles();
-  const { oracleId, changeOracleId } = useOracle();
-  const { isAuth, sign } = useAuth();
+  const { changeOracleId } = useOracle();
+  const { isAuth } = useAuth();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 

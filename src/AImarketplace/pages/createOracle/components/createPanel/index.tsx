@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 import useOracles from "AImarketplace/hooks/useOracles";
@@ -10,9 +9,7 @@ import { Input } from "components/ui/input";
 import "./index.scss";
 
 const CreatePanel = () => {
-  const navigate = useNavigate();
-
-  const { oracles, createOracle } = useOracles();
+  const { createOracle } = useOracles();
   const { isAuth, sign } = useAuth();
 
   const [description, setDescription] = useState("");
