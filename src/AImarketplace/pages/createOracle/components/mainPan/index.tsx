@@ -22,7 +22,11 @@ const MainPanel = ({ oracle }) => {
   const closeModal = () => setIsModalOpen(false);
 
   useEffect(() => {
-    changeOracleId(userOracles[0].id);
+    if (!userOracles.length) {
+      changeOracleId(null);
+      return;
+    }
+    changeOracleId(userOracles[0]?.id);
   }, [])
 
   return (

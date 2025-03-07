@@ -29,6 +29,8 @@ const QuestionAnswer = ({ question, oracle }: any) => {
   const [isDisabled, setIsDisabled] = useState(true);
   const [isChanged, setIsChanged] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
+
 
   const isOwner = oracle?.owner === address;
 
@@ -97,8 +99,18 @@ const QuestionAnswer = ({ question, oracle }: any) => {
                 <span className="truncate flex-1 pr-4"
                   onDoubleClick={() => setShowAnswer(true)}
                 >{answer}</span>
-                <span className="flex-shrink-0">
-                  <Pencil size={20} onClick={editOnlyOwner} />
+                {
+                  isOwner &&
+                  <span className="flex-shrink-0">
+                    <Pencil size={15} onClick={editOnlyOwner} />
+                  </span>
+                }
+                <span className="flex justify-end mt-2 ml-5">
+                  {isCopied ? (
+                    <CopyCheck size={16} />
+                  ) : (
+                    <Copy size={16} onClick={() => copyToClipboard(question.id, setIsCopied, "Id copied")} className="cursor-pointer" />
+                  )}
                 </span>
               </div>
             ) : (
@@ -131,16 +143,8 @@ const QuestionAnswer = ({ question, oracle }: any) => {
 };
 
 const AnswerModal = ({ isOpen, onClose, question }: any) => {
-  const [isCopied, setIsCopied] = useState(false);
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={question.question}>
-      <span className="flex justify-end mt-2">
-        {isCopied ? (
-          <CopyCheck size={16} />
-        ) : (
-          <Copy size={16} onClick={() => copyToClipboard(question.id, setIsCopied, "Id copied")} className="cursor-pointer" />
-        )}
-      </span>
       <h3 className="break-all" >{question.answer}</h3>
     </Modal>
   );
