@@ -15,7 +15,7 @@ const useToDeployContract = () => {
   const saveToLocalStorage = ({ address, abi, chainId }: any) => {
     try {
       console.log("saveToLocalStorage", address, abi, chainId);
-      if(!address || !abi || !chainId) throw new Error("Invalid Parameters");
+      if (!address || !abi || !chainId) throw new Error("Invalid Parameters");
       const contractToDeploy = {
         userAddress: account.address,
         address,
@@ -64,7 +64,7 @@ const useToDeployContract = () => {
       if (!deployedContracts) {
         deployedContracts = await serverProvider.getDeployedContract(currentContract.id);
         if (!deployedContracts) return [];
-      } 
+      }
 
       return deployedContracts.reverse().map((item: any) => ({
         ...item, contract: new Contract(item.address, item.abi, signer),
@@ -75,10 +75,23 @@ const useToDeployContract = () => {
     }
   };
 
+  const getLatestDeployedContract = (contractId: string) => {
+    try {
+      const _deployedContracts: any = localStorage.getItem(contractId);
+      const deployedContracts = JSON.parse(_deployedContracts);
+      if (!deployedContracts?.length) return null;
+      return deployedContracts.reverse()[0];
+    } catch (error: any) {
+      console.log("getLatestDeployedContract Error!", error.message);
+      return null;
+    }
+  };
+
   return {
     saveToLocalStorage,
     getDeployedContracts,
     deleteContract,
+    getLatestDeployedContract
   };
 };
 

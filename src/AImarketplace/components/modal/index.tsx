@@ -16,12 +16,10 @@ const Modal = ({ isOpen, onClose, title, children }) => {
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
             <DialogContent>
-                <DialogHeader>
+                <DialogHeader style={{textAlign: 'center'}}>
                     <DialogTitle>{title}</DialogTitle>
                 </DialogHeader>
-                <div className="space-y-3">
-                    {children}
-                </div>
+                {children}
             </DialogContent>
         </Dialog>
     );

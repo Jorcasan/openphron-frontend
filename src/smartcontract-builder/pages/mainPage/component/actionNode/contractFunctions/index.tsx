@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Close,
   KeyboardArrowDown,
   KeyboardArrowRight,
 } from "@mui/icons-material";
-import { Copy, CopyCheck } from "lucide-react";
+import { Copy, CopyCheck, Loader } from "lucide-react";
 
 import useToDeployContract from "smartcontract-builder/hooks/deploy";
+import networks from 'smartcontract-builder/utils/networks.json';
+import useContract from "smartcontract-builder/hooks/contract";
 import { Button } from "components/ui/button";
 import ContractFunctions from "./functions";
 import { copyToClipboard } from "utils";
@@ -58,75 +60,14 @@ function DeployedContracts({ isDeployed }) {
 
 const EachContract = (props) => {
   const { contractInStorage, index } = props;
+  const { deleteContract } = useToDeployContract();
+
   const [selectedContract, setSelectedContract] = useState(false);
   const [copied, setCopied] = useState(false);
-  const { deleteContract } = useToDeployContract();
 
   const selectContract = () => setSelectedContract((prev) => !prev);
 
   return (
-    // <div key={index} className="deployed-contract">
-    //   {/* <Button variant="outline" onClick={selectContract}> */}
-    //   <div className="flex mb-5 items-center gap-6 justify-center">
-    //     {selectedContract ? (
-    //       <KeyboardArrowDown
-    //         className="icon cursor-pointer"
-    //         onClick={selectContract}
-    //       />
-    //     ) : (
-    //       <KeyboardArrowRight
-    //         className="icon  cursor-pointer"
-    //         onClick={selectContract}
-    //       />
-    //     )}
-    //     <span>Address:{contractInStorage.address}</span>
-    //     {!copied ? (
-    //       <span
-    //         onClick={(e) => {
-    //           copyAddress();
-    //           e.stopPropagation();
-    //         }}
-    //       >
-    //         <CopyAll className="icon" />
-    //       </span>
-    //     ) : (
-    //       <Done className="icon" />
-    //     )}
-
-    //     <Button className="px-5" variant="outline" onClick={selectContract}>
-    //       <span>
-    //         Address:{contractInStorage.address.substring(0, 6)}...
-    //         {contractInStorage.address.substring(12, 20)}
-    //       </span>
-    //       {!copied ? (
-    //         <span
-    //           onClick={(e) => {
-    //             copyAddress();
-    //             e.stopPropagation();
-    //           }}
-    //         >
-    //           <CopyAll className="icon" />
-    //         </span>
-    //       ) : (
-    //         <Done className="icon" />
-    //       )}
-    //     </Button>
-    //     <span
-    //       onClick={(e) => {
-    //         deleteContract(index);
-    //         e.stopPropagation();
-    //       }}
-    //     >
-    //       <Close className="w-3 h-3 text-red-500" />
-    //     </span>
-    //   </div>
-    //   {selectedContract && (
-    //     <ContractFunctions
-    //       contractInStorage={contractInStorage}
-    //       abi={contractInStorage.abi}
-    //     />
-    //   )}
-    // </div>
     <div className="deployed-contract">
       <div className="flex mb-5 items-center gap-2 md:gap-6 justify-center">
         {selectedContract ? (

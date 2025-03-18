@@ -18,7 +18,7 @@ export const checkError = (message: any, isCatchError: boolean = false, isToast:
     }
     if (message === "You must subscribe tokens!" || message === "Not enough tokens!" || message === "Subscribe already finished!") {
         isToast && createNotification("warning", message);
-        throw new Error(message);
+        if (!isCatchError) throw new Error(message);
     }
     return false;
 }

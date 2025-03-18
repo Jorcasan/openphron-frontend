@@ -68,6 +68,11 @@ const serverProvider = {
     const response = await axios.post(serverProvider.contractUrl + "/test", { testCode, contractCode });
     return response.data;
   },
+  verifyContract: async (data: any) => {
+    serverProvider.setAuthentication();
+    const response = await axios.post(serverProvider.contractUrl + "/verify", data);
+    return response.data;
+  },
   reduceTokens: async (token: number) => {
     serverProvider.setAuthentication();
     const response = await axios.post(serverProvider.serverUrl + "/token/reduce", { token });

@@ -65,7 +65,7 @@ const useContract = () => {
         chatMode: chatMode,
       };
       let contract = await serverProvider.createContract(data);
-      if(!contract._id) throw new Error("Network Error!");
+      if (!contract._id) throw new Error("Network Error!");
       checkError(contract);
       updateTypingMessage(contract._id, 0, 1);
 
@@ -263,21 +263,39 @@ const useContract = () => {
     }
   };
 
-  const addDeployedContract = async (contractAddress: string, abi: any, chainId: string, contractId: string) => {
+  const verifyContract = async (contractAddress: string, constructorArguments: any, chainId: string): Promise<any> => {
+    try {
+      const data = { contractAddress, constructorArguments, chainId, contractCode }
+      console.log("verifyContract: ", data);
+      let reply = await serverProvider.verifyContract(data);
+      if (reply.status === "success") {
+        createNotification("success", "Contract verified successfully!");
+        return reply.url;
+      }
+      createNotification(reply.status, reply.message);
+      return null;
+    } catch (error: any) {
+      console.log("verify-contract-error: ", error.message);
+    }
+  };
+
+  const addDeployedContract = async (data: any) => {
     try {
       if (!state.isAuth) {
         createNotification("error", "Please sign in!");
         return;
       }
       update({ isLoading: true });
-      let data = {
+      let _data = {
         userAddress: address,
-        contractAddress: contractAddress,
-        abi: abi,
-        chainId: chainId,
-        contractId: contractId,
+        contractAddress: data.contractAddress,
+        abi: data.abi,
+        chainId: data.chainId,
+        constructorInfo: data.constructorInfo,
+        constructors: data.constructors,
+        contractId: currentContract.id,
       };
-      let contract = await serverProvider.addDeployedContract(data);
+      let contract = await serverProvider.addDeployedContract(_data);
       checkError(contract);
       updateTypingMessage(contract._id, 0, 1);
       await getToken();
@@ -344,6 +362,7 @@ const useContract = () => {
     deleteContract,
     compileContract,
     testContract,
+    verifyContract,
     shareContract,
     getSharedContract,
     addSharedContract

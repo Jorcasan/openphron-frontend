@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { getConstructorInfo } from "smartcontract-builder/utils/deploy";
 import useContracts from "smartcontract-builder/hooks/contracts";
@@ -7,10 +7,16 @@ import DeployedContracts from "./contractFunctions";
 import DeployContract from "./deploy";
 import ErrorPanel from "./errorPanel";
 import "./index.scss";
+import Modal from "AImarketplace/components/modal";
+import useToDeployContract from "smartcontract-builder/hooks/deploy";
+import { useEthersSigner } from "utils/useSigner";
+import { Button } from "@mui/material";
 
 function ActionNode() {
   const { compileContract } = useContract();
   const { setIsLoading } = useContracts();
+  const { currentContract } = useContract();
+  const { getLatestDeployedContract } = useToDeployContract();
 
   const [error, setError] = useState<any>({ form: "compile", message: "" });
   const [constructorInfo, setConstructorInfo] = useState<any[]>([]);
@@ -18,6 +24,12 @@ function ActionNode() {
   const [isDeployed, setIsDeployed] = useState<boolean>(false);
   const [bytecode, setBytecode] = useState<string>("");
   const [abi, setAbi] = useState<any>(null);
+  const [latestContract, setLatestContract] = useState<any>(null);
+
+  useEffect(() => {
+    const _latestContract = getLatestDeployedContract(currentContract.id);
+    setLatestContract(_latestContract);
+  }, [isDeployed])
 
   const compile = async () => {
     try {
@@ -58,14 +70,13 @@ function ActionNode() {
         isModalOpen={isModalOpen}
         setIsModalOpen={setIsModalOpen}
       />
-      {bytecode && (
-        <DeployContract
-          constructorInfo={constructorInfo}
-          abi={abi}
-          bytecode={bytecode}
-          setIsDeployed={setIsDeployed}
-        />
-      )}
+      <DeployContract
+        constructorInfo={constructorInfo}
+        abi={abi}
+        bytecode={bytecode}
+        setIsDeployed={setIsDeployed}
+        latestContract={latestContract}
+      />
       <DeployedContracts isDeployed={isDeployed} />
     </div>
   );
