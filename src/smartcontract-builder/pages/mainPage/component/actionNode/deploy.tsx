@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Loader } from "lucide-react";
 
 import useToDeployContract from "smartcontract-builder/hooks/deploy";
@@ -10,14 +10,16 @@ import { useEthersSigner } from "utils/useSigner";
 import { Button } from "components/ui/button";
 import { Badge } from "components/ui/badge";
 import ErrorPanel from "./errorPanel";
+import networks from 'smartcontract-builder/utils/networks.json';
 
 function DeployContract(props: any) {
-  const { constructorInfo, abi, bytecode, setIsDeployed } = props;
+  const { constructorInfo, abi, bytecode, setIsDeployed, latestContract } = props;
   const { signer, chainId } = useEthersSigner();
 
   const { testContract, addDeployedContract, sendMessage, approve, currentContract, testCode } = useContract();
   const { saveToLocalStorage } = useToDeployContract();
   const { isLoading, setIsLoading } = useContracts();
+  const { verifyContract } = useContract();
 
   const [constructorValues, setConstructorValues] = useState(
     Array(constructorInfo.length).fill("")
@@ -25,6 +27,13 @@ function DeployContract(props: any) {
   const [result, setResult] = useState<any>({ form: "test", message: "" });
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isGenerated, setIsGenerated] = useState(false);
+  const [verifyLoading, setVerifyLoading] = useState(false);
+  const [url, setUrl] = useState(null);
+
+  const verifyAvailable = useMemo(() => {
+    console.log("verifyAvailable: ", latestContract);
+    return networks.find((network) => network.id === latestContract?.chainId);
+  }, [abi])
 
   useEffect(() => {
     if (!testCode) setIsGenerated(false);
@@ -40,9 +49,16 @@ function DeployContract(props: any) {
   const deploy = async () => {
     try {
       const address = await Deploy(constructorValues, abi, bytecode, signer);
-      saveToLocalStorage({ address, abi, chainId });
+      const data = {
+        address,
+        abi,
+        chainId,
+        constructorInfo,
+        constructors: constructorValues
+      };
+      saveToLocalStorage(data);
       setIsDeployed(true);
-      addDeployedContract(address, abi, chainId, currentContract.id);
+      addDeployedContract(data);
     } catch (error: any) {
       console.log("Deploy Error: ", error.message);
       setIsDeployed(false);
@@ -86,6 +102,17 @@ function DeployContract(props: any) {
       return false;
     }
   };
+  const verify = async () => {
+    if (url) {
+      window.open(url, '_blank');
+      return;
+    }
+    if (!verifyAvailable) return;
+    setVerifyLoading(true);
+    const _url = await verifyContract(latestContract?.address, latestContract?.constructors, latestContract?.chainId);
+    setUrl(_url);
+    setVerifyLoading(false);
+  }
 
   return (
     <div className="deploy-contract py-[20px] md:p-[20px] text-black">
@@ -127,6 +154,15 @@ function DeployContract(props: any) {
               </div>
             )}
           </div>
+          {
+            verifyAvailable &&
+            <Button onClick={verify} className="px-5 ml-[40%]" variant="outline" size={"sm"} >
+              {
+                url ? "View on Etherscan" :
+                  (verifyLoading ? <Loader className="w-4 h-4 animate-spin" /> : "Verify")
+              }
+            </Button>
+          }
         </div>
         <ErrorPanel
           errors={result}
