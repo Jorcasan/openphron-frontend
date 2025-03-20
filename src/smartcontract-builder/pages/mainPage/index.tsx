@@ -16,8 +16,8 @@ import "./index.scss";
 
 const MainPage = () => {
   const { state } = useContext(ContractContext) as ContractContextValue;
-  const { isFinalStep, results } = useContract();
   const { upgradeModalVisible, closeUpgradeModal } = useCost();
+  const { isFinalStep, results } = useContract();
 
   const { contracts } = useContracts();
 

@@ -65,14 +65,15 @@ const useContract = () => {
         chatMode: chatMode,
       };
       let contract = await serverProvider.createContract(data);
-      if(!contract._id) throw new Error("Network Error!");
+      if (!contract._id) throw new Error("Network Error!");
       checkError(contract);
       updateTypingMessage(contract._id, 0, 1);
 
       _addContract(contract);
+      const contractIndex = 0;
       await getToken();
-      console.log("create: ", state.contracts.length, contract.workflowId)
-      update({ contractId: state.contracts.length, stepId: 0, workflowId: contract.workflowId });
+      console.log("create: ", contractIndex, contract.workflowId)
+      update({ contractId: contractIndex, stepId: 0, workflowId: contract.workflowId });
       update({ isLoading: false });
       return contract;
     } catch (error: any) {
@@ -137,7 +138,7 @@ const useContract = () => {
 
   const _addContract = (contract: Contract | string) => {
     if (typeof contract == "string") return;
-    update({ contracts: [...state.contracts, contract] });
+    update({ contracts: [contract, ...state.contracts] });
   };
 
   const approve = async (isTest: boolean = false) => {

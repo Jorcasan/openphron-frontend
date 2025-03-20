@@ -12,9 +12,10 @@ const useContracts = () => {
       if (!state.isAuth) throw new Error("Please sign in!");
       const contracts = await serverProvider.getContracts();
       checkError(contracts, false, false);
+      const revertedContracts = contracts.reverse()
       if (!state.chatMode || !state.isUserSelectedChatMode) {
         update({
-          contracts: contracts,
+          contracts: revertedContracts,
           chatMode: localStorage.getItem("chatMode") || "2",
           isUserSelectedChatMode: false,
         });

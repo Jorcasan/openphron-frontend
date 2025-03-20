@@ -1,16 +1,14 @@
-import { useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import ContentViewer from "smartcontract-builder/components/contentViewer";
 import useTypeWriterEffect from "smartcontract-builder/hooks/typewriter";
 import { TypewriterEffect } from "components/shared/TypewriterEffect";
 import useContracts from "smartcontract-builder/hooks/contracts";
-import { ContractContext } from "smartcontract-builder/context";
 import useContract from "smartcontract-builder/hooks/contract";
 import ApprovePanel from "./approvePanel";
 import "./chathistory.scss";
 
 const ChatHistory = ({ isAvailableToShowMessage }: { isAvailableToShowMessage: boolean }) => {
-  const { state } = useContext(ContractContext) as ContractContextValue;
   const { currentContract, currentMessages, stepId } = useContract();
   const { newTypingMessage } = useTypeWriterEffect();
   const { contractId } = useContracts();
