@@ -30,6 +30,7 @@ const useWorkflow = () => {
 
     return {
         workflow,
+        workflowId: state.workflowId,
         updateWorkflow,
         changeWorkFlowId,
     };

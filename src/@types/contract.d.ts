@@ -5,6 +5,7 @@ interface ContractState {
   isFinalStep: boolean;
   contractId: number;
   contracts: Contract[]; // Replace with a more specific type if available
+  messages:  Message[]; // Replace with a more specific type if available
   workflows: Workflow[]; // Replace with a more specific type if available
   workflowId: number;
   sharedContract: any;

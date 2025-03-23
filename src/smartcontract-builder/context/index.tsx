@@ -9,6 +9,7 @@ const initState: ContractState = {
   stepId: Number(localStorage.getItem("stepId") || 0),
   contractId: Number(localStorage.getItem("contractId") || 0),
   contracts: [],
+  messages: [],
   workflows: [],
   sharedContract: null,
   workflowId: Number(localStorage.getItem("chatMode") || 2),

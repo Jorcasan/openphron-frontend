@@ -126,6 +126,8 @@ const useContract = () => {
       update({ isLoading: false, isUserActive: true });
       checkError(error.message, true);
       console.log("sendMessageError: ", error.message);
+    } finally{
+      update({ isLoading: false});
     }
   };
 
